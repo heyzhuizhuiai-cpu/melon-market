@@ -8,35 +8,23 @@
   const byId = id => D.products.find(p => p.id === id);
   const CKEY = 'mm-cart-v1';
 
-  /* ---------- 商品插圖（沒有照片的商品用品牌風格 SVG） ---------- */
-  const ART = {
-    melon: `<svg viewBox="0 0 200 160"><ellipse cx="100" cy="92" rx="78" ry="58" fill="#2E7D46" stroke="#1E2A1F" stroke-width="5"/>
-      ${[-52, -26, 0, 26, 52].map(x => `<path d="M${100 + x} 36 C${100 + x * 1.5} 70 ${100 + x * 1.5} 115 ${100 + x} 148" fill="none" stroke="#135E32" stroke-width="9"/>`).join('')}
-      <path d="M100 36 q4 -16 16 -18" fill="none" stroke="#1E2A1F" stroke-width="5" stroke-linecap="round"/></svg>`,
-    mini: `<svg viewBox="0 0 200 160">${[[66, 96], [134, 96]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="44" fill="#6CAD32" stroke="#1E2A1F" stroke-width="5"/>
-      ${[-24, 0, 24].map(d => `<path d="M${x + d} ${y - 42} C${x + d * 1.5} ${y - 10} ${x + d * 1.5} ${y + 10} ${x + d} ${y + 42}" fill="none" stroke="#2E7D46" stroke-width="7"/>`).join('')}`).join('')}</svg>`,
-    gift: `<svg viewBox="0 0 200 160"><rect x="36" y="58" width="128" height="86" rx="8" fill="#E0636A" stroke="#1E2A1F" stroke-width="5"/>
-      <rect x="28" y="40" width="144" height="26" rx="6" fill="#F8F3E6" stroke="#1E2A1F" stroke-width="5"/><rect x="90" y="40" width="20" height="104" fill="#D5CB62" stroke="#1E2A1F" stroke-width="4"/>
-      <path d="M100 40 C80 14 58 22 70 38 M100 40 C120 14 142 22 130 38" fill="none" stroke="#1E2A1F" stroke-width="5" stroke-linecap="round"/>
-      <text x="100" y="112" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" font-family="sans-serif">三寶</text></svg>`,
-    bun: `<svg viewBox="0 0 200 160"><path d="M30 112 C30 52 170 52 170 112 Z" fill="#EDD096" stroke="#1E2A1F" stroke-width="5"/>
-      <path d="M30 112 h140 v18 a8 8 0 0 1 -8 8 h-124 a8 8 0 0 1 -8 -8z" fill="#D9B56E" stroke="#1E2A1F" stroke-width="5"/>
-      <path d="M58 76 l84 0 M48 96 l104 0 M78 62 l-12 48 M122 62 l12 48 M100 58 v52" stroke="#C99A4A" stroke-width="4"/>
-      <circle cx="78" cy="88" r="5" fill="#1E2A1F"/><circle cx="122" cy="88" r="5" fill="#1E2A1F"/><path d="M70 50 l-6 -18 l14 12 M130 50 l6 -18 l-14 12" fill="#E0636A" stroke="#1E2A1F" stroke-width="4"/></svg>`,
-    ice: `<svg viewBox="0 0 200 160"><path d="M52 84 h96 l-14 58 h-68 z" fill="#F8F3E6" stroke="#1E2A1F" stroke-width="5"/>
-      <path d="M46 86 C46 30 154 30 154 86 Z" fill="#E0636A" stroke="#1E2A1F" stroke-width="5"/>
-      <path d="M46 86 h108" stroke="#6CAD32" stroke-width="8"/>${[[80, 62], [104, 52], [124, 68], [94, 74]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="6" fill="#1E2A1F"/>`).join('')}
-      <path d="M120 40 l20 -26" stroke="#1E2A1F" stroke-width="6" stroke-linecap="round"/></svg>`
-  };
   const visual = (p, cls = '') => p.img
     ? `<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="${p.img.endsWith('.png') ? 'contain' : ''} ${cls}">`
-    : ART[p.art] || '';
+    : '';
 
   /* ---------- 活動資訊・FAQ・手冊連結 ---------- */
   $('#infoList').innerHTML = [['日期', D.event.date], ['延續', D.event.after], ['地點', D.event.place], ['交通', D.event.traffic], ['入場', '免費入場；集章、聲音地圖用手機打開數位手冊']]
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
   $('#faqList').innerHTML = D.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   $('#guideLink').href = D.event.guide;
+
+  /* ---------- 開幕倒數（日期暫定） ---------- */
+  (function () {
+    const [y, m, d] = D.event.openDate.split('-').map(Number);
+    const days = Math.ceil((new Date(y, m - 1, d) - new Date()) / 864e5);
+    if (days > 0) { $('#cd').textContent = days; $('#cdDate').textContent = `暫定 ${y}/${m}/${d}，依產期公告`; }
+    else { $('#count').innerHTML = '<span class="count-t">市集開跑中！</span><small>每個產季週末都在</small>'; }
+  })();
 
   /* ---------- 商店 ---------- */
   let cat = 'all';

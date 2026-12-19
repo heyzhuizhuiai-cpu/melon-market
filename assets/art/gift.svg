@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<rect width="400" height="300" fill="#F9E1DF"/>
+<g fill="#F2C9C6"><circle cx="40" cy="50" r="8"/><circle cx="360" cy="40" r="6"/><circle cx="372" cy="230" r="9"/><circle cx="30" cy="240" r="6"/></g>
+<ellipse cx="200" cy="268" rx="150" ry="13" fill="#1E2A1F" opacity=".14"/>
+<rect x="70" y="120" width="260" height="140" rx="10" fill="#C98F55" stroke="#1E2A1F" stroke-width="6"/>
+<g transform="translate(120 120) rotate(-18)"><path d="M-46 0 a46 46 0 0 1 92 0z" fill="#6CAD32" stroke="#1E2A1F" stroke-width="5"/><path d="M-38 0 a38 38 0 0 1 76 0z" fill="#F8F3E6"/><path d="M-32 0 a32 32 0 0 1 64 0z" fill="#E0636A"/><g fill="#1E2A1F"><ellipse cx="-12" cy="-14" rx="2.5" ry="4"/><ellipse cx="10" cy="-16" rx="2.5" ry="4"/><ellipse cx="0" cy="-6" rx="2.5" ry="4"/></g></g>
+<g transform="translate(205 102) rotate(14)"><ellipse rx="44" ry="26" fill="#8E4A5E" stroke="#1E2A1F" stroke-width="5"/><path d="M-30 -6 q10 -6 18 0 M4 8 q10 -6 18 0" stroke="#6B3446" stroke-width="4" fill="none"/><path d="M42 -4 q16 -8 20 -22" stroke="#1E2A1F" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(286 112) rotate(-24)"><path d="M0 -36 c22 0 24 22 12 32 c14 10 10 36 -12 36 c-22 0 -26 -26 -12 -36 c-12 -10 -10 -32 12 -32z" fill="#E8CB94" stroke="#1E2A1F" stroke-width="5"/><g fill="#C9A86A"><circle cx="-4" cy="-20" r="2.5"/><circle cx="6" cy="-14" r="2.5"/><circle cx="-6" cy="14" r="2.5"/><circle cx="4" cy="22" r="2.5"/></g></g>
+<rect x="62" y="146" width="276" height="114" rx="10" fill="#E0636A" stroke="#1E2A1F" stroke-width="6"/>
+<rect x="184" y="146" width="32" height="114" fill="#D5CB62" stroke="#1E2A1F" stroke-width="5"/>
+<rect x="88" y="176" width="86" height="56" rx="8" fill="#F8F3E6" stroke="#1E2A1F" stroke-width="4"/>
+<text x="131" y="202" text-anchor="middle" font-size="17" font-weight="900" fill="#135E32">後龍</text><text x="131" y="224" text-anchor="middle" font-size="17" font-weight="900" fill="#135E32">三寶</text>
+<g font-size="13" font-weight="700" fill="#fff" text-anchor="middle"><text x="278" y="186">西瓜</text><text x="278" y="206">地瓜</text><text x="278" y="226">花生</text></g>
+</svg>

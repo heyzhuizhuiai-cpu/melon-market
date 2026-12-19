@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs><pattern id="d" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.8" fill="#E2C98A"/></pattern>
+<clipPath id="m"><ellipse cx="165" cy="160" rx="118" ry="92"/></clipPath></defs>
+<rect width="400" height="300" fill="#F6E7BE"/><rect width="400" height="300" fill="url(#d)"/>
+<circle cx="338" cy="62" r="34" fill="#D5CB62" stroke="#1E2A1F" stroke-width="5"/>
+<path d="M0 268 q25 -14 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#457E9A" stroke-width="5"/>
+<ellipse cx="170" cy="258" rx="130" ry="14" fill="#1E2A1F" opacity=".14"/>
+<ellipse cx="165" cy="160" rx="118" ry="92" fill="#3E8E3A"/>
+<g clip-path="url(#m)" fill="none" stroke="#135E32" stroke-width="13" stroke-linejoin="round">
+<path d="M60 60 l12 22 -10 22 12 22 -10 22 12 22 -10 22"/><path d="M110 60 l12 22 -10 22 12 22 -10 22 12 22 -10 22 12 22"/>
+<path d="M160 60 l12 22 -10 22 12 22 -10 22 12 22 -10 22 12 22"/><path d="M210 60 l12 22 -10 22 12 22 -10 22 12 22 -10 22 12 22"/>
+<path d="M258 60 l12 22 -10 22 12 22 -10 22 12 22 -10 22"/></g>
+<ellipse cx="165" cy="160" rx="118" ry="92" fill="none" stroke="#1E2A1F" stroke-width="6"/>
+<path d="M95 104 q30 -34 82 -36" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+<path d="M165 68 q6 -22 26 -26" fill="none" stroke="#1E2A1F" stroke-width="6" stroke-linecap="round"/>
+<path d="M190 44 q18 -10 28 4 q-16 8 -28 -4z" fill="#6CAD32" stroke="#1E2A1F" stroke-width="4"/>
+<g transform="translate(300 250)"><path d="M-78 0 a78 78 0 0 1 156 0z" fill="#6CAD32" stroke="#1E2A1F" stroke-width="6"/>
+<path d="M-66 0 a66 66 0 0 1 132 0z" fill="#F8F3E6"/><path d="M-58 0 a58 58 0 0 1 116 0z" fill="#E0636A"/>
+<g fill="#1E2A1F"><ellipse cx="-28" cy="-20" rx="3.5" ry="6" transform="rotate(-30 -28 -20)"/><ellipse cx="0" cy="-34" rx="3.5" ry="6"/><ellipse cx="28" cy="-20" rx="3.5" ry="6" transform="rotate(30 28 -20)"/><ellipse cx="-12" cy="-12" rx="3" ry="5"/><ellipse cx="14" cy="-10" rx="3" ry="5"/></g>
+<path d="M-78 0 h156" stroke="#1E2A1F" stroke-width="6"/></g>
+<g transform="rotate(-10 72 58)"><circle cx="72" cy="58" r="40" fill="#E0636A" stroke="#1E2A1F" stroke-width="5"/>
+<text x="72" y="54" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">8–10</text><text x="72" y="76" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">kg</text></g>
+</svg>

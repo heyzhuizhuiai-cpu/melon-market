@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<rect width="400" height="300" fill="#DCEBF1"/>
+<g fill="none" stroke="#BFD8E3" stroke-width="5"><path d="M0 50 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/><path d="M0 262 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/></g>
+<g transform="rotate(-6 200 150)">
+<rect x="58" y="86" width="290" height="140" rx="14" fill="#1E2A1F" opacity=".15" transform="translate(6 8)"/>
+<path d="M58 100 a14 14 0 0 1 14 -14 h262 a14 14 0 0 1 14 14 v30 a14 14 0 0 0 0 28 v54 a14 14 0 0 1 -14 14 h-262 a14 14 0 0 1 -14 -14 v-54 a14 14 0 0 0 0 -28z" fill="#F8F3E6" stroke="#1E2A1F" stroke-width="5"/>
+<path d="M140 92 v128" stroke="#1E2A1F" stroke-width="3" stroke-dasharray="6 6"/>
+<rect x="58" y="86" width="82" height="140" rx="14" fill="#E0636A" opacity=".9"/>
+<text x="99" y="146" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">兌換</text><text x="99" y="176" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">券</text>
+<g transform="translate(212 168)"><path d="M-38 6 h76 l-10 36 h-56z" fill="#fff" stroke="#1E2A1F" stroke-width="4"/><path d="M-44 8 c0 -54 88 -54 88 0z" fill="#E0636A" stroke="#1E2A1F" stroke-width="4"/><path d="M-44 8 h88" stroke="#6CAD32" stroke-width="6"/><g fill="#1E2A1F"><ellipse cx="-14" cy="-14" rx="2.5" ry="4"/><ellipse cx="8" cy="-22" rx="2.5" ry="4"/><ellipse cx="18" cy="-8" rx="2.5" ry="4"/></g></g>
+<text x="300" y="140" text-anchor="middle" font-size="19" font-weight="900" fill="#135E32">西瓜</text><text x="300" y="166" text-anchor="middle" font-size="19" font-weight="900" fill="#135E32">綿綿冰</text>
+<text x="300" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#5D6658">市集當天兌換</text></g>
+<g transform="rotate(10 338 60)"><rect x="296" y="36" width="88" height="46" rx="23" fill="#457E9A" stroke="#1E2A1F" stroke-width="5"/><text x="340" y="67" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">× 2</text></g>
+</svg>

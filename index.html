@@ -29,20 +29,52 @@
 <main id="main">
   <!-- 主視覺 -->
   <section class="hero" id="top">
-    <div class="hero-txt">
-      <p class="pill">2027 夏天・苗栗後龍</p>
-      <h1>瓜點聲活<small>後龍夏日西瓜文創市集</small></h1>
-      <p class="lead">吃一口後龍西瓜、聽一段海風和蟬鳴、蓋一個瓜章。<br>西瓜節當天開幕，整個夏天的週末都在。</p>
-      <div class="hero-cta">
-        <a class="btn" href="#shop">線上預購</a>
-        <a class="btn ghost" href="#info">活動資訊</a>
+    <div class="awning" aria-hidden="true"></div>
+    <svg class="bunting" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 10 Q300 70 600 20 T1200 14" fill="none" stroke="#1E2A1F" stroke-width="3"/>
+      <g stroke="#1E2A1F" stroke-width="3" stroke-linejoin="round">
+        <path d="M40 22 l40 10 -26 34z" fill="#E0636A"/><path d="M140 40 l42 6 -30 34z" fill="#6CAD32"/><path d="M245 50 l42 0 -22 38z" fill="#D5CB62"/>
+        <path d="M350 50 l42 -4 -18 38z" fill="#457E9A"/><path d="M455 40 l42 -10 -14 38z" fill="#E0636A"/><path d="M560 26 l42 -6 -18 38z" fill="#6CAD32"/>
+        <path d="M665 20 l42 2 -22 38z" fill="#D5CB62"/><path d="M770 26 l42 6 -24 36z" fill="#457E9A"/><path d="M875 32 l42 2 -22 38z" fill="#E0636A"/>
+        <path d="M980 28 l42 -4 -18 38z" fill="#6CAD32"/><path d="M1085 20 l42 -4 -18 38z" fill="#D5CB62"/>
+      </g>
+    </svg>
+    <div class="hero-in">
+      <div class="hero-txt">
+        <p class="pill">2027 夏天・苗栗後龍</p>
+        <h1>瓜點聲活<small>後龍夏日西瓜文創市集</small></h1>
+        <p class="lead">吃一口後龍西瓜、聽一段海風和蟬鳴、蓋一個瓜章。<br>西瓜節當天開幕，整個夏天的週末都在。</p>
+        <div class="hero-cta">
+          <a class="btn red" href="#shop">線上預購</a>
+          <a class="btn ghost" href="#info">活動資訊</a>
+        </div>
+        <div class="count" id="count" aria-live="off">
+          <span class="count-t">距離西瓜節開幕</span>
+          <span class="count-n"><b id="cd">---</b>天</span>
+          <small id="cdDate"></small>
+        </div>
       </div>
-      <ul class="hero-3"><li><b>吃瓜</b>12 家西瓜限定</li><li><b>聽瓜</b>6 段後龍聲景</li><li><b>集瓜</b>集章換抵用券</li></ul>
-    </div>
-    <div class="hero-art">
-      <img src="assets/poster.jpg" alt="瓜點聲活主視覺海報" class="hero-poster">
-      <img src="assets/xiaogualong.png" alt="" class="hero-dragon" id="dragon">
-      <span class="bubble" id="bubble">戳我！</span>
+      <div class="hero-art">
+        <svg class="scene" viewBox="0 0 520 440" aria-hidden="true">
+          <g class="sun"><circle cx="430" cy="78" r="46" fill="#D5CB62" stroke="#1E2A1F" stroke-width="5"/>
+            <g stroke="#1E2A1F" stroke-width="5" stroke-linecap="round"><path d="M430 12v-8M430 152v-8M364 78h-8M504 78h-8M383 31l-6-6M483 131l-6-6M383 125l-6 6M483 25l-6 6"/></g></g>
+          <g fill="none" stroke="#457E9A" stroke-width="7" stroke-linecap="round" class="waves">
+            <path d="M44 210 a60 60 0 0 1 0 -84"/><path d="M18 232 a92 92 0 0 1 0 -128"/>
+            <path d="M476 210 a60 60 0 0 0 0 -84"/><path d="M502 232 a92 92 0 0 0 0 -128"/></g>
+          <ellipse cx="260" cy="418" rx="236" ry="16" fill="#1E2A1F" opacity=".16"/>
+          <path d="M30 404 a230 230 0 0 1 460 0z" fill="#6CAD32" stroke="#1E2A1F" stroke-width="7"/>
+          <path d="M52 404 a208 208 0 0 1 416 0z" fill="#F8F3E6"/>
+          <path d="M66 404 a194 194 0 0 1 388 0z" fill="#E0636A"/>
+          <g fill="#1E2A1F">
+            <ellipse cx="140" cy="340" rx="6" ry="10" transform="rotate(-40 140 340)"/><ellipse cx="190" cy="290" rx="6" ry="10" transform="rotate(-25 190 290)"/>
+            <ellipse cx="330" cy="290" rx="6" ry="10" transform="rotate(25 330 290)"/><ellipse cx="380" cy="340" rx="6" ry="10" transform="rotate(40 380 340)"/>
+            <ellipse cx="200" cy="370" rx="5" ry="9"/><ellipse cx="320" cy="370" rx="5" ry="9"/><ellipse cx="110" cy="385" rx="5" ry="9" transform="rotate(-50 110 385)"/><ellipse cx="410" cy="385" rx="5" ry="9" transform="rotate(50 410 385)"/></g>
+          <path d="M30 404 h460" stroke="#1E2A1F" stroke-width="7"/>
+        </svg>
+        <img src="assets/xiaogualong.png" alt="小瓜龍" class="hero-dragon" id="dragon">
+        <span class="bubble" id="bubble">戳我！</span>
+        <a class="sticker" href="#box"><small>會唱歌的瓜盒</small><b>預購中</b><span>NT$180</span></a>
+      </div>
     </div>
   </section>
 
