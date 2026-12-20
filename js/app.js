@@ -95,132 +95,73 @@
   function renderShop() {
     $('#chips').innerHTML = D.cats.map(c => `<button class="chip" role="tab" aria-selected="${c.id === cat}" data-cat="${c.id}">${c.name}</button>`).join('');
     const list = D.products.filter(p => cat === 'all' || p.cat === cat);
-    layoutStage(cat);
-    $('#grid').innerHTML = list.map(p => {
+    const big = list.length >= 3;   // 商品夠多時，第一個（主打）放大成一大格
+    $('#grid').innerHTML = list.map((p, i) => {
       const o = optOf(p, sel[p.id]), it = item(keyOf(p, o));
       const opts = p.opts ? `<div class="opts" role="radiogroup" aria-label="${esc(p.name)} 規格">${p.opts.map(x => `
           <button type="button" role="radio" aria-checked="${x === o}" data-opt="${p.id}:${x.id}">${esc(x.label)}${x.save ? `<em>${esc(x.save)}</em>` : ''}</button>`).join('')}</div>` : '';
       return `
-      <article class="card" id="card-${p.id}">
-        <div class="card-img">${visual(p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</div>
+      <article class="card c${i % 4}${big && !i ? ' big' : ''}" id="card-${p.id}">
+        <button type="button" class="card-img" data-pd="${p.id}" aria-label="看「${esc(p.name)}」的詳細介紹">${visual(p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}<span class="card-more" aria-hidden="true">看介紹</span></button>
         <div class="card-b">
-          <h3>${esc(p.name)}</h3>
+          <p class="card-k">${p.store ? `${esc(p.store)}・示意店家` : esc(D.cats.find(c => c.id === p.cat).name)}</p>
+          <h3><button type="button" class="card-name" data-pd="${p.id}">${esc(p.name)}</button></h3>
           ${opts}
           <p class="sub">${esc(it.sub)}</p>
-          <p class="desc">${esc(p.desc)}</p>
-          <div class="meta">${p.store ? `<span class="st">${esc(p.store)}・示意店家</span>` : ''}${p.ship ? '<span>可宅配</span>' : '<span class="only">限市集自取</span>'}${p.pickup && p.ship ? '<span>可自取</span>' : ''}${!p.pickup ? '<span class="only">只宅配</span>' : ''}</div>
+          ${big && !i ? `<p class="desc">${esc(p.desc)}</p>` : ''}
+          <div class="meta">${p.ship ? '<span>可宅配</span>' : '<span class="only">限市集自取</span>'}${p.pickup && p.ship ? '<span>可自取</span>' : ''}${!p.pickup ? '<span class="only">只宅配</span>' : ''}</div>
           <div class="card-f"><span class="p">${money(it.price)}</span><button class="btn sm" data-add="${it.key}">加入購物車</button></div>
         </div>
       </article>`;
-    }).join('');
+    }).join('') + `
+      <aside class="card promo" aria-label="運費說明">
+        <img src="assets/xiaogualong.png" alt="" class="promo-dragon">
+        <p class="promo-k">FREE SHIPPING</p>
+        <p class="promo-h">滿 NT$1,000 免運</p>
+        <p class="promo-s">宅配運費 NT$100；西瓜類商品已含冷藏運費。</p>
+      </aside>`;
+    fitPromo();
   }
-  /* ---------- 商品 3D 旋轉展示台：中間一張大卡正對你，兩側的卡斜斜排開；資訊在旁邊清楚寫出來 ---------- */
-  const stage = $('#stage'), ring = $('#ring'), info = $('#stageInfo');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let show = [], cur = 0;
-  const pos = new Map();   // 每張卡上一次的位置，繞到另一邊時不要從畫面中間飛過去
-  ring.innerHTML = D.products.map(p => `
-    <button type="button" class="sc" data-sc="${p.id}" tabindex="-1" aria-hidden="true">
-      <span class="sc-in"><span class="sc-img">${visual(p)}</span>${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</span>
-    </button>`).join('');
-  const scs = new Map($$('.sc', ring).map(el => [el.dataset.sc, el]));
-
-  function layoutStage(c) {
-    show = D.products.filter(p => c === 'all' || p.cat === c);
-    const keep = show.findIndex(p => p.id === (info.dataset.id || ''));
-    cur = keep >= 0 ? keep : 0;
-    placeCards();
-    renderInfo();
+  // 最後一排有空位時，用運費小卡補滿；剛好排滿就藏起來
+  function fitPromo() {
+    const g = $('#grid'), pr = g.querySelector('.promo'); if (!pr) return;
+    const cols = getComputedStyle(g).gridTemplateColumns.split(' ').length;
+    // 主打大格：手機（2 欄）佔一整排＝2 格，其他寬度佔 2×2＝4 格
+    const bigCells = g.querySelector('.card.big') ? (cols <= 2 ? cols : 4) : 0;
+    const cells = bigCells + g.querySelectorAll('.card:not(.promo):not(.big)').length;
+    const r = cells % cols;
+    pr.hidden = !r;
+    pr.style.gridColumn = r ? `span ${cols - r}` : '';
+    pr.classList.toggle('wide', cols - r > 1);
   }
-  function placeCards() {
-    const n = show.length, W = ring.clientWidth;
-    if (!W) return;
-    const mobile = W < 520, step = mobile ? W * 0.27 : Math.min(W * 0.24, 170);
-    scs.forEach((el, id) => {
-      const i = show.findIndex(p => p.id === id);
-      if (i < 0) {
-        el.style.opacity = 0; el.style.pointerEvents = 'none';
-        el.style.transform = 'translate(-50%,-50%) translate3d(0,40px,-700px)';
-        pos.delete(id); return;
-      }
-      let d = i - cur;
-      if (n > 2) { if (d > n / 2) d -= n; if (d < -n / 2) d += n; }   // 繞成一圈
-      const a = Math.abs(d), s = Math.sign(d);
-      const jump = pos.has(id) && Math.abs(pos.get(id) - d) > 1.5;
-      pos.set(id, d);
-      el.style.transition = jump ? 'none' : '';
-      const x = s * (a === 0 ? 0 : step * 1.15 + (a - 1) * step * 0.55);
-      const z = -a * (mobile ? 150 : 200), ry = -s * Math.min(a, 1) * 40;
-      el.style.transform = `translate(-50%,-50%) translate3d(${x.toFixed(1)}px,0,${z}px) rotateY(${ry}deg)`;
-      el.style.opacity = a > 2.5 ? 0 : a < 1.5 ? 1 : 0.6;
-      el.style.zIndex = 100 - Math.round(a * 10);
-      el.style.pointerEvents = a > 2.5 ? 'none' : '';
-      el.classList.toggle('on', a === 0);
-    });
-    $('#stageNum').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
-    stage.classList.toggle('solo', n < 2);
-  }
-  function renderInfo() {
-    const p = show[cur]; if (!p) return;
+  let fpT; addEventListener('resize', () => { clearTimeout(fpT); fpT = setTimeout(fitPromo, 150); });
+  // 商品詳細：點圖片或名稱，用同一個對話框（和結帳共用）
+  function productDetail(id) {
+    const p = D.products.find(x => x.id === id); if (!p) return;
     const o = optOf(p, sel[p.id]), it = item(keyOf(p, o));
     const how = [p.ship ? '可宅配' : '限市集自取', p.ship && p.pickup ? '可市集自取' : '', p.shipIncl ? '含運費' : ''].filter(Boolean);
-    info.dataset.id = p.id;
-    info.innerHTML = `
-      <p class="si-k">${p.store ? `${esc(p.store)}・示意店家` : esc(D.cats.find(c => c.id === p.cat).name)}</p>
-      <h3 class="si-h">${esc(p.name)}</h3>
-      <p class="si-sub">${esc(it.sub)}</p>
-      ${p.opts ? `<div class="opts" role="radiogroup" aria-label="${esc(p.name)} 規格">${p.opts.map(x => `
-        <button type="button" role="radio" aria-checked="${x === o}" data-sopt="${p.id}:${x.id}">${esc(x.label)}${x.save ? `<em>${esc(x.save)}</em>` : ''}</button>`).join('')}</div>` : ''}
-      <p class="si-d">${esc(p.desc)}</p>
-      <ul class="si-how">${how.map(h => `<li>${h}</li>`).join('')}</ul>
-      <div class="si-f"><span class="si-p">${money(it.price)}</span><button class="btn" data-add="${it.key}">加入購物車</button></div>`;
-    if (!reduceMotion) { info.classList.remove('in'); void info.offsetWidth; info.classList.add('in'); }
+    openModal(`
+      <div class="pd">
+        <div class="pd-img">${visual(p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</div>
+        <div class="pd-b">
+          <p class="card-k">${p.store ? `${esc(p.store)}・示意店家` : esc(D.cats.find(c => c.id === p.cat).name)}</p>
+          <h3 class="pd-h">${esc(p.name)}</h3>
+          <p class="pd-sub">${esc(it.sub)}</p>
+          ${p.opts ? `<div class="opts" role="radiogroup" aria-label="${esc(p.name)} 規格">${p.opts.map(x => `
+            <button type="button" role="radio" aria-checked="${x === o}" data-dopt="${p.id}:${x.id}">${esc(x.label)}${x.save ? `<em>${esc(x.save)}</em>` : ''}</button>`).join('')}</div>` : ''}
+          <p class="pd-d">${esc(p.desc)}</p>
+          <ul class="pd-how">${how.map(h => `<li>${h}</li>`).join('')}</ul>
+          <div class="pd-f"><span class="pd-p">${money(it.price)}</span><button class="btn" data-add="${it.key}">加入購物車</button></div>
+        </div>
+      </div>`);
   }
-  function go(k) {
-    const n = show.length; if (n < 2) return;
-    cur = ((cur + k) % n + n) % n;
-    placeCards(); renderInfo();
-  }
-  $('#stagePrev').addEventListener('click', () => go(-1));
-  $('#stageNext').addEventListener('click', () => go(1));
-  stage.addEventListener('keydown', e => {
-    if (e.target.closest('[data-sopt]')) return;
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  $('#grid').addEventListener('click', e => { const b = e.target.closest('[data-pd]'); if (b) productDetail(b.dataset.pd); });
+  $('#modalBody').addEventListener('click', e => {
+    const b = e.target.closest('[data-dopt]'); if (!b) return;
+    const [id, oid] = b.dataset.dopt.split(':');
+    sel[id] = oid; renderShop(); productDetail(id);
+    $(`[data-dopt="${id}:${oid}"]`).focus();
   });
-  // 左右滑（手機）／拖（滑鼠）換商品；點旁邊的卡＝轉到那張
-  let sx = null, moved = false;
-  ring.addEventListener('pointerdown', e => { sx = e.clientX; moved = false; });
-  ring.addEventListener('pointerup', e => {
-    if (sx === null) return;
-    const dx = e.clientX - sx; sx = null;
-    if (Math.abs(dx) > 40) { moved = true; go(dx < 0 ? 1 : -1); }
-  });
-  ring.addEventListener('pointercancel', () => { sx = null; });
-  ring.addEventListener('click', e => {
-    if (moved) { moved = false; return; }
-    const b = e.target.closest('[data-sc]'); if (!b) return;
-    const i = show.findIndex(p => p.id === b.dataset.sc);
-    if (i >= 0 && i !== cur) { cur = i; placeCards(); renderInfo(); }
-  });
-  // 規格（和下面商品格共用同一個選擇）
-  info.addEventListener('click', e => {
-    const b = e.target.closest('[data-sopt]'); if (!b) return;
-    const [id, oid] = b.dataset.sopt.split(':');
-    sel[id] = oid; renderShop();
-    $(`[data-sopt="${id}:${oid}"]`).focus();
-  });
-  // 滑鼠在中間那張卡上：卡片跟著微微轉
-  if (matchMedia('(hover: hover)').matches && !reduceMotion) {
-    ring.addEventListener('pointermove', e => {
-      const on = ring.querySelector('.sc.on .sc-in'); if (!on) return;
-      const r = on.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-      on.style.transform = Math.abs(px) < 0.6 && Math.abs(py) < 0.6 ? `rotateY(${(px * 14).toFixed(1)}deg) rotateX(${(-py * 10).toFixed(1)}deg)` : '';
-    });
-    ring.addEventListener('pointerleave', () => { $$('.sc-in', ring).forEach(el => { el.style.transform = ''; }); });
-  }
-  new ResizeObserver(() => placeCards()).observe(ring);
-
   $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; renderShop(); } });
   $('#grid').addEventListener('click', e => {
     const b = e.target.closest('[data-opt]'); if (!b) return;
