@@ -47,7 +47,25 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });
   }
-  $('#faqList').innerHTML = D.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  // 常見問題：Q 編號＋主題標籤的手風琴；第一題預設展開；同時只開一題；左側標籤可篩選
+  $('#faqList').innerHTML = D.faq.map(([q, a, tag], i) => `
+    <details data-tag="${esc(tag || '')}"${i ? '' : ' open'}>
+      <summary><span class="faq-n">Q${i + 1}</span><span class="faq-q">${esc(q)}</span><span class="faq-pm" aria-hidden="true"></span></summary>
+      <div class="faq-a"><p>${esc(a)}</p>${tag ? `<span class="faq-t">#${esc(tag)}</span>` : ''}</div>
+    </details>`).join('');
+  {
+    const items = [...document.querySelectorAll('#faqList details')];
+    items.forEach(d => d.addEventListener('toggle', () => { if (d.open) items.forEach(o => { if (o !== d) o.open = false; }); }));
+    const tags = ['全部', ...new Set(D.faq.map(f => f[2]).filter(Boolean))];
+    const box = $('#faqTags');
+    box.innerHTML = tags.map((t, i) => `<button type="button" class="chip${i ? '' : ' on'}" aria-pressed="${!i}">${esc(t)}</button>`).join('');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      box.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+      const t = b.textContent, shown = items.filter(d => { const ok = t === '全部' || d.dataset.tag === t; d.hidden = !ok; return ok; });
+      if (t !== '全部' && shown.length) shown[0].open = true;
+    });
+  }
   $('#guideLink').href = D.event.guide;
 
   // 小瓜龍貼圖：已完成的放圖，其餘是「?」空格，總數依 stickers.total
