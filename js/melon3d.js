@@ -497,7 +497,15 @@ function init() {
   // 小瓜龍可以拖：放在瓜塊上＝吃掉那塊；放在空地＝停在那裡，再點一下跳回原位
   const park = { x: 0, y: 0 };
   let flying = 0;   // 被丟出去時的動畫
-  const setPos = (x, y) => { dragon.style.translate = x || y ? `${x.toFixed(0)}px ${y.toFixed(0)}px` : ''; };
+  // 對話氣泡跟著小瓜龍一起移動：同樣的位移；小瓜龍是動畫移動時氣泡也用同一條彈跳曲線，拖曳／飛行時直接跟上
+  const setPos = (x, y) => {
+    const t = x || y ? `${x.toFixed(0)}px ${y.toFixed(0)}px` : '';
+    dragon.style.translate = t;
+    if (bubble) {
+      bubble.style.transition = dragon.style.transition.includes('translate') ? 'translate .42s cubic-bezier(.3, 1.4, .5, 1)' : 'none';
+      bubble.style.translate = t;
+    }
+  };
   let drag = null, dragged = false;
   if (dragon) {
     dragon.draggable = false;
