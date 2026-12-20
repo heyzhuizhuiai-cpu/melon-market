@@ -30,19 +30,19 @@ window.MM = {
         { id: '1', label: '單盒', price: 180, sub: '後龍西瓜氣泡飲 330ml × 2' },
         { id: '3', label: '三入分享組', price: 500, sub: '瓜盒 × 3（共 6 罐）・分給家人朋友一起聽後龍', save: '省 40' }
       ] },
-    { id: 'P03', cat: 'melon', name: '後龍大西瓜宅配', price: 680, img: 'assets/art/melon.svg', tag: '產地直送',
+    { id: 'P03', cat: 'melon', name: '後龍大西瓜宅配', price: 680, img: 'assets/products/melon.jpg', tag: '產地直送',
       sub: '華寶大西瓜一顆・約 8–10 kg・含運', ship: true, pickup: false, shipIncl: true,
       desc: '灣寶砂質土種出的大西瓜，產季當週採收、冷藏宅配。到貨日依採收狀況通知。' },
-    { id: 'P04', cat: 'melon', name: '甜美人小玉西瓜 2 入', price: 520, img: 'assets/art/mini.svg', tag: '小家庭',
+    { id: 'P04', cat: 'melon', name: '甜美人小玉西瓜 2 入', price: 520, img: 'assets/products/mini.jpg', tag: '小家庭',
       sub: '小玉西瓜 2 顆・每顆約 2 kg・含運', ship: true, pickup: false, shipIncl: true,
       desc: '一個人、兩個人也吃得完的大小，冰箱放得下。' },
-    { id: 'P05', cat: 'store', name: '後龍三寶禮盒', price: 450, img: 'assets/art/gift.svg', store: '後龍三寶小舖',
+    { id: 'P05', cat: 'store', name: '後龍三寶禮盒', price: 450, img: 'assets/products/gift.jpg', store: '後龍三寶小舖',
       sub: '西瓜乾・地瓜酥・花生糖', ship: true, pickup: true,
       desc: '西瓜、地瓜、花生，後龍的「農產三寶」一次帶走。' },
-    { id: 'P06', cat: 'store', name: '小瓜龍西瓜菠蘿 6 入', price: 240, img: 'assets/art/bun.svg', store: '車站前麵包坊',
+    { id: 'P06', cat: 'store', name: '小瓜龍西瓜菠蘿 6 入', price: 240, img: 'assets/products/bun.jpg', store: '車站前麵包坊',
       sub: '市集限定・當天現烤', ship: false, pickup: true,
       desc: '小瓜龍造型的西瓜菠蘿麵包，限市集現場自取。' },
-    { id: 'P07', cat: 'store', name: '西瓜綿綿冰兌換券 2 張', price: 160, img: 'assets/art/ice.svg', store: '夏日剉冰攤',
+    { id: 'P07', cat: 'store', name: '西瓜綿綿冰兌換券 2 張', price: 160, img: 'assets/products/ice.jpg', store: '夏日剉冰攤',
       sub: '市集當天憑券兌換', ship: false, pickup: true,
       desc: '先買好券，到攤位不用排結帳的隊。' },
     { id: 'P08', cat: 'goods', name: '西瓜海風帆布袋', price: 350, img: 'assets/tote.jpg',
@@ -64,6 +64,16 @@ window.MM = {
     { pid: 'P01', word: 'MELON SODA', bg: '#2E7D46', ink: '#FFFDF7', bits: 'bubble', thumb: '氣泡飲',
       title: '後龍西瓜氣泡飲', line: '會唱歌的瓜盒裡裝的就是它；喝完盒子還能變成喇叭。' }
   ],
+
+  // 小瓜龍 LINE 貼圖：做好後把圖放進 assets/stickers/，在 items 加上 { src, alt }；上架後填 lineUrl
+  stickers: {
+    total: 16,          // 一組幾張（LINE 可選 8／16／24／32／40）
+    lineUrl: '',        // LINE 貼圖小舖網址，空白時按鈕顯示「即將上架」
+    note: '小瓜龍的 LINE 貼圖正在畫，市集開幕同步上架。先偷看一張，其他的猜猜看是什麼表情？',
+    items: [
+      { src: 'assets/xiaogualong.png', alt: '小瓜龍・嚇一跳' }
+    ]
+  },
 
   shipping: { fee: 100, freeOver: 1000 },
 

@@ -239,6 +239,19 @@ body.lock { overflow: hidden; }
 .guide p { margin-bottom: 20px; font-size: 17px; }
 .guide-dragon { width: 170px; flex: none; }
 
+/* 小瓜龍 LINE 貼圖（預留區） */
+.stk-lead { max-width: 34em; margin: -14px auto 26px; text-align: center; color: var(--mute); word-break: keep-all; }
+.stk-grid { list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px; max-width: 980px; margin: 0 auto; }
+.stk { aspect-ratio: 1; width: 100%; min-width: 0; align-self: start; display: grid; place-items: center; background: var(--paper); border: var(--line); border-radius: 18px; box-shadow: 0 4px 0 var(--ink); position: relative; transition: transform .2s; }
+.stk img { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; }
+.stk:hover { transform: rotate(-4deg) translateY(-3px); }
+.stk:nth-child(even):hover { transform: rotate(4deg) translateY(-3px); }
+.stk.empty { background: repeating-linear-gradient(45deg, #F3EDDC 0 10px, #EFE7D2 10px 20px); border-style: dashed; box-shadow: none; }
+.stk.empty b { font: 700 clamp(22px, 3vw, 34px) var(--font-h); color: #C9BFA4; }
+.stk.empty small { position: absolute; right: 8px; bottom: 4px; font-size: 11px; font-weight: 700; color: #B8AE92; }
+.stk-cta { text-align: center; margin-top: 30px; }
+.btn.soon { background: #C9C1AA; color: var(--ink); cursor: default; box-shadow: 0 4px 0 var(--ink); transform: none; }
+
 .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
 .faq details { background: var(--paper); border: var(--line); border-radius: 16px; padding: 14px 20px; }
 .faq summary { font-weight: 900; cursor: pointer; font-size: 17px; }
@@ -317,6 +330,7 @@ body.lock { overflow: hidden; }
   .guide { flex-direction: column-reverse; text-align: center; padding: 32px 24px; }
   .guide .h2.left { text-align: center; }
   .guide-dragon { width: 120px; }
+  .stk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   .info div { grid-template-columns: 88px 1fr; }
   .radio { grid-template-columns: 1fr; }
   .foot { flex-direction: column; text-align: center; }

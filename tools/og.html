@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>分享縮圖 og.png 原稿（1200×630）</title>
+<!-- 用 Chrome 無頭模式截成 assets/og.png：視窗 1200×630 -->
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700&family=Noto+Sans+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative; font-family: 'Noto Sans TC', sans-serif; color: #1E2A1F;
+    background: #F3E3B4 radial-gradient(#E2CF95 2.2px, transparent 2.4px) 0 0 / 26px 26px; }
+  .awning { position: absolute; left: 0; right: 0; top: 0; height: 64px; }
+  .tag { position: absolute; left: 78px; top: 150px; background: #2E7D46; color: #fff; font-weight: 900; font-size: 24px; padding: 6px 22px; border: 3px solid #1E2A1F; border-radius: 99px; }
+  h1 { position: absolute; left: 70px; top: 202px; font-family: 'Chiron GoRound TC'; font-weight: 700; font-size: 150px; line-height: 1; letter-spacing: .03em; color: #2E7D46; text-shadow: 6px 7px 0 #EDD096; }
+  .sub { position: absolute; left: 80px; top: 378px; font-family: 'Chiron GoRound TC'; font-weight: 700; font-size: 42px; letter-spacing: .1em; color: #3A4A3C; }
+  .pills { position: absolute; left: 78px; top: 462px; display: flex; gap: 14px; }
+  .pills span { background: #FFFDF7; border: 3px solid #1E2A1F; border-radius: 99px; padding: 6px 20px; font-weight: 900; font-size: 24px; box-shadow: 0 4px 0 #1E2A1F; }
+  .pills span:first-child { background: #E0636A; color: #fff; }
+  .url { position: absolute; left: 80px; bottom: 30px; font-weight: 700; font-size: 18px; letter-spacing: .2em; color: #8A7A4E; }
+  .art { position: absolute; right: 40px; bottom: 40px; width: 470px; overflow: visible; }
+  .logo { position: absolute; right: 54px; top: 92px; width: 92px; }
+</style>
+</head>
+<body>
+<svg class="awning" viewBox="0 0 1200 64" preserveAspectRatio="none">
+  <rect width="1200" height="34" fill="#E0636A"/>
+  <g id="sc"></g>
+</svg>
+<div class="tag">2027 夏天・苗栗後龍</div>
+<h1>瓜點聲活</h1>
+<p class="sub">後龍夏日西瓜文創市集</p>
+<div class="pills"><span>線上預購中</span><span>會唱歌的瓜盒</span><span>西瓜宅配</span></div>
+<p class="url">MELON NOTES</p>
+<img class="logo" src="../assets/logo_green.png" alt="">
+<svg class="art" viewBox="0 0 470 400">
+  <ellipse cx="235" cy="378" rx="210" ry="16" fill="#1E2A1F" opacity=".12"/>
+  <path d="M20 360 A215 215 0 0 1 450 360 Z" fill="#6CAD32" stroke="#1E2A1F" stroke-width="7"/>
+  <path d="M44 360 A191 191 0 0 1 426 360 Z" fill="#FFFDF7"/>
+  <path d="M60 360 A175 175 0 0 1 410 360 Z" fill="#E0636A"/>
+  <g fill="#1E2A1F">
+    <ellipse cx="120" cy="300" rx="7" ry="12" transform="rotate(-30 120 300)"/><ellipse cx="180" cy="240" rx="7" ry="12" transform="rotate(-15 180 240)"/>
+    <ellipse cx="300" cy="240" rx="7" ry="12" transform="rotate(15 300 240)"/><ellipse cx="350" cy="300" rx="7" ry="12" transform="rotate(30 350 300)"/>
+    <ellipse cx="235" cy="320" rx="7" ry="12"/><ellipse cx="170" cy="335" rx="7" ry="12" transform="rotate(-10 170 335)"/><ellipse cx="300" cy="335" rx="7" ry="12" transform="rotate(10 300 335)"/>
+  </g>
+  <image href="../assets/xiaogualong.png" x="140" y="-30" width="190" height="223"/>
+</svg>
+<script>
+  // 遮雨棚：紅白相間的半圓花邊
+  let s = '';
+  for (let i = 0; i < 28; i++) { const x = i * 44; s += `<path d="M${x} 30 H${x + 44} V34 A22 22 0 0 1 ${x} 34 Z" fill="${i % 2 ? '#FFFDF7' : '#E0636A'}" stroke="#1E2A1F" stroke-width="3"/>`; }
+  s += '<path d="M0 32 H1200" stroke="#1E2A1F" stroke-width="3"/>';
+  document.getElementById('sc').innerHTML = s;
+</script>
+</body>
+</html>

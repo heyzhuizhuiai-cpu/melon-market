@@ -28,6 +28,19 @@
   $('#faqList').innerHTML = D.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   $('#guideLink').href = D.event.guide;
 
+  // 小瓜龍貼圖：已完成的放圖，其餘是「?」空格，總數依 stickers.total
+  const S = D.stickers;
+  $('#stkLead').textContent = S.note;
+  $('#stkGrid').innerHTML = Array.from({ length: S.total }, (_, i) => {
+    const it = S.items[i], n = String(i + 1).padStart(2, '0');
+    return it
+      ? `<li class="stk"><img src="${esc(it.src)}" alt="${esc(it.alt)}" loading="lazy"></li>`
+      : `<li class="stk empty" aria-label="第 ${n} 張貼圖，製作中"><b aria-hidden="true">?</b><small aria-hidden="true">${n}</small></li>`;
+  }).join('');
+  const stkLink = $('#stkLink');
+  if (S.lineUrl) { stkLink.href = S.lineUrl; stkLink.textContent = '到 LINE 貼圖小舖下載'; }
+  else { stkLink.removeAttribute('href'); stkLink.setAttribute('aria-disabled', 'true'); stkLink.classList.add('soon'); stkLink.textContent = 'LINE 貼圖・即將上架'; }
+
   /* ---------- 開幕倒數（日期暫定） ---------- */
   (function () {
     const [y, m, d] = D.event.openDate.split('-').map(Number);
