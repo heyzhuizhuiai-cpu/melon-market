@@ -16,10 +16,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261220c">
+<link rel="stylesheet" href="css/style.css?v=20261220h">
 <!-- 等標題／內文字型載好再顯示，避免先閃一下系統字型（看起來像舊版）；最多等 1.5 秒 -->
 <style>html.wf body { opacity: 0; } body { transition: opacity .25s; }</style>
 <script>
+/* 能跑 3D 的裝置：一開始就用 3D 版面＋載入動畫，不先閃一下 2D 半顆西瓜；8 秒還沒好就退回 2D */
+(function () {
+  var h = document.documentElement, c = document.createElement('canvas');
+  try { if (window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))) h.classList.add('pre3d'); } catch (e) {}
+  setTimeout(function () { if (!document.querySelector('.has-3d')) h.classList.remove('pre3d'); }, 8000);
+})();
 (function () {
   var h = document.documentElement, done = function () { h.classList.remove('wf'); };
   if (!document.fonts || !document.fonts.load) return;
@@ -84,6 +90,7 @@
           </g>
         </svg>
         <canvas class="melon3d" id="melon3d" tabindex="0" role="application" aria-label="3D 西瓜：在西瓜上劃一刀就會沿線切開，可以一直切；拖空白處轉動，按 Enter 隨機切一刀"></canvas>
+        <div class="melon-loading" aria-hidden="true"><span class="ml-slice"></span><b>西瓜搬進來中…</b></div>
         <p class="melon-hint" aria-hidden="true">在西瓜上劃一刀・拖空白處轉動</p>
         <img src="assets/xiaogualong.png" alt="小瓜龍" class="hero-dragon" id="dragon">
         <span class="bubble" id="bubble">戳我！</span>
@@ -96,18 +103,33 @@
 
   <!-- 市集介紹 -->
   <section class="sec" id="about">
-    <h2 class="h2"><span>ABOUT</span>市集介紹</h2>
     <div class="about">
       <div class="about-txt">
+        <p class="ab-k">ABOUT・市集介紹</p>
+        <h2 class="ab-h">不只吃到西瓜，<br>也聽見<mark>種出它的地方</mark>。</h2>
         <p>後龍靠海，砂質土排水快、日照足，是全苗栗西瓜種得最多的地方。「瓜點聲活」想讓大家不只吃到後龍的西瓜，也聽見種出它的地方。</p>
         <p>市集在西瓜節當天開幕，之後每個產季週末延續。逛攤位、玩小遊戲、蓋瓜章，把後龍的夏天帶回家。</p>
+        <ul class="ab-stats">
+          <li><b>12</b><span>家合作店家</span></li>
+          <li><b>6</b><span>章換 30 元抵用券</span></li>
+          <li><b>週末</b><span>整個產季都在</span></li>
+        </ul>
       </div>
-      <img src="assets/market.jpg" alt="後龍海邊的瓜點聲活市集：指示牌、集章卡與三面旗幟示意" class="about-img">
+      <figure class="ab-fig">
+        <img src="assets/market.jpg" alt="後龍海邊的瓜點聲活市集：指示牌、集章卡與三面旗幟示意" class="about-img">
+        <svg class="ab-badge" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="abCircle" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+          <circle cx="60" cy="60" r="57" fill="#E0636A" stroke="#1E2A1F" stroke-width="3"/>
+          <text font-size="12" font-weight="900" fill="#FFFDF7"><textPath href="#abCircle" textLength="272" lengthAdjust="spacing">HOULONG ★ MELON MARKET ★ 2027 ★</textPath></text>
+          <path d="M38 54 A22 22 0 0 0 82 54 Z" fill="#FFFDF7" stroke="#1E2A1F" stroke-width="3" stroke-linejoin="round"/><path d="M43 54 A17 17 0 0 0 77 54 Z" fill="#E0636A"/><path d="M38 54 A22 22 0 0 0 82 54" fill="none" stroke="#2E7D46" stroke-width="5"/><g fill="#1E2A1F"><ellipse cx="53" cy="60" rx="1.6" ry="2.4"/><ellipse cx="60" cy="64" rx="1.6" ry="2.4"/><ellipse cx="67" cy="60" rx="1.6" ry="2.4"/></g>
+        </svg>
+        <figcaption>後龍海邊・市集示意</figcaption>
+      </figure>
     </div>
     <div class="feat">
-      <article><span class="ic red">吃</span><h3>吃瓜</h3><p>12 家合作店家推出西瓜限定品項：冰沙、豆花、氣泡飲、西瓜菠蘿。</p></article>
-      <article><span class="ic blue">聽</span><h3>聽瓜</h3><p>外埔海風、瓜田蟬鳴、切瓜咔嚓聲——用手機打開聲音地圖，聽見後龍。</p></article>
-      <article><span class="ic green">集</span><h3>集瓜章</h3><p>掃店家 QR Code 蓋章，集 6 章換 30 元抵用券，集滿 12 章抽巨型扭蛋。</p></article>
+      <article class="red"><span class="ft-n">01</span><span class="ft-big" aria-hidden="true">吃</span><h3>吃瓜</h3><p>12 家合作店家推出西瓜限定品項：冰沙、豆花、氣泡飲、西瓜菠蘿。</p><a href="#shop">看限定品項 →</a></article>
+      <article class="blue"><span class="ft-n">02</span><span class="ft-big" aria-hidden="true">聽</span><h3>聽瓜</h3><p>外埔海風、瓜田蟬鳴、切瓜咔嚓聲——用手機打開聲音地圖，聽見後龍。</p><a href="#guide">打開聲音地圖 →</a></article>
+      <article class="green"><span class="ft-n">03</span><span class="ft-big" aria-hidden="true">集</span><h3>集瓜章</h3><p>掃店家 QR Code 蓋章，集 6 章換 30 元抵用券，集滿 12 章抽巨型扭蛋。</p><a href="#guide">看集章方式 →</a></article>
     </div>
   </section>
 
@@ -291,10 +313,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=20261220c"></script>
-<script src="js/bunting.js?v=20261220c"></script>
-<script src="js/app.js?v=20261220c"></script>
-<script src="js/taste.js?v=20261220c"></script>
-<script type="module" src="js/melon3d.js?v=20261220c"></script>
+<script src="js/data.js?v=20261220h"></script>
+<script src="js/bunting.js?v=20261220h"></script>
+<script src="js/app.js?v=20261220h"></script>
+<script src="js/taste.js?v=20261220h"></script>
+<script type="module" src="js/melon3d.js?v=20261220h"></script>
 </body>
 </html>

@@ -372,4 +372,42 @@
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
 
   renderCart();
+
+  // 跑馬燈：依螢幕寬度重複文字，讓「前半段」永遠比畫面寬，移動 -50% 時才能無縫接回
+  {
+    const track = document.querySelector('.marquee > div');
+    if (track) {
+      const unit = '吃瓜・聽瓜・集瓜章　★　後龍西瓜節　★　會唱歌的瓜盒　★　產地直送　★　';
+      const fill = () => {
+        track.textContent = unit;
+        const n = Math.max(1, Math.ceil(innerWidth * 1.2 / track.offsetWidth));
+        track.textContent = unit.repeat(n * 2);
+        track.style.animationDuration = (28 * n) + 's'; // 速度固定，不因重複次數變快
+      };
+      fill();
+      let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fill, 200); });
+      document.fonts && document.fonts.ready.then(fill);
+    }
+  }
+
+  // 選單：標示目前看到的區塊；手機版那排會自動捲到目前的按鈕
+  {
+    const links = [...document.querySelectorAll('.nav-links a')];
+    const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    let cur = null;
+    const mark = () => {
+      const y = scrollY + innerHeight * 0.35;
+      let hit = null;
+      secs.forEach((s, i) => { if (s.offsetTop <= y) hit = links[i]; });
+      if (hit === cur) return;
+      cur = hit;
+      links.forEach(a => a.classList.toggle('on', a === hit));
+      if (hit && hit.parentElement.scrollWidth > hit.parentElement.clientWidth) {
+        const p = hit.parentElement;
+        p.scrollTo({ left: hit.offsetLeft - (p.clientWidth - hit.offsetWidth) / 2, behavior: 'smooth' });
+      }
+    };
+    addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+    mark();
+  }
 })();

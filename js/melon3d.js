@@ -25,6 +25,7 @@ try {
   renderer = new THREE.WebGLRenderer({ canvas: view, antialias: true, alpha: true, powerPreference: 'low-power' });
 } catch (e) { renderer = null; }
 if (renderer) init();
+else document.documentElement.classList.remove('pre3d');   // 跑不了 3D：退回 2D 半顆西瓜
 
 function init() {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
