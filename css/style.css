@@ -3,6 +3,7 @@
   --g: #6CAD32; --g2: #2E7D46; --g3: #135E32; --cream: #F8F3E6; --paper: #FFFDF7;
   --red: #E0636A; --blue: #457E9A; --yel: #D5CB62; --sand: #EDD096; --ink: #1E2A1F; --mute: #5D6658;
   --font: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-h: 'Chiron GoRound TC', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   --line: 3px solid var(--ink); --sh: 0 6px 0 var(--ink); --r: 22px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -10,6 +11,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body { font-family: var(--font); color: var(--ink); background: var(--cream); line-height: 1.7; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
+/* 標題用昭源圓體（只載入 700，寫 900 的地方也顯示 700，不做假粗體） */
+h1, h2, h3, h4, .h2, .big, .si-h, .grid-h, .taste-h { font-family: var(--font-h); font-synthesis: none; text-wrap: balance; }
+/* 段落最後一行不要只剩一兩個字 */
+p { text-wrap: pretty; }
 button { font: inherit; cursor: pointer; color: inherit; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 6px 12px; border-radius: 8px; z-index: 99; }
@@ -48,9 +53,9 @@ body.lock { overflow: hidden; }
 .bunting { position: relative; display: block; width: 100%; height: 70px; margin-top: 18px; }
 .hero-in { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; padding: 0 clamp(16px, 6vw, 96px) 48px; max-width: 1400px; margin: 0 auto; }
 .pill { display: inline-block; background: var(--g2); color: #fff; font-weight: 900; padding: 3px 16px; border-radius: 99px; border: var(--line); font-size: 15px; }
-.hero h1 { font-size: clamp(56px, 8.4vw, 112px); font-weight: 900; line-height: 1.02; margin: 14px 0 12px; letter-spacing: .04em; color: var(--g3); text-shadow: 4px 5px 0 var(--sand); }
-.hero h1 small { display: block; font-size: clamp(20px, 2.6vw, 32px); letter-spacing: .1em; margin-top: 10px; color: var(--ink); text-shadow: none; }
-.lead { font-size: clamp(16px, 1.6vw, 19px); font-weight: 500; max-width: 32em; }
+.hero h1 { font-size: clamp(56px, 8.4vw, 112px); font-weight: 900; line-height: 1.02; margin: 14px 0 12px; letter-spacing: .04em; color: var(--g2); text-shadow: 4px 5px 0 var(--sand); }
+.hero h1 small { display: block; font-size: clamp(20px, 2.6vw, 32px); letter-spacing: .1em; margin-top: 10px; color: #3A4A3C; text-shadow: none; }
+.lead { font-size: clamp(16px, 1.6vw, 19px); font-weight: 500; max-width: 32em; word-break: keep-all; /* 只在標點後換行，詞不被拆開 */ }
 .hero-cta { display: flex; gap: 12px; margin: 24px 0; flex-wrap: wrap; }
 .count { display: inline-grid; grid-template-columns: auto auto; column-gap: 14px; align-items: center; background: var(--paper); border: var(--line); border-radius: 18px; box-shadow: 0 5px 0 var(--ink); padding: 10px 20px; }
 .count-t { font-weight: 900; color: var(--g3); }
@@ -82,7 +87,7 @@ body.lock { overflow: hidden; }
 /* 區塊 */
 .sec { padding: 72px clamp(16px, 6vw, 96px); }
 .sec.tint { background: #EFE8D4; border-block: var(--line); }
-.h2 { text-align: center; font-size: clamp(28px, 3.4vw, 40px); font-weight: 900; color: var(--g3); margin-bottom: 32px; line-height: 1.2; }
+.h2 { text-align: center; font-size: clamp(28px, 3.4vw, 40px); font-weight: 900; color: var(--g2); margin-bottom: 32px; line-height: 1.2; }
 .h2 span { display: block; font-size: 14px; letter-spacing: .3em; color: var(--red); margin-bottom: 6px; }
 .h2.left { text-align: left; }
 .note { text-align: center; color: var(--mute); font-size: 14px; margin-top: 16px; }
@@ -92,7 +97,7 @@ body.lock { overflow: hidden; }
 .about-img { border: var(--line); border-radius: var(--r); box-shadow: var(--sh); }
 .feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1100px; margin: 44px auto 0; }
 .feat article { background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--sh); padding: 24px; }
-.feat h3 { font-size: 22px; color: var(--g3); margin: 12px 0 4px; }
+.feat h3 { font-size: 22px; color: var(--g2); margin: 12px 0 4px; }
 .ic { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; border: var(--line); color: #fff; font-weight: 900; font-size: 24px; }
 .ic.red { background: var(--red); } .ic.blue { background: var(--blue); } .ic.green { background: var(--g2); }
 
@@ -104,7 +109,7 @@ body.lock { overflow: hidden; }
 
 .feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: center; max-width: 1150px; margin: 0 auto; }
 .feature-img { background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--sh); padding: 10px; }
-.big { font-size: 26px; font-weight: 900; color: var(--g3); margin-bottom: 16px; }
+.big { font-size: 26px; font-weight: 900; color: var(--g2); margin-bottom: 16px; }
 .steps { list-style: none; counter-reset: s; display: grid; gap: 12px; margin-bottom: 20px; }
 .steps li { counter-increment: s; position: relative; padding-left: 48px; }
 .steps li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 900; display: grid; place-items: center; border: 2px solid var(--ink); }
@@ -155,7 +160,7 @@ body.lock { overflow: hidden; }
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw); background: var(--cream); border-left: var(--line); z-index: 41; display: flex; flex-direction: column; transform: translateX(105%); transition: transform .28s ease; }
 .drawer.open { transform: none; }
 .dr-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: var(--line); }
-.dr-head h2 { font-size: 22px; color: var(--g3); }
+.dr-head h2 { font-size: 22px; color: var(--g2); }
 .x { width: 40px; height: 40px; border-radius: 50%; border: var(--line); background: var(--paper); font-size: 22px; line-height: 1; }
 .dr-body { flex: 1; overflow-y: auto; padding: 16px 20px; display: grid; gap: 12px; align-content: start; }
 .empty { text-align: center; color: var(--mute); padding: 40px 0; }
