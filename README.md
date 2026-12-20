@@ -13,3 +13,7 @@
 - 字型：標題昭源圓體 700、內文思源黑體，都從 Google Fonts 載入（沒網路時退回系統字型）。
 - 小瓜龍 LINE 貼圖區（預留）：在 `js/data.js` 的 `stickers` 設定。貼圖做好後放進 `assets/stickers/`，在 `items` 加上 `{ src, alt }`，沒放圖的格子會顯示「?」；上架後把網址填進 `lineUrl`，按鈕就會從「即將上架」變成下載連結。
 - 分享縮圖 `assets/og.png` 的原稿是 `tools/og.html`（1200×630，用 Chrome 截圖產生）；模擬圖的生圖提示詞在 `tools/模擬圖提示詞.md`。
+
+## 更新後瀏覽器沒變？
+
+GitHub Pages 會讓瀏覽器快取 CSS／JS 約 10 分鐘。`index.html` 裡的 `style.css` 和 `js/*.js` 都帶了 `?v=日期` 版本號，**每次改了 CSS 或 JS 要上線前，把版本號改成新的**（全部一起改），訪客就會拿到新檔案。

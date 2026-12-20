@@ -16,7 +16,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261220c">
+<!-- 等標題／內文字型載好再顯示，避免先閃一下系統字型（看起來像舊版）；最多等 1.5 秒 -->
+<style>html.wf body { opacity: 0; } body { transition: opacity .25s; }</style>
+<script>
+(function () {
+  var h = document.documentElement, done = function () { h.classList.remove('wf'); };
+  if (!document.fonts || !document.fonts.load) return;
+  h.classList.add('wf');
+  setTimeout(done, 1500);
+  Promise.all([
+    document.fonts.load('700 1em "Chiron GoRound TC"', '瓜點聲活後龍夏日西瓜文創市集'),
+    document.fonts.load('400 1em "Noto Sans TC"', '吃一口後龍西瓜聽一段海風和蟬鳴'),
+    document.fonts.load('900 1em "Noto Sans TC"', '線上預購活動資訊距離西瓜節開幕')
+  ]).then(done, done);
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -276,10 +291,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js"></script>
-<script src="js/bunting.js"></script>
-<script src="js/app.js"></script>
-<script src="js/taste.js"></script>
-<script type="module" src="js/melon3d.js"></script>
+<script src="js/data.js?v=20261220c"></script>
+<script src="js/bunting.js?v=20261220c"></script>
+<script src="js/app.js?v=20261220c"></script>
+<script src="js/taste.js?v=20261220c"></script>
+<script type="module" src="js/melon3d.js?v=20261220c"></script>
 </body>
 </html>
