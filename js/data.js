@@ -21,13 +21,15 @@ window.MM = {
   ],
 
   // ship: 可宅配；pickup: 市集自取；shipIncl: 價格已含運
+  // opts: 同一個商品的規格（卡片上切換，購物車依規格分開算）；第一個是預設
   products: [
     { id: 'P01', cat: 'box', name: '會唱歌的瓜盒', price: 180, img: 'assets/box_front.png', tag: '主打',
       sub: '後龍西瓜氣泡飲 330ml × 2', ship: true, pickup: true,
-      desc: '外盒是小瓜龍，喝完撕開插槽、手機插進去，小瓜龍的嘴巴就是擴音器；上層拆成兩片西瓜杯墊，下層變成雙孔收納座。' },
-    { id: 'P02', cat: 'box', name: '瓜盒三入分享組', price: 500, img: 'assets/box_inside.png', tag: '省 40',
-      sub: '瓜盒 × 3（共 6 罐）', ship: true, pickup: true,
-      desc: '三盒一起帶回家，分給家人朋友一起聽後龍。' },
+      desc: '外盒是小瓜龍，喝完撕開插槽、手機插進去，小瓜龍的嘴巴就是擴音器；上層拆成兩片西瓜杯墊，下層變成雙孔收納座。',
+      opts: [
+        { id: '1', label: '單盒', price: 180, sub: '後龍西瓜氣泡飲 330ml × 2' },
+        { id: '3', label: '三入分享組', price: 500, sub: '瓜盒 × 3（共 6 罐）・分給家人朋友一起聽後龍', save: '省 40' }
+      ] },
     { id: 'P03', cat: 'melon', name: '後龍大西瓜宅配', price: 680, img: 'assets/art/melon.svg', tag: '產地直送',
       sub: '華寶大西瓜一顆・約 8–10 kg・含運', ship: true, pickup: false, shipIncl: true,
       desc: '灣寶砂質土種出的大西瓜，產季當週採收、冷藏宅配。到貨日依採收狀況通知。' },
@@ -49,6 +51,18 @@ window.MM = {
     { id: 'P09', cat: 'goods', name: '小瓜龍徽章', price: 80, img: 'assets/badge.jpg',
       sub: '直徑 58 mm・別針式', ship: true, pickup: true,
       desc: '集滿六個章的人，市集服務台另有限定色。' }
+  ],
+
+  // 「一口後龍」口味切換：每一種夏天一個底色、背景大字、飄浮小物（seed 瓜籽／sun 小太陽／ice 冰塊／bubble 氣泡）
+  tastes: [
+    { pid: 'P03', word: 'WATERMELON', bg: '#E0636A', ink: '#FFFDF7', bits: 'seed', thumb: '大西瓜',
+      title: '後龍大西瓜', line: '灣寶砂質土種出來的脆甜，一刀下去會「啵」一聲。' },
+    { pid: 'P04', word: 'LITTLE ONE', bg: '#EDC55A', ink: '#1E2A1F', bits: 'sun', thumb: '小玉',
+      title: '甜美人小玉西瓜', line: '一個人也吃得完的小顆西瓜，冰箱放得下。' },
+    { pid: 'P07', word: 'SHAVED ICE', bg: '#5B9CB8', ink: '#FFFDF7', bits: 'ice', thumb: '綿綿冰',
+      title: '西瓜綿綿冰', line: '西瓜汁打成雪花冰，市集現場的消暑首選。' },
+    { pid: 'P01', word: 'MELON SODA', bg: '#2E7D46', ink: '#FFFDF7', bits: 'bubble', thumb: '氣泡飲',
+      title: '後龍西瓜氣泡飲', line: '會唱歌的瓜盒裡裝的就是它；喝完盒子還能變成喇叭。' }
   ],
 
   shipping: { fee: 100, freeOver: 1000 },

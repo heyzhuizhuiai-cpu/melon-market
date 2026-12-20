@@ -33,15 +33,7 @@
   <!-- 主視覺 -->
   <section class="hero" id="top">
     <div class="awning" aria-hidden="true"></div>
-    <svg class="bunting" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 10 Q300 70 600 20 T1200 14" fill="none" stroke="#1E2A1F" stroke-width="3"/>
-      <g stroke="#1E2A1F" stroke-width="3" stroke-linejoin="round">
-        <path d="M40 22 l40 10 -26 34z" fill="#E0636A"/><path d="M140 40 l42 6 -30 34z" fill="#6CAD32"/><path d="M245 50 l42 0 -22 38z" fill="#D5CB62"/>
-        <path d="M350 50 l42 -4 -18 38z" fill="#457E9A"/><path d="M455 40 l42 -10 -14 38z" fill="#E0636A"/><path d="M560 26 l42 -6 -18 38z" fill="#6CAD32"/>
-        <path d="M665 20 l42 2 -22 38z" fill="#D5CB62"/><path d="M770 26 l42 6 -24 36z" fill="#457E9A"/><path d="M875 32 l42 2 -22 38z" fill="#E0636A"/>
-        <path d="M980 28 l42 -4 -18 38z" fill="#6CAD32"/><path d="M1085 20 l42 -4 -18 38z" fill="#D5CB62"/>
-      </g>
-    </svg>
+    <svg class="bunting" aria-hidden="true"></svg>
     <div class="hero-in">
       <div class="hero-txt">
         <p class="pill">2027 夏天・苗栗後龍</p>
@@ -64,7 +56,8 @@
           <g fill="none" stroke="#457E9A" stroke-width="7" stroke-linecap="round" class="waves">
             <path d="M44 210 a60 60 0 0 1 0 -84"/><path d="M18 232 a92 92 0 0 1 0 -128"/>
             <path d="M476 210 a60 60 0 0 0 0 -84"/><path d="M502 232 a92 92 0 0 0 0 -128"/></g>
-          <ellipse cx="260" cy="418" rx="236" ry="16" fill="#1E2A1F" opacity=".16"/>
+          <ellipse cx="260" cy="418" rx="236" ry="16" fill="#1E2A1F" opacity=".16" class="ground"/>
+          <g class="melon2d">
           <path d="M30 404 a230 230 0 0 1 460 0z" fill="#6CAD32" stroke="#1E2A1F" stroke-width="7"/>
           <path d="M52 404 a208 208 0 0 1 416 0z" fill="#F8F3E6"/>
           <path d="M66 404 a194 194 0 0 1 388 0z" fill="#E0636A"/>
@@ -73,7 +66,10 @@
             <ellipse cx="330" cy="290" rx="6" ry="10" transform="rotate(25 330 290)"/><ellipse cx="380" cy="340" rx="6" ry="10" transform="rotate(40 380 340)"/>
             <ellipse cx="200" cy="370" rx="5" ry="9"/><ellipse cx="320" cy="370" rx="5" ry="9"/><ellipse cx="110" cy="385" rx="5" ry="9" transform="rotate(-50 110 385)"/><ellipse cx="410" cy="385" rx="5" ry="9" transform="rotate(50 410 385)"/></g>
           <path d="M30 404 h460" stroke="#1E2A1F" stroke-width="7"/>
+          </g>
         </svg>
+        <canvas class="melon3d" id="melon3d" tabindex="0" role="application" aria-label="3D 西瓜：在西瓜上劃一刀就會沿線切開，可以一直切；拖空白處轉動，按 Enter 隨機切一刀"></canvas>
+        <p class="melon-hint" aria-hidden="true">在西瓜上劃一刀・拖空白處轉動</p>
         <img src="assets/xiaogualong.png" alt="小瓜龍" class="hero-dragon" id="dragon">
         <span class="bubble" id="bubble">戳我！</span>
         <a class="sticker" href="#box"><small>會唱歌的瓜盒</small><b>預購中</b><span>NT$180</span></a>
@@ -107,6 +103,26 @@
     <p class="note">日期、地點為規劃中，正式資訊以官方公告為準。</p>
   </section>
 
+  <!-- 一口後龍：口味切換 -->
+  <section class="taste" id="taste" aria-labelledby="tasteH">
+    <div class="taste-word" aria-hidden="true"><span id="tasteWord"></span><span id="tasteWord2"></span></div>
+    <div class="taste-bits" id="tasteBits" aria-hidden="true"></div>
+    <div class="taste-in">
+      <div class="taste-txt">
+        <p class="taste-k">TASTE OF HOULONG・一口後龍</p>
+        <h2 id="tasteH" class="taste-h"></h2>
+        <p class="taste-line" id="tasteLine"></p>
+        <p class="taste-p"><b id="tastePrice"></b><small id="tasteSub"></small></p>
+        <button class="btn taste-add" id="tasteAdd">加入購物車</button>
+      </div>
+      <div class="taste-pic" id="tastePic"></div>
+      <div class="taste-pick">
+        <p class="taste-k">選一種夏天</p>
+        <div class="taste-thumbs" id="tasteThumbs" role="group" aria-label="選擇口味"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 主打：瓜盒 -->
   <section class="sec" id="box">
     <h2 class="h2"><span>FEATURED</span>會唱歌的瓜盒</h2>
@@ -130,6 +146,18 @@
     <h2 class="h2"><span>SHOP</span>線上商店</h2>
     <p class="demo">展示用商店：價格暫定、店家為示意，下單不會真的送出或扣款。</p>
     <div class="chips" id="chips" role="tablist" aria-label="商品分類"></div>
+    <div class="stage" id="stage" role="region" aria-roledescription="輪播" aria-label="商品展示台，左右鍵切換商品">
+      <div class="stage-view">
+        <div class="ring" id="ring"></div>
+        <div class="stage-nav">
+          <button type="button" class="stage-btn" id="stagePrev" aria-label="上一個商品">‹</button>
+          <span class="stage-num" id="stageNum" aria-hidden="true"></span>
+          <button type="button" class="stage-btn" id="stageNext" aria-label="下一個商品">›</button>
+        </div>
+      </div>
+      <div class="stage-info" id="stageInfo" aria-live="polite"></div>
+    </div>
+    <h3 class="grid-h">全部商品一覽</h3>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -179,6 +207,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/data.js"></script>
+<script src="js/bunting.js"></script>
 <script src="js/app.js"></script>
+<script src="js/taste.js"></script>
+<script type="module" src="js/melon3d.js"></script>
 </body>
 </html>

@@ -6,6 +6,16 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const money = n => 'NT$' + n.toLocaleString('en-US');
   const byId = id => D.products.find(p => p.id === id);
+  // 購物車的 key：一般商品是 'P03'；有規格的是 'P01:3'（只寫 'P01' 就是第一個規格）
+  const optOf = (p, oid) => p.opts && (p.opts.find(o => o.id === oid) || p.opts[0]);
+  const keyOf = (p, o) => o ? `${p.id}:${o.id}` : p.id;
+  function item(key) {
+    const [id, oid] = key.split(':'), p = byId(id);
+    if (!p) return null;
+    const o = optOf(p, oid);
+    if (!o) return { ...p, key };
+    return { ...p, key: keyOf(p, o), price: o.price, sub: o.sub, name: o === p.opts[0] ? p.name : `${p.name}・${o.label}` };
+  }
   const CKEY = 'mm-cart-v1';
 
   const visual = (p, cls = '') => p.img
@@ -28,28 +38,155 @@
 
   /* ---------- 商店 ---------- */
   let cat = 'all';
+  const sel = {};   // 每個商品目前選的規格
   function renderShop() {
     $('#chips').innerHTML = D.cats.map(c => `<button class="chip" role="tab" aria-selected="${c.id === cat}" data-cat="${c.id}">${c.name}</button>`).join('');
     const list = D.products.filter(p => cat === 'all' || p.cat === cat);
-    $('#grid').innerHTML = list.map(p => `
-      <article class="card">
+    layoutStage(cat);
+    $('#grid').innerHTML = list.map(p => {
+      const o = optOf(p, sel[p.id]), it = item(keyOf(p, o));
+      const opts = p.opts ? `<div class="opts" role="radiogroup" aria-label="${esc(p.name)} 規格">${p.opts.map(x => `
+          <button type="button" role="radio" aria-checked="${x === o}" data-opt="${p.id}:${x.id}">${esc(x.label)}${x.save ? `<em>${esc(x.save)}</em>` : ''}</button>`).join('')}</div>` : '';
+      return `
+      <article class="card" id="card-${p.id}">
         <div class="card-img">${visual(p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</div>
         <div class="card-b">
           <h3>${esc(p.name)}</h3>
-          <p class="sub">${esc(p.sub)}</p>
+          ${opts}
+          <p class="sub">${esc(it.sub)}</p>
           <p class="desc">${esc(p.desc)}</p>
           <div class="meta">${p.store ? `<span class="st">${esc(p.store)}・示意店家</span>` : ''}${p.ship ? '<span>可宅配</span>' : '<span class="only">限市集自取</span>'}${p.pickup && p.ship ? '<span>可自取</span>' : ''}${!p.pickup ? '<span class="only">只宅配</span>' : ''}</div>
-          <div class="card-f"><span class="p">${money(p.price)}</span><button class="btn sm" data-add="${p.id}">加入購物車</button></div>
+          <div class="card-f"><span class="p">${money(it.price)}</span><button class="btn sm" data-add="${it.key}">加入購物車</button></div>
         </div>
-      </article>`).join('');
+      </article>`;
+    }).join('');
   }
+  /* ---------- 商品 3D 旋轉展示台：中間一張大卡正對你，兩側的卡斜斜排開；資訊在旁邊清楚寫出來 ---------- */
+  const stage = $('#stage'), ring = $('#ring'), info = $('#stageInfo');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let show = [], cur = 0;
+  const pos = new Map();   // 每張卡上一次的位置，繞到另一邊時不要從畫面中間飛過去
+  ring.innerHTML = D.products.map(p => `
+    <button type="button" class="sc" data-sc="${p.id}" tabindex="-1" aria-hidden="true">
+      <span class="sc-in"><span class="sc-img">${visual(p)}</span>${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</span>
+    </button>`).join('');
+  const scs = new Map($$('.sc', ring).map(el => [el.dataset.sc, el]));
+
+  function layoutStage(c) {
+    show = D.products.filter(p => c === 'all' || p.cat === c);
+    const keep = show.findIndex(p => p.id === (info.dataset.id || ''));
+    cur = keep >= 0 ? keep : 0;
+    placeCards();
+    renderInfo();
+  }
+  function placeCards() {
+    const n = show.length, W = ring.clientWidth;
+    if (!W) return;
+    const mobile = W < 520, step = mobile ? W * 0.27 : Math.min(W * 0.24, 170);
+    scs.forEach((el, id) => {
+      const i = show.findIndex(p => p.id === id);
+      if (i < 0) {
+        el.style.opacity = 0; el.style.pointerEvents = 'none';
+        el.style.transform = 'translate(-50%,-50%) translate3d(0,40px,-700px)';
+        pos.delete(id); return;
+      }
+      let d = i - cur;
+      if (n > 2) { if (d > n / 2) d -= n; if (d < -n / 2) d += n; }   // 繞成一圈
+      const a = Math.abs(d), s = Math.sign(d);
+      const jump = pos.has(id) && Math.abs(pos.get(id) - d) > 1.5;
+      pos.set(id, d);
+      el.style.transition = jump ? 'none' : '';
+      const x = s * (a === 0 ? 0 : step * 1.15 + (a - 1) * step * 0.55);
+      const z = -a * (mobile ? 150 : 200), ry = -s * Math.min(a, 1) * 40;
+      el.style.transform = `translate(-50%,-50%) translate3d(${x.toFixed(1)}px,0,${z}px) rotateY(${ry}deg)`;
+      el.style.opacity = a > 2.5 ? 0 : a < 1.5 ? 1 : 0.6;
+      el.style.zIndex = 100 - Math.round(a * 10);
+      el.style.pointerEvents = a > 2.5 ? 'none' : '';
+      el.classList.toggle('on', a === 0);
+    });
+    $('#stageNum').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+    stage.classList.toggle('solo', n < 2);
+  }
+  function renderInfo() {
+    const p = show[cur]; if (!p) return;
+    const o = optOf(p, sel[p.id]), it = item(keyOf(p, o));
+    const how = [p.ship ? '可宅配' : '限市集自取', p.ship && p.pickup ? '可市集自取' : '', p.shipIncl ? '含運費' : ''].filter(Boolean);
+    info.dataset.id = p.id;
+    info.innerHTML = `
+      <p class="si-k">${p.store ? `${esc(p.store)}・示意店家` : esc(D.cats.find(c => c.id === p.cat).name)}</p>
+      <h3 class="si-h">${esc(p.name)}</h3>
+      <p class="si-sub">${esc(it.sub)}</p>
+      ${p.opts ? `<div class="opts" role="radiogroup" aria-label="${esc(p.name)} 規格">${p.opts.map(x => `
+        <button type="button" role="radio" aria-checked="${x === o}" data-sopt="${p.id}:${x.id}">${esc(x.label)}${x.save ? `<em>${esc(x.save)}</em>` : ''}</button>`).join('')}</div>` : ''}
+      <p class="si-d">${esc(p.desc)}</p>
+      <ul class="si-how">${how.map(h => `<li>${h}</li>`).join('')}</ul>
+      <div class="si-f"><span class="si-p">${money(it.price)}</span><button class="btn" data-add="${it.key}">加入購物車</button></div>`;
+    if (!reduceMotion) { info.classList.remove('in'); void info.offsetWidth; info.classList.add('in'); }
+  }
+  function go(k) {
+    const n = show.length; if (n < 2) return;
+    cur = ((cur + k) % n + n) % n;
+    placeCards(); renderInfo();
+  }
+  $('#stagePrev').addEventListener('click', () => go(-1));
+  $('#stageNext').addEventListener('click', () => go(1));
+  stage.addEventListener('keydown', e => {
+    if (e.target.closest('[data-sopt]')) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  });
+  // 左右滑（手機）／拖（滑鼠）換商品；點旁邊的卡＝轉到那張
+  let sx = null, moved = false;
+  ring.addEventListener('pointerdown', e => { sx = e.clientX; moved = false; });
+  ring.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) { moved = true; go(dx < 0 ? 1 : -1); }
+  });
+  ring.addEventListener('pointercancel', () => { sx = null; });
+  ring.addEventListener('click', e => {
+    if (moved) { moved = false; return; }
+    const b = e.target.closest('[data-sc]'); if (!b) return;
+    const i = show.findIndex(p => p.id === b.dataset.sc);
+    if (i >= 0 && i !== cur) { cur = i; placeCards(); renderInfo(); }
+  });
+  // 規格（和下面商品格共用同一個選擇）
+  info.addEventListener('click', e => {
+    const b = e.target.closest('[data-sopt]'); if (!b) return;
+    const [id, oid] = b.dataset.sopt.split(':');
+    sel[id] = oid; renderShop();
+    $(`[data-sopt="${id}:${oid}"]`).focus();
+  });
+  // 滑鼠在中間那張卡上：卡片跟著微微轉
+  if (matchMedia('(hover: hover)').matches && !reduceMotion) {
+    ring.addEventListener('pointermove', e => {
+      const on = ring.querySelector('.sc.on .sc-in'); if (!on) return;
+      const r = on.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      on.style.transform = Math.abs(px) < 0.6 && Math.abs(py) < 0.6 ? `rotateY(${(px * 14).toFixed(1)}deg) rotateX(${(-py * 10).toFixed(1)}deg)` : '';
+    });
+    ring.addEventListener('pointerleave', () => { $$('.sc-in', ring).forEach(el => { el.style.transform = ''; }); });
+  }
+  new ResizeObserver(() => placeCards()).observe(ring);
+
   $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; renderShop(); } });
+  $('#grid').addEventListener('click', e => {
+    const b = e.target.closest('[data-opt]'); if (!b) return;
+    const [id, oid] = b.dataset.opt.split(':');
+    sel[id] = oid; renderShop();
+    $(`[data-opt="${id}:${oid}"]`).focus();
+  });
+  // 規格用左右鍵切換（radiogroup 的鍵盤習慣）
+  $('#grid').addEventListener('keydown', e => {
+    const b = e.target.closest('[data-opt]'); if (!b || !/Arrow(Left|Right)/.test(e.key)) return;
+    const sib = e.key === 'ArrowRight' ? b.nextElementSibling : b.previousElementSibling;
+    if (sib) { e.preventDefault(); sib.click(); }
+  });
   renderShop();
 
   /* ---------- 購物車 ---------- */
   const getCart = () => { try { return JSON.parse(localStorage.getItem(CKEY)) || {}; } catch (e) { return {}; } };
   const setCart = c => { localStorage.setItem(CKEY, JSON.stringify(c)); renderCart(); };
-  const lines = () => Object.entries(getCart()).map(([id, q]) => ({ p: byId(id), q })).filter(l => l.p && l.q > 0);
+  const lines = () => Object.entries(getCart()).map(([k, q]) => ({ p: item(k), q })).filter(l => l.p && l.q > 0);
   function totals(method) {
     const ls = lines();
     const sub = ls.reduce((s, l) => s + l.p.price * l.q, 0);
@@ -57,9 +194,10 @@
     const ship = needFee && sub < D.shipping.freeOver ? D.shipping.fee : 0;
     return { ls, sub, ship, total: sub + ship, n: ls.reduce((s, l) => s + l.q, 0) };
   }
-  function add(id) {
-    const c = getCart(); c[id] = (c[id] || 0) + 1; setCart(c);
-    toast(`已加入：${byId(id).name}`);
+  function add(key) {
+    const it = item(key); if (!it) return;
+    const c = getCart(); c[it.key] = (c[it.key] || 0) + 1; setCart(c);
+    toast(`已加入：${it.name}`);
     const b = $('#cartBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
   }
   function renderCart() {
@@ -68,7 +206,7 @@
     $('#cartBody').innerHTML = t.ls.length ? t.ls.map(({ p, q }) => `
       <div class="line"><div class="th">${visual(p)}</div>
         <div><b>${esc(p.name)}</b><small>${money(p.price)}${p.ship ? '' : '・限自取'}</small></div>
-        <div class="qty"><button data-q="${p.id}" data-d="-1" aria-label="減少 ${esc(p.name)}">−</button><span>${q}</span><button data-q="${p.id}" data-d="1" aria-label="增加 ${esc(p.name)}">＋</button></div></div>`).join('')
+        <div class="qty"><button data-q="${p.key}" data-d="-1" aria-label="減少 ${esc(p.name)}">−</button><span>${q}</span><button data-q="${p.key}" data-d="1" aria-label="增加 ${esc(p.name)}">＋</button></div></div>`).join('')
       : `<div class="empty"><img src="assets/xiaogualong.png" alt=""><p>購物車是空的<br>去商店逛逛吧！</p></div>`;
     $('#cartFoot').innerHTML = t.ls.length ? `
       <div class="sum"><span>小計</span><span>${money(t.sub)}</span></div>
