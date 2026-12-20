@@ -98,8 +98,60 @@
 
   <!-- 活動資訊 -->
   <section class="sec tint" id="info">
-    <h2 class="h2"><span>INFO</span>活動資訊</h2>
-    <dl class="info" id="infoList"></dl>
+    <h2 class="h2"><span>PLAN YOUR VISIT</span>活動資訊</h2>
+    <p class="visit-lead">搭海線火車，下車走 10 分鐘，就是一整個夏天的西瓜市集。</p>
+    <div class="visit">
+      <!-- 日期：像一張日曆／票根 -->
+      <article class="v-date">
+        <p class="v-k">開幕日</p>
+        <div class="v-cal" aria-hidden="true"><span class="v-mon">2027・JUN</span><b class="v-day" id="vDay">5</b><span class="v-wk" id="vWk">SAT</span></div>
+        <h3>後龍西瓜節當天開幕</h3>
+        <p class="v-sub" id="vDate"></p>
+        <p class="v-left">還有 <b id="vCount">—</b> 天</p>
+        <div class="v-week" aria-label="之後每個產季週末都有市集">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="on">六</span><span class="on">日</span>
+        </div>
+        <p class="v-sub" id="vAfter"></p>
+        <button class="btn v-btn" id="vIcs" type="button">加到我的行事曆</button>
+      </article>
+
+      <!-- 地點與交通：小地圖 -->
+      <article class="v-map">
+        <p class="v-k">地點・交通</p>
+        <svg class="v-svg" viewBox="0 0 520 250" role="img" aria-label="從台鐵後龍站步行約 10 分鐘到市集廣場">
+          <rect width="520" height="250" fill="#F6E7BE"/>
+          <path d="M0 0 H70 Q50 60 72 125 Q92 190 66 250 H0 Z" fill="#9CC7D6"/>
+          <path d="M14 40 q10 -8 20 0 t20 0 M10 120 q10 -8 20 0 t20 0 M16 200 q10 -8 20 0 t20 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+          <g stroke="#1E2A1F" stroke-width="3" fill="#FFFDF7"><line x1="98" y1="40" x2="98" y2="88"/><line x1="98" y1="140" x2="98" y2="188"/></g>
+          <g fill="#FFFDF7" stroke="#1E2A1F" stroke-width="2.5"><path d="M98 40 l-18 -8 l18 4 l16 -10 l-14 14 z"/><path d="M98 140 l-18 -8 l18 4 l16 -10 l-14 14 z"/></g>
+          <path d="M150 0 V250" stroke="#1E2A1F" stroke-width="8"/><path d="M150 0 V250" stroke="#F6E7BE" stroke-width="3" stroke-dasharray="10 10"/>
+          <rect x="128" y="150" width="62" height="40" rx="8" fill="#457E9A" stroke="#1E2A1F" stroke-width="3"/>
+          <text x="159" y="176" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">後龍站</text>
+          <path d="M190 170 C 260 170, 270 95, 345 95 S 420 120, 430 120" stroke="#E0636A" stroke-width="5" fill="none" stroke-dasharray="2 12" stroke-linecap="round"/>
+          <g transform="translate(265 132)"><rect x="-58" y="-16" width="116" height="32" rx="16" fill="#FFFDF7" stroke="#1E2A1F" stroke-width="3"/><text y="6" text-anchor="middle" font-size="15" font-weight="900" fill="#1E2A1F">步行約 10 分</text></g>
+          <g transform="translate(440 112)"><circle r="40" fill="#2E7D46" stroke="#1E2A1F" stroke-width="3"/><path d="M-26 -4 a26 26 0 0 0 52 0 z" fill="#E0636A" stroke="#FFFDF7" stroke-width="4"/><circle cx="-8" cy="6" r="3" fill="#1E2A1F"/><circle cx="8" cy="6" r="3" fill="#1E2A1F"/><circle cx="0" cy="14" r="3" fill="#1E2A1F"/></g>
+          <g transform="translate(440 176)"><rect x="-56" y="-16" width="112" height="32" rx="16" fill="#E0636A" stroke="#1E2A1F" stroke-width="3"/><text y="6" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">市集廣場</text></g>
+          <text x="36" y="240" text-anchor="middle" font-size="13" font-weight="900" fill="#1E2A1F">台灣海峽</text>
+        </svg>
+        <ul class="v-list">
+          <li><span class="v-ic red">地</span><div><b id="vPlace"></b><small>確切位置以官方公告為準</small></div></li>
+          <li><span class="v-ic blue">車</span><div><b id="vTraffic"></b><small>出站後跟著西瓜旗和市集指南牌走</small></div></li>
+        </ul>
+        <a class="btn ghost v-btn" id="vRoute" target="_blank" rel="noopener">用 Google 地圖查路線</a>
+      </article>
+
+      <!-- 入場與玩法 -->
+      <article class="v-go">
+        <p class="v-k">入場</p>
+        <p class="v-free"><b>免費</b>入場</p>
+        <ol class="v-steps">
+          <li><span>1</span>手機打開數位手冊</li>
+          <li><span>2</span>吃瓜、聽瓜、找瓜章</li>
+          <li><span>3</span>集 6 章換 30 元抵用券</li>
+        </ol>
+        <a class="btn v-btn" id="vGuide" target="_blank" rel="noopener">先看數位手冊</a>
+      </article>
+    </div>
     <p class="note">日期、地點為規劃中，正式資訊以官方公告為準。</p>
   </section>
 

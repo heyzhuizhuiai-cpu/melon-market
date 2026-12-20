@@ -23,8 +23,30 @@
     : '';
 
   /* ---------- 活動資訊・FAQ・手冊連結 ---------- */
-  $('#infoList').innerHTML = [['日期', D.event.date], ['延續', D.event.after], ['地點', D.event.place], ['交通', D.event.traffic], ['入場', '免費入場；集章、聲音地圖用手機打開數位手冊']]
-    .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  // 活動資訊：開幕日卡（含倒數、加到行事曆）、地點交通小地圖、入場玩法
+  {
+    const E = D.event, open = new Date(E.openDate + 'T00:00:00+08:00');
+    $('#vDate').textContent = '暫定日期，會依西瓜產期調整';
+    $('#vAfter').textContent = E.after;
+    $('#vPlace').textContent = E.place;
+    $('#vTraffic').textContent = E.traffic;
+    $('#vDay').textContent = open.getDate();
+    $('#vWk').textContent = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][open.getDay()];
+    $('#vCount').textContent = Math.max(0, Math.ceil((open - Date.now()) / 864e5));
+    $('#vRoute').href = 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=' + encodeURIComponent('後龍車站') + '&destination=' + encodeURIComponent('後龍鎮公所');
+    $('#vGuide').href = E.guide;
+    $('#vIcs').addEventListener('click', () => {
+      const d = E.openDate.replace(/-/g, ''), n = new Date(open.getTime() + 864e5), d2 = n.toISOString().slice(0, 10).replace(/-/g, '');
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//melon-notes//market//ZH', 'BEGIN:VEVENT',
+        'UID:melon-market-' + d + '@melon-notes', 'DTSTAMP:' + d + 'T000000Z', 'DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + d2,
+        'SUMMARY:瓜點聲活｜後龍夏日西瓜文創市集開幕', 'LOCATION:' + E.place, 'DESCRIPTION:' + E.after + '（日期依產期公告）',
+        'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = 'melon-market.ics'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
   $('#faqList').innerHTML = D.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   $('#guideLink').href = D.event.guide;
 
