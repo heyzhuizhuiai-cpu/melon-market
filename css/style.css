@@ -140,7 +140,7 @@ body.lock { overflow: hidden; }
 .ab-stats span { font-size: 14px; font-weight: 700; color: var(--mute); }
 .ab-fig { position: relative; margin: 0; }
 .about-img { display: block; width: 100%; border: var(--line); border-radius: 160px 160px var(--r) var(--r); box-shadow: 10px 10px 0 var(--g); }
-.ab-badge { position: absolute; left: -38px; bottom: 54px; width: 116px; animation: abSpin 18s linear infinite; }
+.ab-badge { position: absolute; left: -30px; top: -26px; width: 116px; z-index: 1; animation: abSpin 18s linear infinite; }
 @keyframes abSpin { to { rotate: 360deg; } }
 .ab-fig figcaption { position: absolute; right: 18px; bottom: -16px; background: var(--paper); border: var(--line); border-radius: 99px; padding: 4px 14px; font-size: 13px; font-weight: 900; box-shadow: 0 3px 0 var(--ink); }
 .feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 1120px; margin: 64px auto 0; }
