@@ -52,9 +52,9 @@
     const pic = $('tastePic');
     [...pic.children].forEach(el => { el.classList.add('out'); el.style.setProperty('--dir', dir || 1); setTimeout(() => el.remove(), reduce ? 0 : 700); });
     const card = document.createElement('div');
-    card.className = 'taste-card' + (p.img.endsWith('.png') ? ' cut' : '');
+    card.className = 'taste-card' + (p.cut ? ' cut' : '');
     card.style.setProperty('--dir', dir || 1);
-    card.innerHTML = `<img src="${p.img}" alt="${esc(p.name)}">`;
+    card.innerHTML = `<img src="${p.cut || p.img}" alt="${esc(p.name)}">`;
     pic.appendChild(card);
 
     // 文字重新浮現

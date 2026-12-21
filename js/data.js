@@ -23,7 +23,7 @@ window.MM = {
   // ship: 可宅配；pickup: 市集自取；shipIncl: 價格已含運
   // opts: 同一個商品的規格（卡片上切換，購物車依規格分開算）；第一個是預設
   products: [
-    { id: 'P01', cat: 'box', name: '會唱歌的瓜盒', price: 180, img: 'assets/box_front.png', tag: '主打',
+    { id: 'P01', cat: 'box', name: '會唱歌的瓜盒', price: 180, img: 'assets/box_front.png', cut: 'assets/box_cut.webp', /* 透明底版，口味切換區用 */ tag: '主打',
       sub: '後龍西瓜氣泡飲 330ml × 2', ship: true, pickup: true,
       desc: '外盒是小瓜龍，喝完撕開插槽、手機插進去，小瓜龍的嘴巴就是擴音器；上層拆成兩片西瓜杯墊，下層變成雙孔收納座。',
       opts: [

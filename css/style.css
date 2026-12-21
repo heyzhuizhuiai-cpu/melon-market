@@ -576,8 +576,9 @@ body.lock { overflow: hidden; }
   box-shadow: 0 8px 0 #1E2A1F, 0 30px 50px rgba(0, 0, 0, .25); overflow: hidden; transform: rotate(-4deg);
   animation: cardIn .8s cubic-bezier(.2, .9, .25, 1.15) both; }
 .taste-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.taste-card.cut { background: none; border: 0; box-shadow: none; overflow: visible; }
-.taste-card.cut img { object-fit: contain; filter: drop-shadow(0 24px 24px rgba(0, 0, 0, .3)); }
+.taste-card.cut { background: none; border: 0; box-shadow: none; overflow: visible; transform: none; }
+.taste-card.cut::before { content: ""; position: absolute; left: 6%; right: 2%; bottom: -3%; height: 17%; border-radius: 50%; background: radial-gradient(closest-side, rgba(12, 40, 22, .55), rgba(12, 40, 22, 0)); }
+.taste-card.cut img { position: relative; object-fit: contain; filter: none; }
 .taste-card.out { animation: cardOut .6s cubic-bezier(.5, 0, .75, 0) both; }
 @keyframes cardIn { from { opacity: 0; transform: translateX(calc(var(--dir) * 60%)) rotate(calc(var(--dir) * 24deg)) scale(.7); } }
 @keyframes cardOut { to { opacity: 0; transform: translateX(calc(var(--dir) * -70%)) rotate(calc(var(--dir) * -28deg)) scale(.6); } }

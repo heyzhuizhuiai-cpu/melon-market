@@ -1908,7 +1908,9 @@ const CANX = 40;
 
 /* ---------- 基本場景 ---------- */
 const stage = document.getElementById('stage');
-const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true });
+const CUTOUT = params.has('cutout'); // 輸出透明底圖片用
+if (CUTOUT) document.documentElement.style.background = document.body.style.background = 'transparent';
+const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true, alpha:CUTOUT });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1922,7 +1924,7 @@ Object.assign(labelRenderer.domElement.style, { position:'fixed', inset:'0', poi
 document.body.appendChild(labelRenderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#EFE9DB');
+scene.background = CUTOUT ? null : new THREE.Color('#EFE9DB');
 const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 1, 6000);
 camera.position.set(240, 200, 340);
 fitFov();
@@ -1946,7 +1948,7 @@ scene.add(sun);
 const fill = new THREE.DirectionalLight(0xfff4e0, 0.5); fill.position.set(-300, 200, -200); scene.add(fill);
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity:.16 }));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -1.25; ground.receiveShadow = true;
-scene.add(ground);
+if (!CUTOUT) scene.add(ground);
 
 /* ---------- 貼圖工具 ---------- */
 function canvasTex(w, h, draw) {
