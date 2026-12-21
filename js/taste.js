@@ -16,7 +16,7 @@
   // 縮圖
   $('tasteThumbs').innerHTML = T.map((t, i) => `
     <button type="button" aria-pressed="false" data-i="${i}" style="--c:${t.bg}">
-      <span class="tt-img"><img src="${t.p.img}" alt="" loading="lazy"></span><span>${esc(t.thumb)}</span>
+      <span class="tt-img"><img src="${t.p.photo || t.p.img}" alt="" loading="lazy"></span><span>${esc(t.thumb)}</span>
     </button>`).join('');
   const thumbs = [...$('tasteThumbs').children];
 
@@ -52,9 +52,9 @@
     const pic = $('tastePic');
     [...pic.children].forEach(el => { el.classList.add('out'); el.style.setProperty('--dir', dir || 1); setTimeout(() => el.remove(), reduce ? 0 : 700); });
     const card = document.createElement('div');
-    card.className = 'taste-card' + (p.cut ? ' cut' : '');
+    card.className = 'taste-card';
     card.style.setProperty('--dir', dir || 1);
-    card.innerHTML = `<img src="${p.cut || p.img}" alt="${esc(p.name)}">`;
+    card.innerHTML = `<img src="${p.photo || p.img}" alt="${esc(p.name)}">`;
     pic.appendChild(card);
 
     // 文字重新浮現

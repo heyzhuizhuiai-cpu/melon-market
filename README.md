@@ -13,7 +13,7 @@
 - 字型：標題昭源圓體 700、內文思源黑體，都從 Google Fonts 載入（沒網路時退回系統字型）。
 - 小瓜龍 LINE 貼圖區（預留）：在 `js/data.js` 的 `stickers` 設定。貼圖做好後放進 `assets/stickers/`，在 `items` 加上 `{ src, alt }`，沒放圖的格子會顯示「?」；上架後把網址填進 `lineUrl`，按鈕就會從「即將上架」變成下載連結。
 - 合作店家：`js/data.js` 的 `stores`，和數位瓜點手冊（melon-notes）的 12 家示意店家同一份；換成真實店家時兩個網站一起改。
-- 主打瓜盒的「轉轉看 3D 瓜盒」載入 `box3d.html?embed`，它是 `期末提案_討論稿/瓜盒_3D模擬_離線版.html` 的複本（加了嵌入模式）；刀模或貼圖更新後要重新複製，再加回嵌入模式那幾行。拆解圖 `assets/box_reuse.jpg` 也是從它截出來的。
+- 主打瓜盒的「轉轉看 3D 瓜盒」載入 `box3d.html?embed`，它是 `期末提案_討論稿/瓜盒_3D模擬_離線版.html` 的複本（加了嵌入模式）；目前是 v1.6（330ml 矮罐、右側加蓋）。更新瓜盒後執行 `perl tools/box3d_embed/patch.pl 新的離線版.html tools/box3d_embed/embed.css box3d.html` 就會重新加上嵌入模式。`assets/box_reuse.jpg`、`box_front.png`、`box_inside.png` 也是從它截出來的（網址加 `embed&shot=1&mode=…&zoom=…`，要透明底再加 `cutout`）。
 - 分享縮圖 `assets/og.png` 的原稿是 `tools/og.html`（1200×630，用 Chrome 截圖產生）；模擬圖的生圖提示詞在 `tools/模擬圖提示詞.md`。
 
 ## 更新後瀏覽器沒變？

@@ -125,7 +125,7 @@ function init() {
   function reset() {
     pieces.forEach(m => { table.remove(m, m.userData.shadow); m.geometry.dispose(); });
     seeds.forEach(s => table.remove(s));
-    pieces = []; seeds.length = 0; cuts = 0;
+    pieces = []; seeds.length = 0; cuts = 0; round++;
     wholeMelon();
     resetBtn.hidden = true;
     clearTimeout(hintT);
@@ -321,7 +321,7 @@ function init() {
 
   /* ---------- 操作 ---------- */
   const LABEL = canvas.getAttribute('aria-label');
-  let mode = null, rotY = 0, rotV = 0, lastTouch = -9, cuts = 0, shakeT = -9;
+  let mode = null, rotY = 0, rotV = 0, lastTouch = -9, cuts = 0, round = 0, shakeT = -9;   // round：第幾顆瓜
   let downX = 0, downY = 0, downT = 0, lastX = 0, lastMove = 0, downHit = null;
   let now = performance.now() / 1000;
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -482,8 +482,21 @@ function init() {
   }
 
   const bubble = document.getElementById('bubble'), dragon = document.getElementById('dragon');
+  // 氣泡位置＝小瓜龍的位移，但不超出主視覺：左右貼邊、頂到上緣就改放到小瓜龍下面
+  function placeBubble() {
+    if (!bubble || !dragon) return;
+    const [x, y] = (dragon.style.translate || '0px 0px').split(' ').map(v => parseFloat(v) || 0);
+    if (!x && !y) { bubble.style.translate = ''; return; }
+    const hr = (art.closest('.hero') || art).getBoundingClientRect(), ar = art.getBoundingClientRect();
+    const l = ar.left + bubble.offsetLeft, t = ar.top + bubble.offsetTop, w = bubble.offsetWidth, h = bubble.offsetHeight;
+    const bx = Math.max(hr.left + 8 - l, Math.min(hr.right - 8 - w - l, x));
+    let by = y;
+    if (t + by < hr.top + 8) by = ar.top + dragon.offsetTop + dragon.offsetHeight * 0.82 + y - t;
+    by = Math.min(hr.bottom - 8 - h - t, by);
+    bubble.style.translate = `${bx.toFixed(0)}px ${by.toFixed(0)}px`;
+  }
   function say(t) {
-    if (bubble) bubble.textContent = t;
+    if (bubble) { bubble.textContent = t; placeBubble(); }
     if (dragon && !reduce) { dragon.classList.remove('jump'); void dragon.offsetWidth; dragon.classList.add('jump'); }
   }
 
@@ -504,7 +517,7 @@ function init() {
     dragon.style.translate = t;
     if (bubble) {
       bubble.style.transition = dragon.style.transition.includes('translate') ? 'translate .42s cubic-bezier(.3, 1.4, .5, 1)' : 'none';
-      bubble.style.translate = t;
+      placeBubble();
     }
   };
   let drag = null, dragged = false;
@@ -641,7 +654,7 @@ function init() {
     const hit = target ? { m: target } : nearest(home);
     if (!hit) return;
     eating = true;
-    const best = hit.m;
+    const best = hit.m, thisRound = round;
     if (!here) {
       const dx = (hit.x - home.x) * 0.75, dy = (hit.y - home.y) * 0.75;
       dragon.style.rotate = (dx > 0 ? 10 : -10) + 'deg';
@@ -650,6 +663,8 @@ function init() {
       dragon.classList.remove('jump'); void dragon.offsetWidth; dragon.classList.add('jump');
     }
     setTimeout(() => {
+      if (round !== thisRound) return;   // 吃到一半按了「再來一顆」
+      resetBtn.hidden = false;            // 沒切就整顆吃掉，也要能再來一顆
       best.userData.eaten = performance.now() / 1000;
       munch();
       burst(centroidWorld(best, new THREE.Vector3()), new THREE.Vector3(0, 1, 0));
@@ -658,6 +673,7 @@ function init() {
     setTimeout(() => {
       setPos(park.x, park.y); dragon.style.rotate = '';
       eating = false;
+      if (round !== thisRound) return;
       const left = pieces.length;
       say(left ? `${yum[yi++ % yum.length]} 還剩 ${left} 塊` : '吃飽了！按「再來一顆」');
       canvas.setAttribute('aria-label', left ? `3D 西瓜：還剩 ${left} 塊` : LABEL);
