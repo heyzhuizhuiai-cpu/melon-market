@@ -67,6 +67,7 @@
     });
   }
   $('#guideLink').href = D.event.guide;
+  const footGuide = $('#footGuide'); if (footGuide) footGuide.href = D.event.guide;
 
   // 小瓜龍貼圖：已完成的放圖，其餘是「?」空格，總數依 stickers.total
   const S = D.stickers;
@@ -350,5 +351,49 @@
     };
     addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
     mark();
+  }
+
+  /* ---------- 主打瓜盒：拆解圖 ↔ 3D 瓜盒（按了才載入，手機省流量） ---------- */
+  const boxView = $('#boxView'), box3dBtn = $('#box3dBtn');
+  if (boxView && box3dBtn) {
+    let frame = null;
+    box3dBtn.addEventListener('click', () => {
+      const on = !boxView.classList.contains('is-3d');
+      if (on && !frame) {
+        frame = document.createElement('iframe');
+        frame.src = 'box3d.html?embed&mode=reuse';
+        frame.title = '3D 瓜盒：可以拖曳旋轉，切換完整外觀、抽出內層、分層爆炸圖、拆開後功能';
+        frame.className = 'box-3d';
+        boxView.appendChild(frame);
+      }
+      boxView.classList.toggle('is-3d', on);
+      box3dBtn.innerHTML = on ? '<span aria-hidden="true">✕</span> 回到拆解圖' : '<span aria-hidden="true">⟳</span> 轉轉看 3D 瓜盒';
+    });
+  }
+
+  /* ---------- 12 家合作店家 ---------- */
+  const stGrid = $('#stGrid');
+  if (stGrid && D.stores) {
+    const stCls = { 冰品: 'ice', 甜點: 'sweet', 農產: 'farm', 餐酒: 'bar', 小吃: 'eat' };
+    let stCat = '全部';
+    const renderStores = () => {
+      $('#stChips').innerHTML = ['全部', ...D.storeCats].map(c => {
+        const n = c === '全部' ? D.stores.length : D.stores.filter(s => s.cat === c).length;
+        return `<button class="chip" type="button" aria-pressed="${c === stCat}" data-stcat="${c}">${c}<small>${n}</small></button>`;
+      }).join('');
+      stGrid.innerHTML = D.stores.filter(s => stCat === '全部' || s.cat === stCat).map(s => `
+        <li class="st-card ${stCls[s.cat] || ''}">
+          <span class="st-g" aria-hidden="true">${esc(s.glyph)}</span>
+          <div>
+            <p class="st-cat">${esc(s.cat)}</p>
+            <h3>${esc(s.name)}</h3>
+            <p class="st-item">${esc(s.item)}</p>
+            <p class="st-meta"><span><b>聲音</b>${esc(s.sound)}</span><span><b>營業</b>${esc(s.hours)}</span></p>
+          </div>
+        </li>`).join('');
+    };
+    renderStores();
+    $('#stChips').addEventListener('click', e => { const b = e.target.closest('[data-stcat]'); if (b) { stCat = b.dataset.stcat; renderStores(); } });
+    const stMap = $('#stMap'); if (stMap) stMap.href = D.event.guide + '#/map';
   }
 })();

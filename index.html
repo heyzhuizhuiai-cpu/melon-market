@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261220k">
+<link rel="stylesheet" href="css/style.css?v=20261221b">
 <!-- 等標題／內文字型載好再顯示，避免先閃一下系統字型（看起來像舊版）；最多等 1.5 秒 -->
 <style>html.wf body { opacity: 0; } body { transition: opacity .25s; }</style>
 <script>
@@ -107,8 +107,10 @@
       <div class="about-txt">
         <p class="ab-k">ABOUT・市集介紹</p>
         <h2 class="ab-h">不只吃到西瓜，<br>也聽見<mark>種出它的地方</mark>。</h2>
-        <p>後龍靠海，砂質土排水快、日照足，是全苗栗西瓜種得最多的地方。「瓜點聲活」想讓大家不只吃到後龍的西瓜，也聽見種出它的地方。</p>
-        <p>市集在西瓜節當天開幕，之後每個產季週末延續。逛攤位、玩小遊戲、蓋瓜章，把後龍的夏天帶回家。</p>
+        <p class="ab-lead">海風吹過灣寶的沙地，西瓜在大太陽底下長得<b class="hl">又脆又甜</b>。</p>
+        <p>後龍靠海，砂質土排水快、日照足，是<b class="hl">全苗栗西瓜種得最多</b>的地方。西瓜節那天市集開張：逛逛攤位、聽一段海風和蟬鳴、蓋一個瓜章。之後每個產季週末都在，等你把<b class="hl">後龍的夏天</b>帶回家。</p>
+        <svg class="ab-doodle ab-d1" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 20 q6 -14 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#457E9A" stroke-width="4" stroke-linecap="round"/></svg>
+        <svg class="ab-doodle ab-d2" viewBox="0 0 40 40" aria-hidden="true"><g fill="#1E2A1F"><ellipse cx="12" cy="14" rx="4" ry="6.5" transform="rotate(-25 12 14)"/><ellipse cx="27" cy="11" rx="3.6" ry="6" transform="rotate(20 27 11)"/><ellipse cx="21" cy="29" rx="3.8" ry="6.2" transform="rotate(-5 21 29)"/></g></svg>
         <ul class="ab-stats">
           <li><b>12</b><span>家合作店家</span></li>
           <li><b>6</b><span>章換 30 元抵用券</span></li>
@@ -127,7 +129,7 @@
       </figure>
     </div>
     <div class="feat">
-      <article class="red"><span class="ft-n">01</span><span class="ft-big" aria-hidden="true">吃</span><h3>吃瓜</h3><p>12 家合作店家推出西瓜限定品項：冰沙、豆花、氣泡飲、西瓜菠蘿。</p><a href="#shop">看限定品項 →</a></article>
+      <article class="red"><span class="ft-n">01</span><span class="ft-big" aria-hidden="true">吃</span><h3>吃瓜</h3><p>12 家合作店家推出西瓜限定品項：冰沙、豆花、氣泡飲、西瓜菠蘿。</p><a href="#stores">看 12 家店家 →</a></article>
       <article class="blue"><span class="ft-n">02</span><span class="ft-big" aria-hidden="true">聽</span><h3>聽瓜</h3><p>外埔海風、瓜田蟬鳴、切瓜咔嚓聲——用手機打開聲音地圖，聽見後龍。</p><a href="#guide">打開聲音地圖 →</a></article>
       <article class="green"><span class="ft-n">03</span><span class="ft-big" aria-hidden="true">集</span><h3>集瓜章</h3><p>掃店家 QR Code 蓋章，集 6 章換 30 元抵用券，集滿 12 章抽巨型扭蛋。</p><a href="#guide">看集章方式 →</a></article>
     </div>
@@ -192,6 +194,22 @@
     <p class="note">日期、地點為規劃中，正式資訊以官方公告為準。</p>
   </section>
 
+  <!-- 合作店家 -->
+  <section class="sec" id="stores" aria-labelledby="storesH">
+    <div class="st-head">
+      <div>
+        <h2 class="h2 left" id="storesH"><span>STORES</span>12 家合作店家</h2>
+        <p class="st-lead">每家都有一道西瓜限定，也藏著一個後龍的聲音。逛到哪家，就在那裡蓋瓜章。</p>
+      </div>
+      <div class="chips st-chips" id="stChips" role="group" aria-label="店家分類"></div>
+    </div>
+    <ul class="st-grid" id="stGrid"></ul>
+    <div class="st-foot">
+      <p class="note">店家為示意，正式名單以市集公告為準。</p>
+      <a class="btn ghost" id="stMap" target="_blank" rel="noopener">在數位手冊看吃貨地圖 →</a>
+    </div>
+  </section>
+
   <!-- 一口後龍：口味切換 -->
   <section class="taste" id="taste" aria-labelledby="tasteH">
     <div class="taste-word" aria-hidden="true"><span id="tasteWord"></span><span id="tasteWord2"></span></div>
@@ -214,19 +232,32 @@
 
   <!-- 主打：瓜盒 -->
   <section class="sec" id="box">
-    <h2 class="h2"><span>FEATURED</span>會唱歌的瓜盒</h2>
-    <div class="feature">
-      <img src="assets/box_reuse.png" alt="瓜盒拆開後：小瓜龍擴音器、西瓜杯墊、雙孔收納座" class="feature-img">
+    <div class="box-head">
       <div>
-        <p class="big">喝完不丟，拆開有三個新工作。</p>
-        <ol class="steps">
-          <li><b>外盒 → 小瓜龍擴音器</b>撕開頂部插槽，手機插進去，聲音從小瓜龍的嘴巴出來。</li>
-          <li><b>上層 → 西瓜杯墊 × 2</b>沿撕線取下，剛好放兩罐氣泡飲。</li>
-          <li><b>下層 → 雙孔收納座</b>筆、餐具、試吃牙籤都放得下。</li>
-        </ol>
-        <p class="price-line">NT$180 <small>內含後龍西瓜氣泡飲 330ml × 2</small></p>
+        <h2 class="h2 left"><span>FEATURED</span>會唱歌的瓜盒</h2>
+        <p class="box-lead">喝完不丟，<mark>拆開有三個新工作</mark>。</p>
+        <ul class="box-spec" aria-label="瓜盒規格">
+          <li><b>尺寸</b>約 166 × 80 × 136 mm（打樣中）</li>
+          <li><b>結構</b>3 片紙板・全部免膠</li>
+          <li><b>內含</b>後龍西瓜氣泡飲 330ml × 2</li>
+        </ul>
+      </div>
+      <div class="box-buy">
+        <p class="box-price">NT$180</p>
+        <p class="box-incl">內含後龍西瓜氣泡飲<br>330ml × 2</p>
         <button class="btn" data-add="P01">加入購物車</button>
       </div>
+    </div>
+    <div class="box-stage">
+      <div class="box-view" id="boxView">
+        <img src="assets/box_reuse.jpg" width="2430" height="1040" alt="瓜盒拆開後：小瓜龍擴音器、西瓜杯墊、雙孔收納座" class="box-img">
+        <button type="button" class="box-3d-btn" id="box3dBtn"><span aria-hidden="true">⟳</span> 轉轉看 3D 瓜盒</button>
+      </div>
+      <ol class="box-steps">
+        <li class="s1"><span class="box-n">1</span><p class="box-from">外盒</p><b>小瓜龍擴音器</b><span class="box-d">撕開頂部插槽，手機插進去，聲音從小瓜龍的嘴巴出來。</span></li>
+        <li class="s2"><span class="box-n">2</span><p class="box-from">上層</p><b>西瓜杯墊 × 2</b><span class="box-d">沿撕線取下，剛好放兩罐氣泡飲。</span></li>
+        <li class="s3"><span class="box-n">3</span><p class="box-from">下層</p><b>雙孔收納座</b><span class="box-d">筆、餐具、試吃牙籤都放得下。</span></li>
+      </ol>
     </div>
   </section>
 
@@ -281,10 +312,37 @@
 </main>
 
 <footer class="foot">
-  <img src="assets/logo_white.png" alt="瓜點聲活">
-  <div>
-    <p><b>瓜點聲活 MELON NOTES</b>・後龍夏日西瓜文創市集</p>
-    <p>設計技法期末專題 第十八組・本網站為課程提案展示，價格、店家、日期皆為示意。</p>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <img src="assets/logo_white.png" alt="瓜點聲活">
+      <p><b>瓜點聲活 MELON NOTES</b><br>後龍夏日西瓜文創市集</p>
+      <p class="foot-s">吃一口後龍西瓜、聽一段海風和蟬鳴、蓋一個瓜章。</p>
+    </div>
+    <nav class="foot-col" aria-label="本專題作品">
+      <h2>本專題作品</h2>
+      <a href="#box">會唱歌的瓜盒</a>
+      <a id="footGuide" target="_blank" rel="noopener">數位瓜點手冊 ↗</a>
+      <a href="#stickers">小瓜龍 LINE 貼圖</a>
+      <a href="#top">市集官網（本站）</a>
+    </nav>
+    <nav class="foot-col" aria-label="網站導覽">
+      <h2>逛逛網站</h2>
+      <a href="#about">市集介紹</a>
+      <a href="#info">活動資訊</a>
+      <a href="#stores">合作店家</a>
+      <a href="#shop">線上商店</a>
+      <a href="#faq">常見問題</a>
+    </nav>
+    <div class="foot-col">
+      <h2>素材與授權</h2>
+      <p>字型：昭源圓體、思源黑體（SIL Open Font License）</p>
+      <p>3D：Three.js（MIT License）</p>
+      <p>部分商品與場景示意圖以 AI 生成，再由組員修圖。</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>設計技法期末專題・第十八組｜本網站為課程提案展示，價格、店家、日期皆為示意，不會真的收單或扣款。</p>
+    <a href="#top" class="foot-top">回到最上面 ↑</a>
   </div>
 </footer>
 
@@ -306,10 +364,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=20261220k"></script>
-<script src="js/bunting.js?v=20261220k"></script>
-<script src="js/app.js?v=20261220k"></script>
-<script src="js/taste.js?v=20261220k"></script>
-<script type="module" src="js/melon3d.js?v=20261220k"></script>
+<script src="js/data.js?v=20261221b"></script>
+<script src="js/bunting.js?v=20261221b"></script>
+<script src="js/app.js?v=20261221b"></script>
+<script src="js/taste.js?v=20261221b"></script>
+<script type="module" src="js/melon3d.js?v=20261221b"></script>
 </body>
 </html>
