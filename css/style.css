@@ -258,11 +258,40 @@ body.lock { overflow: hidden; }
 .box-3d { display: none; width: 100%; aspect-ratio: 1000 / 441; min-height: 420px; border: 0; background: #EFE9DB; }
 .box-view.is-3d .box-img { display: none; }
 .box-view.is-3d .box-3d { display: block; }
-.box-3d-btn { position: absolute; top: 14px; right: 14px; z-index: 2; font: 900 15px/1 var(--font-b, inherit); padding: 10px 18px; border-radius: 99px; border: var(--line); background: var(--yel); color: var(--ink); box-shadow: 0 3px 0 var(--ink); cursor: pointer; transition: transform .15s; }
-.box-3d-btn span { font-size: 17px; margin-right: 2px; }
-.box-3d-btn:hover { transform: translateY(-2px); }
-.box-view.is-3d .box-3d-btn { background: var(--paper); }
-@media (max-width: 860px) { .box-3d { aspect-ratio: 1 / 1; min-height: 0; } .box-3d-btn { top: 10px; right: 10px; font-size: 13px; padding: 8px 13px; } }
+.box-view.is-spin .box-img, .box-view:not(.is-spin) .box-spin { display: none; }
+.box-tabs { display: flex; justify-content: center; gap: 8px; padding: 14px 12px; background: var(--paper); border-bottom: var(--line); }
+.box-tabs button, .bs-go button { font: 900 15px/1.2 var(--font-b, inherit); min-height: 44px; padding: 8px 18px; border-radius: 99px; border: var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.box-tabs button[aria-pressed="true"] { background: var(--yel); box-shadow: 0 3px 0 var(--ink); }
+.box-spin { position: relative; background: radial-gradient(ellipse at 50% 42%, #FBE3DF 0, #F3C6C0 62%, #EBB2AB 100%); }
+.bs-stage { --u: min(2.75px, .33vw); position: relative; height: calc(var(--u) * 206); min-height: 0; display: grid; place-items: center; perspective: calc(var(--u) * 1000); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; overflow: hidden; }
+.bs-stage:active { cursor: grabbing; }
+.bs-stage:focus-visible { outline: 4px solid var(--blue); outline-offset: -6px; }
+.bs-cube { position: relative; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-12deg) rotateY(-35deg); }
+.bs-face, .bs-shadow { opacity: 0; transition: opacity .4s; }
+.ready .bs-face, .ready .bs-shadow { opacity: 1; }
+.bs-face { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); left: calc(var(--u) * var(--w) / -2); top: calc(var(--u) * var(--h) / -2); }
+.bs-face img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; pointer-events: none; filter: brightness(1.05) saturate(1.1); }
+.bs-front, .bs-back { --w: 164; --h: 134; }
+.bs-left, .bs-right { --w: 78; --h: 134; }
+.bs-top { --w: 164; --h: 78; }
+.bs-front { transform: translateZ(calc(var(--u) * 39)); }
+.bs-back { transform: rotateY(180deg) translateZ(calc(var(--u) * 39)); }
+.bs-right { transform: rotateY(90deg) translateZ(calc(var(--u) * 82)); }
+.bs-left { transform: rotateY(-90deg) translateZ(calc(var(--u) * 82)); }
+.bs-top { transform: rotateX(90deg) translateZ(calc(var(--u) * 67)); }
+.bs-shadow { position: absolute; width: calc(var(--u) * 172); height: calc(var(--u) * 86); left: calc(var(--u) * -86); top: calc(var(--u) * -43); transform: rotateX(90deg) translateZ(calc(var(--u) * -68)); background: rgba(96, 32, 28, .55); filter: blur(calc(var(--u) * 5)); border-radius: 8px; }
+.bs-hint { position: absolute; right: 18px; top: 16px; font-size: 14px; font-weight: 700; color: var(--ink); background: rgba(255, 255, 255, .78); border-radius: 99px; padding: 5px 14px; transition: opacity .3s; pointer-events: none; }
+.used .bs-hint { opacity: 0; }
+.bs-go { display: flex; justify-content: center; gap: 8px; padding: 0 12px 38px; }
+.bs-go button { font-size: 14px; padding: 6px 16px; }
+.bs-go button:hover, .box-tabs button:hover { background: var(--sand); }
+@media (max-width: 860px) {
+  .box-3d { aspect-ratio: 1 / 1; min-height: 0; }
+  .bs-stage { --u: min(2.6px, .44vw); height: calc(var(--u) * 215); }
+  .box-tabs { gap: 6px; padding: 10px 8px; } .box-tabs button { font-size: 14px; padding: 8px 12px; }
+  .bs-go { gap: 6px; padding: 0 8px 18px; } .bs-go button { font-size: 13px; padding: 6px 11px; }
+  .bs-hint { top: 8px; right: 10px; font-size: 12px; padding: 3px 10px; }
+}
 .box-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); }
 .box-steps li { position: relative; padding: 22px 24px 24px 24px; }
 .box-steps li + li { border-left: 2px dashed rgba(30, 42, 31, .25); }

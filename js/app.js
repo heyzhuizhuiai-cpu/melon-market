@@ -353,22 +353,24 @@
     mark();
   }
 
-  /* ---------- 主打瓜盒：拆解圖 ↔ 3D 瓜盒（按了才載入，手機省流量） ---------- */
-  const boxView = $('#boxView'), box3dBtn = $('#box3dBtn');
-  if (boxView && box3dBtn) {
+  /* ---------- 主打瓜盒：旋轉展示｜拆解圖｜3D 拆法（3D 按了才載入，手機省流量） ---------- */
+  const boxView = $('#boxView');
+  if (boxView) {
     let frame = null;
-    box3dBtn.addEventListener('click', () => {
-      const on = !boxView.classList.contains('is-3d');
-      if (on && !frame) {
+    const tabs = [...boxView.querySelectorAll('[data-view]')];
+    tabs.forEach(b => b.addEventListener('click', () => {
+      const v = b.dataset.view;
+      if (v === '3d' && !frame) {
         frame = document.createElement('iframe');
-        frame.src = 'box3d.html?embed&mode=steps&v=20261221p';
+        frame.src = 'box3d.html?embed&mode=steps&v=20261221q';
         frame.title = '3D 瓜盒：可以拖曳旋轉，切換完整外觀、抽出內層、分層爆炸圖、拆開後功能、變喇叭動畫';
         frame.className = 'box-3d';
         boxView.appendChild(frame);
       }
-      boxView.classList.toggle('is-3d', on);
-      box3dBtn.innerHTML = on ? '<span aria-hidden="true">✕</span> 回到拆解圖' : '<span aria-hidden="true">⟳</span> 轉轉看 3D 瓜盒';
-    });
+      boxView.classList.toggle('is-spin', v === 'spin');
+      boxView.classList.toggle('is-3d', v === '3d');
+      tabs.forEach(t => t.setAttribute('aria-pressed', t === b));
+    }));
   }
 
   /* ---------- 12 家合作店家 ---------- */

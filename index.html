@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261221p">
+<link rel="stylesheet" href="css/style.css?v=20261221q">
 <!-- 等標題／內文字型載好再顯示，避免先閃一下系統字型（看起來像舊版）；最多等 1.5 秒 -->
 <style>html.wf body { opacity: 0; } body { transition: opacity .25s; }</style>
 <script>
@@ -249,9 +249,22 @@
       </div>
     </div>
     <div class="box-stage">
-      <div class="box-view" id="boxView">
-        <img src="assets/box_reuse.jpg?v=20261221p" width="2430" height="1040" alt="瓜盒拆開後：小瓜龍擴音器、西瓜杯墊、雙孔收納座" class="box-img">
-        <button type="button" class="box-3d-btn" id="box3dBtn"><span aria-hidden="true">⟳</span> 轉轉看 3D 瓜盒</button>
+      <div class="box-view is-spin" id="boxView">
+        <div class="box-tabs" role="group" aria-label="瓜盒展示方式">
+          <button type="button" data-view="spin" aria-pressed="true">轉一圈看</button>
+          <button type="button" data-view="use" aria-pressed="false">拆開變三樣</button>
+          <button type="button" data-view="3d" aria-pressed="false">3D 拆法</button>
+        </div>
+        <div class="box-spin">
+          <div class="bs-stage" id="boxSpin" role="slider" tabindex="0" aria-label="旋轉瓜盒，左右拖曳或按方向鍵" aria-valuemin="0" aria-valuemax="359" aria-valuenow="35">
+            <div class="bs-cube"><div class="bs-shadow"></div></div>
+            <span class="bs-hint" aria-hidden="true">↔ 左右拖曳轉動</span>
+          </div>
+          <div class="bs-go" role="group" aria-label="快速切換角度">
+            <button type="button" data-spin="0">正面</button><button type="button" data-spin="90">右側蓋子</button><button type="button" data-spin="180">背面</button><button type="button" data-spin="270">左側</button>
+          </div>
+        </div>
+        <img src="assets/box_reuse.jpg?v=20261221q" width="2430" height="1040" alt="瓜盒拆開後：小瓜龍擴音器、西瓜杯墊、雙孔收納座" class="box-img">
       </div>
       <ol class="box-steps">
         <li class="s1"><span class="box-n">1</span><p class="box-from">外盒</p><b>小瓜龍擴音器</b><span class="box-d">打開右側蓋子、拉出內層，撕開插槽、壓出西瓜嘴巴，蓋回蓋子再插上手機，聲音就從嘴巴出來。</span></li>
@@ -364,10 +377,11 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=20261221p"></script>
-<script src="js/bunting.js?v=20261221p"></script>
-<script src="js/app.js?v=20261221p"></script>
-<script src="js/taste.js?v=20261221p"></script>
-<script type="module" src="js/melon3d.js?v=20261221p"></script>
+<script src="js/data.js?v=20261221q"></script>
+<script src="js/bunting.js?v=20261221q"></script>
+<script src="js/app.js?v=20261221q"></script>
+<script src="js/boxspin.js?v=20261221q"></script>
+<script src="js/taste.js?v=20261221q"></script>
+<script type="module" src="js/melon3d.js?v=20261221q"></script>
 </body>
 </html>

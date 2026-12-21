@@ -1,0 +1,36 @@
+<style>body>*{display:none!important}#out{display:block!important}</style><div id="out"></div><script>(async()=>{
+const n=+new URLSearchParams(location.search).get('n'),load=s=>new Promise((a,b)=>{const i=new Image;i.onload=()=>a(i);i.onerror=()=>b(Error(s));i.src=s});
+await document.fonts.load('900 40px "Noto Sans TC"').catch(()=>{});
+const im=await load(window.PHOTO),c0=document.createElement('canvas');c0.width=c0.height=2000;const g0=c0.getContext('2d');g0.drawImage(im,0,0,2000,2000);const P=g0.getImageData(0,0,2000,2000).data;
+const yaw=n*45%360*Math.PI/180,pt=12*Math.PI/180,D=1230,C=Math.cos,S=Math.sin;
+const pj=(x,y,z)=>{y-=66;const a=x*C(yaw)-z*S(yaw),b=x*S(yaw)+z*C(yaw),v=y*C(pt)-b*S(pt),w=D-(b*C(pt)+y*S(pt)),f=1000/Math.tan(6*Math.PI/180)/w;return[1000+a*f*.949,1000-v*f]};
+const X=82,Z=39,H=134,F={front:{b:[0,212,164,134],q:[[-X,H,Z],[X,H,Z],[X,0,Z],[-X,0,Z]]},right:{b:[164,212,78,134],gr:1,q:[[X,H,Z],[X,H,-Z],[X,0,-Z],[X,0,Z]]},back:{b:[0,0,164,134],rot:1,q:[[X,H,-Z],[-X,H,-Z],[-X,0,-Z],[X,0,-Z]]},left:{b:[-78,212,78,134],gr:1,q:[[-X,H,-Z],[-X,H,Z],[-X,0,Z],[-X,0,-Z]]},top:{b:[0,134,164,78],q:[[-X,H,-Z],[X,H,-Z],[X,H,Z],[-X,H,Z]]}};
+const solve=(s,d)=>{const A=[];for(let i=0;i<4;i++){const[x,y]=s[i],[u,v]=d[i];A.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v])}for(let i=0;i<8;i++){let p=i;for(let r=i;r<8;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];for(let r=0;r<8;r++)if(r!==i){const f=A[r][i]/A[i][i];for(let c=i;c<9;c++)A[r][c]-=f*A[i][c]}}return A.map((r,i)=>r[8]/r[i])};
+const K=7,vis={1:['front','right','top'],2:['right','top'],3:['back','right','top'],4:['back','top'],5:['back','left','top'],6:['left','top'],7:['front','left','top'],8:['front','top']}[n];
+for(const k of vis){const f=F[k],[bx,by,bw,bh]=f.b,w=bw*K,h=bh*K;
+ let ph=f.q.map(p=>pj(...p));
+ const T=document.createElement('canvas');T.width=w;T.height=h;const t=T.getContext('2d',{willReadFrequently:true});
+ const sv=await load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w*2}" height="${h*2}" viewBox="${f.b.join(' ')}" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">${DG.art(ASSET)}<path d="${DG.PF[0]}" fill="none" stroke="#2E6F8E" stroke-width=".5" stroke-dasharray="1.2 1.3"/></svg>`));
+ t.imageSmoothingQuality='high';if(f.rot){t.translate(w,h);t.rotate(Math.PI)}t.drawImage(sv,0,0,w,h);t.resetTransform();
+ const A=t.getImageData(0,0,w,h),a=A.data,hm=solve([[0,0],[w,0],[w,h],[0,h]],ph),N=w*h,R=[0,1,2].map(()=>new Float32Array(N));
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const q=hm[6]*(x+.5)+hm[7]*(y+.5)+1,u=Math.max(0,Math.min(1998,(hm[0]*(x+.5)+hm[1]*(y+.5)+hm[2])/q-.5)),v=Math.max(0,Math.min(1998,(hm[3]*(x+.5)+hm[4]*(y+.5)+hm[5])/q-.5)),U=u|0,V=v|0,e=u-U,g=v-V,i=(V*2000+U)*4;for(let c=0;c<3;c++)R[c][y*w+x]=(P[i+c]*(1-e)+P[i+4+c]*e)*(1-g)+(P[i+8000+c]*(1-e)+P[i+8004+c]*e)*g}
+ // 純紙面：避開邊緣、圖案
+ const mg=Math.round(K*(k==='top'?4:3.2));let ok=new Uint8Array(N);
+ const med=[0,1,2].map(c=>{const s=[];for(let i=0;i<N;i+=37)s.push(R[c][i]);s.sort((p,q)=>p-q);return s[Math.floor(s.length*(f.gr?.45:.6))]});
+ for(let y=mg;y<h-mg;y++)for(let x=mg;x<w-mg;x++){const i=y*w+x,d=Math.max(...[0,1,2].map(c=>Math.abs(R[c][i]-med[c])));ok[i]=d<(f.gr?34:26)&&!(n===8&&k==='front'&&x>.64*w&&x<.92*w&&y>.51*h&&y<.84*h)?1:0}
+ const er=Uint8Array.from(ok),rr=4;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(!ok[y*w+x])for(let p=-rr;p<=rr;p++){const yy=y+p;if(yy<0||yy>=h)continue;for(let q=-rr;q<=rr;q++){const xx=x+q;if(xx>=0&&xx<w)er[yy*w+xx]=0}}
+ const blur=(I,r)=>{for(let z=0;z<3;z++){const t1=new Float32Array(N),o=new Float32Array(N);for(let y=0;y<h;y++){let s=0;for(let x=-r;x<w;x++){if(x+r<w)s+=I[y*w+x+r];if(x-r-1>=0)s-=I[y*w+x-r-1];if(x>=0)t1[y*w+x]=s/(2*r+1)}}for(let x=0;x<w;x++){let s=0;for(let y=-r;y<h;y++){if(y+r<h)s+=t1[(y+r)*w+x];if(y-r-1>=0)s-=t1[(y-r-1)*w+x];if(y>=0)o[y*w+x]=s/(2*r+1)}}I=o}return I};
+ const mk=r=>{const m=blur(Float32Array.from(er),r);return[m,R.map(ch=>blur(ch.map((v,i)=>er[i]?v:0),r))]},s1=mk(18),s2=mk(90);
+ const sm=[0,1,2].map(c=>{const z=(3*K*w+Math.floor(w/2))*4;return a[z+c]}),INK=[224,216,200];
+ const out=t.createImageData(w,h),o=out.data;let miss=0;
+ for(let i=0;i<N;i++){const e=Math.min(1,s1[0][i]/.25);if(!er[i])miss++;const x=i%w,y=i/w|0,B=[0,1,2].map(c=>{const p=s1[0][i]>1e-4?s1[1][c][i]/s1[0][i]:med[c],q=s2[0][i]>1e-4?s2[1][c][i]/s2[0][i]:med[c];return p*e+q*(1-e)});
+  let gr=(Math.random()+Math.random()-1)*3;if(er[i])gr=(R[1][i]-B[1])*.9;gr=Math.max(-6,Math.min(6,gr));
+  const j=i*4;if(f.gr){const al=Math.max(0,Math.min(1,(a[j+2]-sm[2])/(255-sm[2]))),l=B[1]/138;for(let c=0;c<3;c++)o[j+c]=B[c]*(1-al)+INK[c]*Math.min(1.12,Math.max(.72,l))*al+gr}else for(let c=0;c<3;c++)o[j+c]=B[c]*Math.min(1,a[j+c]/sm[c])+gr;o[j+3]=255}
+ t.putImageData(out,0,0);
+ // 摺邊：紙邊亮線＋暗邊
+ const ed=(x,y,ww,hh,c)=>{t.fillStyle=c;t.fillRect(x,y,ww,hh)};
+ if(k==='back'){const r=12*K,cy=h/2;t.save();t.beginPath();t.arc(0,cy,r,0,7);t.fillStyle='#5f9a33';t.fill();t.clip();const gd=t.createRadialGradient(-3,cy+7,r*.72,-3,cy+7,r*1.12);gd.addColorStop(0,'rgba(20,45,8,0)');gd.addColorStop(1,'rgba(20,45,8,.5)');t.fillStyle=gd;t.fillRect(0,cy-r,r,2*r);t.restore();t.beginPath();t.arc(0,cy,r,0,7);t.lineWidth=2;t.strokeStyle='rgba(255,252,240,.85)';t.stroke()}
+ if(f.gr){ed(0,0,w,3,'rgba(120,88,58,.75)');ed(0,3,w,5,'rgba(20,45,8,.22)');ed(0,h-3,w,3,'rgba(120,88,58,.6)')}
+ const L=t.createLinearGradient(0,0,w,0);L.addColorStop(0,'rgba(255,255,255,.3)');L.addColorStop(6/w,'rgba(255,255,255,0)');L.addColorStop(1-6/w,'rgba(255,255,255,0)');L.addColorStop(1,'rgba(255,255,255,.3)');t.fillStyle=L;t.fillRect(0,0,w,h);
+ const e=document.createElement('pre');e.textContent=`@@${k}_${n}|${miss/N}|${med.map(v=>v|0)}|${sm}|${T.toDataURL('image/webp',.86).split(',')[1]}`;document.getElementById('out').append(e)}
+})().catch(e=>{document.getElementById('out').textContent='ERR '+e.stack})</script></body></html>
