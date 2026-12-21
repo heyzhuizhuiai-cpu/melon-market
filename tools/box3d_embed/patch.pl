@@ -5,7 +5,7 @@ r("\@media (max-width:760px){.panel{left:12px", "\@media (max-width:760px){.pane
 my $i=index($_,'</style></head>');die if $i<0;substr($_,$i,0)=$c;
 r('<div class="loading" id="loading">','<div id="cap" aria-live="polite"></div><div class="loading" id="loading">');
 r("(async()=>{\nconst \$=i=>document.getElementById(i),cv=\$('c'),q=new URLSearchParams(location.search),","(async()=>{\nconst \$=i=>document.getElementById(i),cv=\$('c'),q=new URLSearchParams(location.search),EM=q.has('embed'),CUT=q.has('cutout'),");
-r("const CAM={assembled","if(EM){document.body.classList.add('embed');if(q.has('shot'))document.body.classList.add('shot');if(CUT)document.body.classList.add('cut');\$('loading').textContent='3D 瓜盒載入中…';const N=innerWidth<=560?{assembled:'外觀',inside:'內層',explode:'爆炸圖',reuse:'新功能',steps:'變喇叭'}:{steps:'變喇叭動畫'};for(const k in N)document.querySelector(`[data-mode=\${k}]`).textContent=N[k]}\nconst CAM={assembled");
+r("const CAM={assembled","if(EM){document.body.classList.add('embed');if(q.has('shot'))document.body.classList.add('shot');if(CUT)document.body.classList.add('cut');\$('loading').textContent='3D 瓜盒載入中…';const nm=()=>{const N=innerWidth<=620?{assembled:'外觀',inside:'內層',explode:'爆炸圖',reuse:'新功能',steps:'變喇叭'}:{assembled:'完整外觀',inside:'抽出內層',explode:'分層爆炸圖',reuse:'拆開後功能',steps:'變喇叭動畫'};for(const k in N)document.querySelector(`[data-mode=\${k}]`).textContent=N[k]};nm();addEventListener('resize',nm)}\nconst CAM={assembled");
 r("await DG3D(cv,{k:6,raw:1})","await DG3D(cv,{k:6,raw:1,alpha:CUT})");
 r("antialias: true, preserveDrawingBuffer: true }","antialias: true, alpha: !!opt.alpha, preserveDrawingBuffer: true }");
 r("S.background = new T.Color('#EFE9DB');","if (!opt.alpha) S.background = new T.Color('#EFE9DB');");
