@@ -361,7 +361,7 @@
       const on = !boxView.classList.contains('is-3d');
       if (on && !frame) {
         frame = document.createElement('iframe');
-        frame.src = 'box3d.html?embed&mode=steps&v=20261221n';
+        frame.src = 'box3d.html?embed&mode=steps&v=20261221p';
         frame.title = '3D 瓜盒：可以拖曳旋轉，切換完整外觀、抽出內層、分層爆炸圖、拆開後功能、變喇叭動畫';
         frame.className = 'box-3d';
         boxView.appendChild(frame);
