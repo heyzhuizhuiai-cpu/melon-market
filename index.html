@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261221q">
+<link rel="stylesheet" href="css/style.css?v=20261221r">
 <!-- 等標題／內文字型載好再顯示，避免先閃一下系統字型（看起來像舊版）；最多等 1.5 秒 -->
 <style>html.wf body { opacity: 0; } body { transition: opacity .25s; }</style>
 <script>
@@ -239,6 +239,7 @@
         <ul class="box-spec" aria-label="瓜盒規格">
           <li><b>尺寸</b>約 166 × 80 × 136 mm（打樣中）</li>
           <li><b>結構</b>3 片紙板・全部免膠</li>
+          <li><b>紙材</b>300–350 g 白卡（打樣中）</li>
           <li><b>內含</b>後龍西瓜氣泡飲 330ml × 2</li>
         </ul>
       </div>
@@ -249,28 +250,24 @@
       </div>
     </div>
     <div class="box-stage">
-      <div class="box-view is-spin" id="boxView">
-        <div class="box-tabs" role="group" aria-label="瓜盒展示方式">
-          <button type="button" data-view="spin" aria-pressed="true">轉一圈看</button>
-          <button type="button" data-view="use" aria-pressed="false">拆開變三樣</button>
-          <button type="button" data-view="3d" aria-pressed="false">3D 拆法</button>
-        </div>
-        <div class="box-spin">
-          <div class="bs-stage" id="boxSpin" role="slider" tabindex="0" aria-label="旋轉瓜盒，左右拖曳或按方向鍵" aria-valuemin="0" aria-valuemax="359" aria-valuenow="35">
-            <div class="bs-cube"><div class="bs-shadow"></div></div>
-            <span class="bs-hint" aria-hidden="true">↔ 左右拖曳轉動</span>
-          </div>
-          <div class="bs-go" role="group" aria-label="快速切換角度">
-            <button type="button" data-spin="0">正面</button><button type="button" data-spin="90">右側蓋子</button><button type="button" data-spin="180">背面</button><button type="button" data-spin="270">左側</button>
-          </div>
-        </div>
-        <img src="assets/box_reuse.jpg?v=20261221q" width="2430" height="1040" alt="瓜盒拆開後：小瓜龍擴音器、西瓜杯墊、雙孔收納座" class="box-img">
+      <div class="box-view" id="boxView">
+        <img src="assets/box_reuse.jpg?v=20261221r" width="2430" height="1040" alt="瓜盒拆開後：小瓜龍擴音器、西瓜杯墊、雙孔收納座" class="box-img">
+        <span class="box-hint" aria-hidden="true">↔ 左右拖曳轉動</span>
       </div>
       <ol class="box-steps">
         <li class="s1"><span class="box-n">1</span><p class="box-from">外盒</p><b>小瓜龍擴音器</b><span class="box-d">打開右側蓋子、拉出內層，撕開插槽、壓出西瓜嘴巴，蓋回蓋子再插上手機，聲音就從嘴巴出來。</span></li>
         <li class="s2"><span class="box-n">2</span><p class="box-from">上層</p><b>西瓜杯墊 × 2</b><span class="box-d">沿撕線取下，剛好放兩罐氣泡飲。</span></li>
         <li class="s3"><span class="box-n">3</span><p class="box-from">下層</p><b>雙孔收納座</b><span class="box-d">筆、餐具、試吃牙籤都放得下。</span></li>
       </ol>
+    </div>
+    <div class="box-mat">
+      <h3 class="mat-h">拿在手上的樣子</h3>
+      <ul class="mat-list">
+        <li><img src="assets/material/paper.jpg?v=20261221r" width="900" height="675" loading="lazy" alt="瓜盒正面近拍：米白卡紙上印著綠色 LOGO，看得到細細的紙紋"><b>霧面紙感</b><span>不上亮膜，米白紙面帶細細的紙紋，不反光。</span></li>
+        <li><img src="assets/material/edge.jpg?v=20261221r" width="900" height="675" loading="lazy" alt="瓜盒右上角近拍：白卡摺線與綠色側蓋的接縫"><b>厚磅白卡</b><span>300–350 g 卡紙，摺線俐落，全盒不用膠水。</span></li>
+        <li><img src="assets/material/print.jpg?v=20261221r" width="900" height="675" loading="lazy" alt="瓜盒正面近拍：小瓜龍站在西瓜切片上的印刷圖案"><b>整盒同一種紙</b><span>直接印在紙上，三片都是同一種卡紙，用完好回收。</span></li>
+      </ul>
+      <p class="mat-note">圖片為模擬圖，實際紙材以打樣為準。</p>
     </div>
   </section>
 
@@ -377,11 +374,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=20261221q"></script>
-<script src="js/bunting.js?v=20261221q"></script>
-<script src="js/app.js?v=20261221q"></script>
-<script src="js/boxspin.js?v=20261221q"></script>
-<script src="js/taste.js?v=20261221q"></script>
-<script type="module" src="js/melon3d.js?v=20261221q"></script>
+<script src="js/data.js?v=20261221r"></script>
+<script src="js/bunting.js?v=20261221r"></script>
+<script src="js/app.js?v=20261221r"></script>
+<script src="js/taste.js?v=20261221r"></script>
+<script type="module" src="js/melon3d.js?v=20261221r"></script>
 </body>
 </html>
