@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261224d">
+<link rel="stylesheet" href="css/style.css?v=20261224i">
 <!-- 等標題／內文字型載好再顯示，避免先閃一下系統字型（看起來像舊版）；最多等 1.5 秒 -->
 <style>html.wf body { opacity: 0; } body { transition: opacity .25s; }</style>
 <script>
@@ -113,7 +113,7 @@
         <svg class="ab-doodle ab-d1" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 20 q6 -14 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#457E9A" stroke-width="4" stroke-linecap="round"/></svg>
         <ul class="ab-stats">
           <li><b>12</b><span>家合作店家</span></li>
-          <li><b>6</b><span>章換 30 元抵用券</span></li>
+          <li><b>6</b><span>章換抵用券<br>或隱藏版徽章</span></li>
           <li><b>週末</b><span>整個產季都在</span></li>
         </ul>
       </div>
@@ -130,8 +130,8 @@
     </div>
     <div class="feat">
       <article class="red"><span class="ft-n">01</span><span class="ft-big" aria-hidden="true">吃</span><h3>吃瓜</h3><p>12 家合作店家推出西瓜限定品項：冰沙、豆花、氣泡飲、西瓜菠蘿。</p><a href="#stores">看 12 家店家 →</a></article>
-      <article class="blue"><span class="ft-n">02</span><span class="ft-big" aria-hidden="true">聽</span><h3>聽瓜</h3><p>外埔海風、瓜田蟬鳴、切瓜咔嚓聲——用手機打開聲音地圖，聽見後龍。</p><a href="#guide">打開聲音地圖 →</a></article>
-      <article class="green"><span class="ft-n">03</span><span class="ft-big" aria-hidden="true">集</span><h3>集瓜章</h3><p>掃店家 QR Code 蓋章，集 6 章，30 元抵用券和限量隱藏版徽章二選一；集滿 12 章抽巨型扭蛋。</p><a href="#guide">看集章方式 →</a></article>
+      <article class="blue"><span class="ft-n">02</span><span class="ft-big" aria-hidden="true">聽</span><h3>聽瓜</h3><p>外埔海風、瓜田蟬鳴、切瓜咔嚓聲——用手機打開聲音地圖，聽見後龍。</p><a data-guide="#/sound" href="#guide">打開聲音地圖 →</a></article>
+      <article class="green"><span class="ft-n">03</span><span class="ft-big" aria-hidden="true">集</span><h3>集瓜章</h3><p>掃店家 QR Code 蓋章，集 6 章，30 元抵用券和限量隱藏版徽章二選一；集滿 12 章抽巨型扭蛋。</p><a data-guide="#/stamps" href="#guide">打開集章頁 →</a></article>
     </div>
   </section>
 
@@ -275,12 +275,21 @@
   <!-- 數位手冊 -->
   <section class="sec" id="guide">
     <div class="guide">
-      <div>
+      <div class="gd-txt">
         <h2 class="h2 left"><span>GUIDE</span>數位瓜點手冊</h2>
-        <p>逛市集前先打開：吃貨地圖、線上集章、後龍聲音地圖、三個小遊戲。瓜盒背面的 QR Code 也是連到這裡。</p>
+        <p>逛市集前先打開，不用下載。<br>瓜盒背面的 QR Code 也是連到這裡。</p>
+        <ul class="gd-list">
+          <li><a data-guide="#/map"><b>吃</b><span>吃貨地圖<small>12 家店在哪、賣什麼</small></span></a></li>
+          <li><a data-guide="#/stamps"><b>集</b><span>集瓜章<small>集 6 章選一份獎勵</small></span></a></li>
+          <li><a data-guide="#/sound"><b>聽</b><span>聲音地圖<small>聽海風、蟬鳴和火車</small></span></a></li>
+          <li><a data-guide="#/play"><b>玩</b><span>小遊戲<small>三個任務章等你拿</small></span></a></li>
+        </ul>
         <a class="btn" id="guideLink" target="_blank" rel="noopener">打開數位手冊</a>
       </div>
-      <img src="assets/xiaogualong.png" alt="" class="guide-dragon">
+      <div class="gd-phones">
+        <div class="gd-ph back"><img src="assets/guide_stamps.webp" width="480" height="984" loading="lazy" alt="手冊的集章頁：集滿 6 章，選抵用券或隱藏版徽章"></div>
+        <div class="gd-ph front"><img src="assets/guide_home.webp" width="480" height="984" loading="lazy" alt="手冊首頁：瓜點聲活小火車和集章地圖"></div>
+      </div>
     </div>
   </section>
 
@@ -400,9 +409,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=20261224d"></script>
+<script src="js/data.js?v=20261224i"></script>
 <script src="js/bunting.js?v=20261223z"></script>
-<script src="js/app.js?v=20261224d"></script>
+<script src="js/app.js?v=20261224i"></script>
 <script src="js/taste.js?v=20261223zc"></script>
 <script type="module" src="js/melon3d.js?v=20261223za"></script>
 </body>

@@ -67,17 +67,29 @@
     });
   }
   $('#guideLink').href = D.event.guide;
+  // 直接打開手冊的某一頁
+  document.querySelectorAll('[data-guide]').forEach(a => { a.href = D.event.guide + a.dataset.guide; a.target = '_blank'; a.rel = 'noopener'; });
   const footGuide = $('#footGuide'); if (footGuide) footGuide.href = D.event.guide;
 
-  // 小瓜龍貼圖：已完成的放圖，其餘是「?」空格，總數依 stickers.total
+  // 小瓜龍貼圖：16 格色塊剪影，從 stickers.start 起每天公布一張；還沒畫的用「?」剪影
   const S = D.stickers;
   $('#stkLead').textContent = S.note;
-  $('#stkGrid').innerHTML = Array.from({ length: S.total }, (_, i) => {
-    const it = S.items[i], n = String(i + 1).padStart(2, '0');
-    return it
-      ? `<li class="stk"><img src="${esc(it.src)}" alt="${esc(it.alt)}" loading="lazy"></li>`
-      : `<li class="stk empty" aria-label="第 ${n} 張貼圖，製作中"><b aria-hidden="true">?</b><small aria-hidden="true">${n}</small></li>`;
-  }).join('');
+  {
+    const day0 = new Date(S.start + 'T00:00:00'), now = new Date();
+    const at = i => new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + i);
+    const q = new URLSearchParams(location.search).get('stk');
+    const n = q !== null && /^\d+$/.test(q) ? +q : Array.from({ length: S.total }).filter((_, i) => at(i) <= now).length;
+    $('#stkGrid').innerHTML = Array.from({ length: S.total }, (_, i) => {
+      const it = S.items[i], d = at(i), md = `${d.getMonth() + 1}/${d.getDate()}`;
+      if (it && i < n) return `<li class="stk${i === n - 1 ? ' new' : ''}"><img src="${esc(it.src)}" alt="${esc(it.alt)}" loading="lazy">${i === n - 1 ? '<em>今天公布</em>' : ''}</li>`;
+      const when = i < n ? '準備中' : i === n ? '明天公布' : md;
+      return `<li class="stk lock c${(i + (i >> 2)) % 4}"><button type="button" data-when="${i < n ? '這張還在畫，再等一下' : i === n ? '明天公布，再來看看' : md + ' 公布，再來看看'}" aria-label="第 ${i + 1} 張，${when}"><img src="${esc(it ? it.src : 'assets/xiaogualong.png')}" alt="" loading="lazy">${it ? '' : '<b aria-hidden="true">?</b>'}<small>${when}</small></button></li>`;
+    }).join('');
+    $('#stkGrid').addEventListener('click', e => {
+      const b = e.target.closest('[data-when]'); if (!b) return;
+      b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); toast(b.dataset.when);
+    });
+  }
   const stkLink = $('#stkLink');
   if (S.lineUrl) { stkLink.href = S.lineUrl; stkLink.textContent = '到 LINE 貼圖小舖下載'; }
   else { stkLink.removeAttribute('href'); stkLink.setAttribute('aria-disabled', 'true'); stkLink.classList.add('soon'); stkLink.textContent = 'LINE 貼圖・即將上架'; }
@@ -150,8 +162,9 @@
       const b = e.target.closest('[data-lb]'); if (!b) return;
       id = b.dataset.lb; const p = byId(id);
       lb.querySelector('.lb-s').innerHTML = p.views.map((v, i) => `<button type="button" data-lbk="${i}" aria-label="${esc(v.label)}"><img src="${v.src}" alt=""></button>`).join('');
-      lb.showModal(); show(view[id] || 0);
+      lb.showModal(); show(view[id] || 0); layerSync();
     });
+    lb.addEventListener('close', () => layerSync());
     lb.addEventListener('click', e => {
       if (e.target === lb || e.target.closest('.lb-x')) return lb.close();
       if (e.target.closest('.lb-more')) { lb.close(); return productDetail(id); }
@@ -401,15 +414,44 @@
     setCart(c);
   });
 
+  /* ---------- 手機「返回」先關視窗 ----------
+     打開購物車、彈窗或大圖時多放一筆瀏覽紀錄，按返回只關視窗，不會離開網站 */
+  let layerOn = false, layerSkip = false, layerT = 0;
+  const layerAny = () => !$('#modal').hidden || $('#drawer').classList.contains('open') || !!($('#lb') && $('#lb').open);
+  const isLayer = () => !!(history.state && history.state.mmLayer);
+  function layerSync() {           // 等一下再比對：購物車換到結帳這種「關一個、開一個」只算同一層
+    clearTimeout(layerT);
+    layerT = setTimeout(() => {
+      const open = layerAny();
+      if (open && !layerOn) {
+        layerOn = true;
+        if (!isLayer()) { history.scrollRestoration = 'manual'; history.pushState({ mmLayer: 1 }, ''); }
+      } else if (!open && layerOn) {
+        layerOn = false;
+        if (isLayer()) { layerSkip = true; history.back(); } else history.scrollRestoration = 'auto';   // 點了站內連結就已經換了一筆紀錄
+      }
+    }, 0);
+  }
+  addEventListener('popstate', () => {
+    if (isLayer()) return;
+    history.scrollRestoration = 'auto';
+    if (layerSkip) { layerSkip = false; return; }
+    if (!layerOn) return;
+    layerOn = false;
+    if ($('#lb') && $('#lb').open) $('#lb').close();
+    if (!$('#modal').hidden) closeModal();
+    if ($('#drawer').classList.contains('open')) closeDrawer();
+  });
+
   let lastFocus = null;
   function openDrawer() {
     lastFocus = document.activeElement; $('#toast').classList.remove('on');   // 別讓提示蓋住購物車
     $('#scrim').hidden = false; $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false');
-    document.body.classList.add('lock'); setTimeout(() => $('#cartClose').focus(), 50);
+    document.body.classList.add('lock'); setTimeout(() => $('#cartClose').focus(), 50); layerSync();
   }
   function closeDrawer() {
     $('#scrim').hidden = true; $('#drawer').classList.remove('open'); $('#drawer').setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('lock'); if (lastFocus) lastFocus.focus();
+    document.body.classList.remove('lock'); if (lastFocus) lastFocus.focus(); layerSync();
   }
   $('#cartBtn').addEventListener('click', openDrawer);
   $('#cartClose').addEventListener('click', closeDrawer);
@@ -425,13 +467,14 @@
   function openModal(html) {
     if ($('#modal').hidden) modalFrom = document.activeElement;
     $('#modalBody').innerHTML = html; $('#modal').hidden = false; document.body.classList.add('lock');
-    $('#modal .modal-box').scrollTop = 0;
+    $('#modal .modal-box').scrollTop = 0; layerSync();
     setTimeout(() => { const f = $('#modalBody input, #modalBody button, #modalBody a'); ($('#modalBody .bd') || !f ? $('#modalClose') : f).focus({ preventScroll: true }); }, 50);
   }
   function closeModal() {
     $('#modal').hidden = true; document.body.classList.remove('lock');
     if ($('#modalBody .bd')) $('#modalBody').innerHTML = ''; // 停掉 3D，不在背景耗電
     if (modalFrom && modalFrom.isConnected) modalFrom.focus({ preventScroll: true });
+    layerSync();
   }
   $('#modalClose').addEventListener('click', closeModal);
   $('#modal').addEventListener('click', e => { if (e.target.id === 'modal' || e.target.closest('[data-close]')) closeModal(); });
