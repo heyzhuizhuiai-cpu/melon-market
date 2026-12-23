@@ -138,6 +138,7 @@
   let fpT; addEventListener('resize', () => { clearTimeout(fpT); fpT = setTimeout(fitPromo, 150); });
   // 商品詳細：點圖片或名稱，用同一個對話框（和結帳共用）
   function productDetail(id) {
+    if (id === 'P01') return boxDetail(); // 瓜盒有專屬的完整介紹
     const p = D.products.find(x => x.id === id); if (!p) return;
     const o = optOf(p, sel[p.id]), it = item(keyOf(p, o));
     const how = [p.ship ? '可宅配' : '限市集自取', p.ship && p.pickup ? '可市集自取' : '', p.shipIncl ? '含運費' : ''].filter(Boolean);
@@ -156,11 +157,79 @@
         </div>
       </div>`);
   }
+  // 瓜盒完整介紹：3D 展示、三個用途、可放大的照片
+  function boxDetail() {
+    openModal($('#boxTpl').innerHTML);
+    boxFoot(); box3d(); boxMat();
+  }
+  function boxFoot() {
+    const p = D.products.find(x => x.id === 'P01'), o = optOf(p, sel.P01), it = item(keyOf(p, o));
+    $('#boxFoot').innerHTML = `
+      <div class="opts" role="radiogroup" aria-label="瓜盒規格">${p.opts.map(x => `
+        <button type="button" role="radio" aria-checked="${x === o}" data-dopt="P01:${x.id}">${esc(x.label)}${x.save ? `<em>${esc(x.save)}</em>` : ''}</button>`).join('')}</div>
+      <span class="pd-p">${money(it.price)}</span><button class="btn" data-add="${it.key}">加入購物車</button>`;
+  }
+  // 載好前先顯示拆解圖
+  function box3d() {
+    const view = $('#boxView'), frame = document.createElement('iframe');
+    frame.src = 'box3d.html?embed&mode=steps&v=20261221y';
+    frame.title = '3D 瓜盒：可以拖曳旋轉，切換完整外觀、抽出內層、分層爆炸圖、拆開後功能、變喇叭動畫';
+    frame.className = 'box-3d';
+    frame.addEventListener('load', () => {
+      view.classList.add('is-3d');
+      try { frame.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); }); } catch (e) {}
+    });
+    view.appendChild(frame);
+  }
+  // 照片：點哪裡放大哪裡，放大後拖曳看細節，再點一下還原
+  function boxMat() {
+    $('#boxDesc').textContent = D.products.find(x => x.id === 'P01').desc;
+    const mat = $('#boxMat'), pic = mat.querySelector('.mat-pic'), zoom = mat.querySelector('.mat-zoom'), btn = mat.querySelector('.mat-back');
+    const Z = 2.8;
+    let on = false, x = 0, y = 0, drag = null;
+    const draw = () => {
+      const w = pic.clientWidth, h = pic.clientHeight;
+      x = Math.max(w * (1 - Z), Math.min(0, x)); y = Math.max(h * (1 - Z), Math.min(0, y)); // 不讓照片露出邊界
+      zoom.style.transform = on ? `translate(${x}px, ${y}px) scale(${Z})` : '';
+    };
+    // px、py：要放大到正中央的位置（0–1）
+    const set = (v, px = .5, py = .5) => {
+      on = v; x = pic.clientWidth * (.5 - px * Z); y = pic.clientHeight * (.5 - py * Z);
+      mat.classList.toggle('is-zoom', on); btn.setAttribute('aria-pressed', on); btn.textContent = on ? '看整張' : '放大看細節';
+      draw();
+    };
+    pic.addEventListener('pointerdown', e => {
+      if (e.button || e.target === btn) return;
+      drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x, y, moved: false };
+      if (on) pic.setPointerCapture(e.pointerId);
+    });
+    pic.addEventListener('pointermove', e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+      if (Math.hypot(dx, dy) > 6) drag.moved = true;
+      if (on && drag.moved) { mat.classList.add('is-drag'); x = drag.x + dx; y = drag.y + dy; draw(); }
+    });
+    pic.addEventListener('pointerup', e => {
+      const d = drag; drag = null; mat.classList.remove('is-drag');
+      if (!d || d.moved) return;
+      const r = pic.getBoundingClientRect();
+      set(!on, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    });
+    pic.addEventListener('pointercancel', () => { drag = null; mat.classList.remove('is-drag'); });
+    btn.addEventListener('click', () => set(!on, .4, .45));
+    btn.addEventListener('keydown', e => { // 鍵盤：放大後用方向鍵移動
+      const k = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+      if (!on || !k) return;
+      e.preventDefault(); x += k[0] * 80; y += k[1] * 80; draw();
+    });
+  }
+  document.addEventListener('click', e => { if (e.target.closest('[data-boxmore]')) boxDetail(); });
   $('#grid').addEventListener('click', e => { const b = e.target.closest('[data-pd]'); if (b) productDetail(b.dataset.pd); });
   $('#modalBody').addEventListener('click', e => {
     const b = e.target.closest('[data-dopt]'); if (!b) return;
     const [id, oid] = b.dataset.dopt.split(':');
-    sel[id] = oid; renderShop(); productDetail(id);
+    sel[id] = oid; renderShop();
+    if (id === 'P01') boxFoot(); else productDetail(id);
     $(`[data-dopt="${id}:${oid}"]`).focus();
   });
   $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; renderShop(); } });
@@ -235,11 +304,18 @@
   document.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) add(b.dataset.add); });
 
   /* ---------- 結帳（展示用） ---------- */
+  let modalFrom = null; // 關閉後把焦點還給原本點的按鈕
   function openModal(html) {
+    if ($('#modal').hidden) modalFrom = document.activeElement;
     $('#modalBody').innerHTML = html; $('#modal').hidden = false; document.body.classList.add('lock');
-    setTimeout(() => { const f = $('#modalBody input, #modalBody button, #modalBody a'); (f || $('#modalClose')).focus(); }, 50);
+    $('#modal .modal-box').scrollTop = 0;
+    setTimeout(() => { const f = $('#modalBody input, #modalBody button, #modalBody a'); ($('#modalBody .bd') || !f ? $('#modalClose') : f).focus({ preventScroll: true }); }, 50);
   }
-  function closeModal() { $('#modal').hidden = true; document.body.classList.remove('lock'); }
+  function closeModal() {
+    $('#modal').hidden = true; document.body.classList.remove('lock');
+    if ($('#modalBody .bd')) $('#modalBody').innerHTML = ''; // 停掉 3D，不在背景耗電
+    if (modalFrom && modalFrom.isConnected) modalFrom.focus({ preventScroll: true });
+  }
   $('#modalClose').addEventListener('click', closeModal);
   $('#modal').addEventListener('click', e => { if (e.target.id === 'modal' || e.target.closest('[data-close]')) closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#modal').hidden) closeModal(); else if ($('#drawer').classList.contains('open')) closeDrawer(); } });
@@ -351,22 +427,6 @@
     };
     addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
     mark();
-  }
-
-  /* ---------- 主打瓜盒：3D 功能展示（快捲到才載入；載好前先顯示拆解圖） ---------- */
-  const boxView = $('#boxView');
-  if (boxView) {
-    const io = new IntersectionObserver(es => {
-      if (!es.some(e => e.isIntersecting)) return;
-      io.disconnect();
-      const frame = document.createElement('iframe');
-      frame.src = 'box3d.html?embed&mode=steps&v=20261221r';
-      frame.title = '3D 瓜盒：可以拖曳旋轉，切換完整外觀、抽出內層、分層爆炸圖、拆開後功能、變喇叭動畫';
-      frame.className = 'box-3d';
-      frame.addEventListener('load', () => boxView.classList.add('is-3d'));
-      boxView.appendChild(frame);
-    }, { rootMargin: '800px' });
-    io.observe(boxView);
   }
 
   /* ---------- 12 家合作店家 ---------- */

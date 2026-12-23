@@ -137,11 +137,13 @@ body.lock { overflow: hidden; }
 .about-txt { position: relative; }
 .about-txt > p.ab-lead { font-size: clamp(19px, 1.7vw, 22px); font-weight: 700; color: var(--ink); line-height: 1.7; margin-bottom: 14px; }
 .about-txt > p:not(.ab-k) { line-height: 1.95; }
+/* 西瓜籽排在句號後面，跟著文字走，不會壓到字 */
+.ab-end { white-space: nowrap; }
+.ab-seeds { width: 34px; height: 34px; margin: -8px 0 -8px 2px; vertical-align: middle; }
 .hl { font-weight: 900; color: var(--g2); background: linear-gradient(transparent 62%, #DCEBC8 62%); padding: 0 1px; }
 .ab-doodle { position: absolute; pointer-events: none; }
 .ab-d1 { width: 54px; right: 2%; top: 58px; transform: rotate(-8deg); }
-.ab-d2 { width: 34px; right: 10%; bottom: 112px; opacity: .85; }
-@media (max-width: 860px) { .ab-d1 { top: 6px; right: 0; width: 42px; } .ab-d2 { display: none; } }
+@media (max-width: 860px) { .ab-d1 { top: 6px; right: 0; width: 42px; } }
 .ab-stats { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 26px; border-top: var(--line); }
 .ab-stats li { padding: 14px 10px 0 0; display: grid; gap: 2px; }
 .ab-stats li + li { padding-left: 14px; border-left: 2px dashed #CFC6AC; }
@@ -239,60 +241,85 @@ body.lock { overflow: hidden; }
   .st-meta, .st-cat { display: none; }
   .st-item { margin: 2px 0 0; font-size: 12.5px; line-height: 1.45; }
 }
-/* 主打瓜盒：上方標題＋購買，下方大圖與三個用途卡片接在同一張卡裡 */
-.box-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; max-width: 1150px; margin: 0 auto 28px; }
-.box-head .h2 { margin-bottom: 10px; }
-.box-lead { font-family: var(--font-h); font-synthesis: none; font-size: clamp(20px, 2vw, 26px); color: var(--ink); }
-.box-lead mark { background: linear-gradient(transparent 58%, var(--sand) 58%); color: inherit; padding: 0 2px; }
-.box-spec { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.box-spec li { font-size: 13.5px; background: var(--paper); border: 2px solid var(--ink); border-radius: 99px; padding: 4px 12px; }
-.box-spec b { font-weight: 900; color: var(--g2); margin-right: 6px; }
-.box-buy { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 18px; align-items: center; background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--sh); padding: 14px 16px 14px 24px; flex-shrink: 0; }
-.box-price { grid-row: 1; font-size: 34px; font-weight: 900; color: var(--red); line-height: 1.1; }
-.box-incl { grid-row: 2; font-size: 13px; color: var(--mute); line-height: 1.45; }
-.box-buy .btn { grid-column: 2; grid-row: 1 / 3; }
+/* 主打瓜盒：首頁只放一塊，完整介紹在彈窗裡 */
+.box-hero { max-width: 1150px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 1fr; background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--sh); overflow: hidden; }
+.bh-pic { position: relative; display: block; padding: 0; border: 0; border-right: var(--line); background: #C96F68; cursor: pointer; overflow: hidden; min-height: 400px; }
+.bh-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transition: transform .5s; }
+.bh-pic:hover img { transform: scale(1.03); }
+.bh-pic:focus-visible { outline-offset: -6px; }
+.bh-tag { position: absolute; left: 16px; bottom: 16px; font-size: 15px; font-weight: 900; color: var(--ink); background: var(--sand); border: var(--line); border-radius: 99px; padding: 6px 18px; }
+.bh-txt { padding: 36px 40px; align-self: center; }
+.bh-txt .h2 { margin-bottom: 10px; }
+.box-lead mark, .bd-lead mark { background: linear-gradient(transparent 58%, var(--sand) 58%); color: inherit; padding: 0 2px; }
+.bh-act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+@media (max-width: 860px) {
+  .box-hero { grid-template-columns: 1fr; }
+  .bh-pic { min-height: 0; aspect-ratio: 4 / 3; border-right: 0; border-bottom: var(--line); }
+  .bh-txt { padding: 20px 20px 22px; }
+  .bh-act .btn { flex: 1 1 130px; padding: 10px 12px; }
+}
+/* 瓜盒完整介紹（彈窗） */
+.modal-box:has(.bd) { width: min(1080px, 100%); padding: 0; }
+.modal-box:has(.bd) .x { position: sticky; float: right; top: 14px; margin: 14px 14px 0 0; z-index: 5; }
+.bd { padding: 24px 32px 32px; }
+.modal-box .bd h2 { font-size: clamp(24px, 2.6vw, 32px); margin-bottom: 2px; }
+.bd-lead { font-family: var(--font-h); font-synthesis: none; font-size: 18px; margin-bottom: 16px; }
+.bd .box-view { aspect-ratio: auto; min-height: 0; height: clamp(400px, 46vh, 460px); }
+.bd .box-h3 { margin: 0 0 8px; font-size: 24px; }
+.bd .box-mat { gap: 30px; margin-top: 32px; }
+.bd-foot { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; justify-content: flex-end; gap: 14px 20px; padding: 12px 32px; background: var(--paper); border-top: var(--line); }
+.bd-foot .opts { margin: 0 auto 0 0; }
+@media (max-width: 860px) {
+  .bd { padding: 18px 16px 24px; }
+  .bd .box-view { height: auto; aspect-ratio: 1 / 1; }
+  .bd .box-mat { gap: 16px; }
+  .bd-foot { flex-wrap: wrap; padding: 10px 16px; }
+  .bd-foot .opts { flex: 1 0 100%; } .bd-foot .btn { margin-left: auto; }
+}
+.box-lead { font-family: var(--font-h); font-synthesis: none; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; color: var(--ink); margin-bottom: 16px; }
+.box-price { font-size: 36px; font-weight: 900; color: var(--red); line-height: 1.1; }
+.box-h3 { max-width: 1150px; margin: 56px auto 18px; font-size: clamp(22px, 2.4vw, 30px); }
 .box-stage { max-width: 1150px; margin: 0 auto; background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--sh); overflow: hidden; }
-.box-img { display: block; width: 100%; height: auto; background: #EFEAE0; border-bottom: var(--line); }
+.box-img { display: block; width: 100%; height: auto; background: #EFE9DB; border-bottom: var(--line); }
 .box-view { position: relative; overflow: hidden; aspect-ratio: 1000 / 470; min-height: 440px; border-bottom: var(--line); background: #EFE9DB; }
-.box-view .box-img { position: absolute; inset: 0; height: 100%; object-fit: contain; border-bottom: 0; transition: opacity .4s; }
+.box-view .box-img { position: absolute; inset: 0; height: 100%; object-fit: cover; border-bottom: 0; transition: opacity .4s; }
 .box-3d { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #EFE9DB; opacity: 0; transition: opacity .4s; }
 .box-view.is-3d .box-3d { opacity: 1; }
 .box-view.is-3d .box-img { opacity: 0; }
 .box-hint { position: absolute; right: 16px; top: 16px; z-index: 2; font-size: 14px; font-weight: 700; color: var(--ink); background: rgba(255, 255, 255, .8); border-radius: 99px; padding: 5px 14px; pointer-events: none; opacity: 0; transition: opacity .4s; }
 .box-view.is-3d .box-hint { opacity: 1; }
 @media (max-width: 860px) { .box-view { aspect-ratio: 1 / 1; min-height: 0; } .box-hint { top: 10px; right: 10px; font-size: 12px; padding: 4px 10px; } }
-/* 瓜盒材質近拍 */
-.box-mat { max-width: 1150px; margin: 40px auto 0; }
-.mat-h { font-family: var(--font-h); font-synthesis: none; font-size: clamp(22px, 2vw, 28px); margin-bottom: 16px; }
-.mat-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.mat-list img { display: block; width: 100%; height: auto; border: var(--line); border-radius: 18px; margin-bottom: 12px; }
-.mat-list b { display: block; font-size: 18px; font-weight: 900; margin-bottom: 2px; }
-.mat-list span { display: block; font-size: 15px; line-height: 1.7; }
-.mat-note { margin-top: 14px; font-size: 13px; color: var(--mute); }
+/* 瓜盒照片：點哪裡放大哪裡 */
+.box-mat { max-width: 1150px; margin: 0 auto; display: grid; grid-template-columns: 1.45fr 1fr; gap: 40px; align-items: stretch; }
+.mat-txt { align-self: center; }
+.mat-pic { position: relative; align-self: center; aspect-ratio: 4 / 3; overflow: hidden; border: var(--line); border-radius: var(--r); box-shadow: var(--sh); background: #C96F68; }
+.mat-zoom { position: absolute; inset: 0; transform-origin: 0 0; transition: transform .7s cubic-bezier(.3, .8, .3, 1); }
+.mat-zoom img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mat-pic { cursor: zoom-in; }
+.mat-zoom img { user-select: none; }
+.is-zoom .mat-pic { cursor: grab; touch-action: none; }
+.is-drag .mat-pic { cursor: grabbing; }
+.is-drag .mat-zoom { transition: none; }
+.mat-txt p { line-height: 1.85; }
+.mat-back { position: absolute; right: 14px; bottom: 14px; font: inherit; font-size: 14px; font-weight: 900; min-height: 44px; padding: 6px 18px; border-radius: 99px; border: var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.mat-note { margin-top: 12px; font-size: 13px; color: var(--mute); }
 @media (max-width: 860px) {
-  .box-mat { margin-top: 28px; }
-  .mat-list { grid-template-columns: 1fr; gap: 14px; }
-  .mat-list li { display: grid; grid-template-columns: 42% 1fr; column-gap: 14px; align-content: center; }
-  .mat-list img { grid-row: 1 / 3; margin: 0; border-radius: 14px; } .mat-list b { align-self: end; font-size: 16px; } .mat-list span { font-size: 14px; line-height: 1.55; }
+  .box-mat { grid-template-columns: 1fr; gap: 20px; }
 }
+@media (prefers-reduced-motion: reduce) { .mat-zoom { transition: none; } }
 .box-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); }
-.box-steps li { position: relative; padding: 22px 24px 24px 24px; }
+.box-steps li { position: relative; padding: 32px 24px 22px; }
 .box-steps li + li { border-left: 2px dashed rgba(30, 42, 31, .25); }
 .box-steps li.s1 { background: #F6D6D3; } .box-steps li.s2 { background: #DCEBC8; } .box-steps li.s3 { background: #D3E4EC; }
 .box-n { position: absolute; top: -22px; left: 22px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-h); font-synthesis: none; font-size: 20px; color: #fff; border: var(--line); }
 .s1 .box-n { background: var(--red); } .s2 .box-n { background: var(--g2); } .s3 .box-n { background: var(--blue); }
-.box-from { font-size: 12px; font-weight: 900; letter-spacing: .15em; color: var(--mute); margin: 10px 0 2px; }
-.box-from::after { content: " →"; }
 .box-steps b { display: block; font-family: var(--font-h); font-synthesis: none; font-size: 22px; color: var(--ink); margin-bottom: 6px; }
 .box-d { display: block; font-size: 15px; line-height: 1.7; color: var(--ink); }
 @media (max-width: 860px) {
-  .box-head { flex-direction: column; align-items: stretch; gap: 18px; }
-  .box-buy { justify-self: stretch; grid-template-columns: 1fr auto; }
   .box-steps { grid-template-columns: 1fr; }
   .box-steps li + li { border-left: 0; border-top: 2px dashed rgba(30, 42, 31, .25); }
   .box-steps li { padding: 16px 18px 18px 74px; }
   .box-n { top: 18px; left: 18px; }
-  .box-from { margin-top: 0; }
   .box-steps b { font-size: 19px; }
 }
 

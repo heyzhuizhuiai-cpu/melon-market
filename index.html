@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261221r">
+<link rel="stylesheet" href="css/style.css?v=20261221y">
 <!-- 等標題／內文字型載好再顯示，避免先閃一下系統字型（看起來像舊版）；最多等 1.5 秒 -->
 <style>html.wf body { opacity: 0; } body { transition: opacity .25s; }</style>
 <script>
@@ -108,9 +108,8 @@
         <p class="ab-k">ABOUT・市集介紹</p>
         <h2 class="ab-h">不只吃到西瓜，<br>也聽見<mark>種出它的地方</mark>。</h2>
         <p class="ab-lead">海風吹過灣寶的沙地，西瓜在大太陽底下長得<b class="hl">又脆又甜</b>。</p>
-        <p>後龍靠海，砂質土排水快、日照足，是<b class="hl">全苗栗西瓜種得最多</b>的地方。西瓜節那天市集開張：逛逛攤位、聽一段海風和蟬鳴、蓋一個瓜章。之後每個產季週末都在，等你把<b class="hl">後龍的夏天</b>帶回家。</p>
+        <p>後龍靠海，砂質土排水快、日照足，是<b class="hl">全苗栗西瓜種得最多</b>的地方。西瓜節那天市集開張：逛逛攤位、聽一段海風和蟬鳴、蓋一個瓜章。之後每個產季週末都在，等你把<b class="hl">後龍的夏天</b><span class="ab-end">帶回家。<svg class="ab-seeds" viewBox="0 0 40 40" aria-hidden="true"><g fill="#1E2A1F"><ellipse cx="12" cy="14" rx="4" ry="6.5" transform="rotate(-25 12 14)"/><ellipse cx="27" cy="11" rx="3.6" ry="6" transform="rotate(20 27 11)"/><ellipse cx="21" cy="29" rx="3.8" ry="6.2" transform="rotate(-5 21 29)"/></g></svg></span></p>
         <svg class="ab-doodle ab-d1" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 20 q6 -14 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#457E9A" stroke-width="4" stroke-linecap="round"/></svg>
-        <svg class="ab-doodle ab-d2" viewBox="0 0 40 40" aria-hidden="true"><g fill="#1E2A1F"><ellipse cx="12" cy="14" rx="4" ry="6.5" transform="rotate(-25 12 14)"/><ellipse cx="27" cy="11" rx="3.6" ry="6" transform="rotate(20 27 11)"/><ellipse cx="21" cy="29" rx="3.8" ry="6.2" transform="rotate(-5 21 29)"/></g></svg>
         <ul class="ab-stats">
           <li><b>12</b><span>家合作店家</span></li>
           <li><b>6</b><span>章換 30 元抵用券</span></li>
@@ -232,42 +231,21 @@
 
   <!-- 主打：瓜盒 -->
   <section class="sec" id="box">
-    <div class="box-head">
-      <div>
+    <div class="box-hero">
+      <button type="button" class="bh-pic" data-boxmore aria-label="打開瓜盒完整介紹">
+        <img src="assets/material/box.jpg?v=20261221y" width="1700" height="1275" loading="lazy" alt="瓜盒與西瓜氣泡飲的模擬照">
+        <span class="bh-tag" aria-hidden="true">點開看 3D 展示</span>
+      </button>
+      <div class="bh-txt">
         <h2 class="h2 left"><span>FEATURED</span>會唱歌的瓜盒</h2>
-        <p class="box-lead">喝完不丟，<mark>拆開有三個新工作</mark>。</p>
-        <ul class="box-spec" aria-label="瓜盒規格">
-          <li><b>尺寸</b>約 166 × 80 × 136 mm（打樣中）</li>
-          <li><b>結構</b>3 片紙板・全部免膠</li>
-          <li><b>紙材</b>300–350 g 白卡（打樣中）</li>
-          <li><b>內含</b>後龍西瓜氣泡飲 330ml × 2</li>
-        </ul>
-      </div>
-      <div class="box-buy">
+        <p class="box-lead">兩罐後龍西瓜氣泡飲，<br>喝完紙盒<mark>變成喇叭</mark>。</p>
         <p class="box-price">NT$180</p>
-        <p class="box-incl">內含後龍西瓜氣泡飲<br>330ml × 2</p>
-        <button class="btn" data-add="P01">加入購物車</button>
+        <div class="bh-act">
+          <button class="btn" data-add="P01">加入購物車</button>
+          <button type="button" class="btn ghost" data-boxmore>看完整介紹</button>
+        </div>
+        <p class="mat-note">內含 330ml × 2 罐。圖片為模擬圖，以打樣為準。</p>
       </div>
-    </div>
-    <div class="box-stage">
-      <div class="box-view" id="boxView">
-        <img src="assets/box_reuse.jpg?v=20261221r" width="2430" height="1040" alt="瓜盒拆開後：小瓜龍擴音器、西瓜杯墊、雙孔收納座" class="box-img">
-        <span class="box-hint" aria-hidden="true">↔ 左右拖曳轉動</span>
-      </div>
-      <ol class="box-steps">
-        <li class="s1"><span class="box-n">1</span><p class="box-from">外盒</p><b>小瓜龍擴音器</b><span class="box-d">打開右側蓋子、拉出內層，撕開插槽、壓出西瓜嘴巴，蓋回蓋子再插上手機，聲音就從嘴巴出來。</span></li>
-        <li class="s2"><span class="box-n">2</span><p class="box-from">上層</p><b>西瓜杯墊 × 2</b><span class="box-d">沿撕線取下，剛好放兩罐氣泡飲。</span></li>
-        <li class="s3"><span class="box-n">3</span><p class="box-from">下層</p><b>雙孔收納座</b><span class="box-d">筆、餐具、試吃牙籤都放得下。</span></li>
-      </ol>
-    </div>
-    <div class="box-mat">
-      <h3 class="mat-h">拿在手上的樣子</h3>
-      <ul class="mat-list">
-        <li><img src="assets/material/paper.jpg?v=20261221r" width="900" height="675" loading="lazy" alt="瓜盒正面近拍：米白卡紙上印著綠色 LOGO，看得到細細的紙紋"><b>霧面紙感</b><span>不上亮膜，米白紙面帶細細的紙紋，不反光。</span></li>
-        <li><img src="assets/material/edge.jpg?v=20261221r" width="900" height="675" loading="lazy" alt="瓜盒右上角近拍：白卡摺線與綠色側蓋的接縫"><b>厚磅白卡</b><span>300–350 g 卡紙，摺線俐落，全盒不用膠水。</span></li>
-        <li><img src="assets/material/print.jpg?v=20261221r" width="900" height="675" loading="lazy" alt="瓜盒正面近拍：小瓜龍站在西瓜切片上的印刷圖案"><b>整盒同一種紙</b><span>直接印在紙上，三片都是同一種卡紙，用完好回收。</span></li>
-      </ul>
-      <p class="mat-note">圖片為模擬圖，實際紙材以打樣為準。</p>
     </div>
   </section>
 
@@ -364,6 +342,37 @@
   <div class="dr-foot" id="cartFoot"></div>
 </aside>
 
+<!-- 瓜盒完整介紹：點主打區或商店的瓜盒卡片才放進彈窗 -->
+<template id="boxTpl">
+  <div class="bd">
+    <h2 id="modalT">會唱歌的瓜盒</h2>
+    <p class="bd-lead">喝完不丟，<mark>拆開有三個新工作</mark></p>
+    <div class="box-stage">
+      <div class="box-view" id="boxView">
+        <img src="assets/box_reuse.jpg?v=20261221y" width="2430" height="1040" alt="瓜盒拆開後：小瓜龍擴音器、西瓜杯墊、雙孔收納座" class="box-img">
+        <span class="box-hint" aria-hidden="true">↔ 左右拖曳轉動</span>
+      </div>
+      <ol class="box-steps">
+        <li class="s1"><span class="box-n">1</span><b>小瓜龍擴音器</b><span class="box-d">外盒撕開插槽、壓出嘴巴，插上手機就能放歌。</span></li>
+        <li class="s2"><span class="box-n">2</span><b>西瓜杯墊 × 2</b><span class="box-d">上層沿撕線取下，剛好放兩罐氣泡飲。</span></li>
+        <li class="s3"><span class="box-n">3</span><b>雙孔收納座</b><span class="box-d">下層拿來放筆、餐具、試吃牙籤。</span></li>
+      </ol>
+    </div>
+    <div class="box-mat" id="boxMat">
+      <div class="mat-pic">
+        <div class="mat-zoom"><img src="assets/material/box.jpg?v=20261221y" width="1700" height="1275" draggable="false" alt="瓜盒與西瓜氣泡飲的模擬照：米白霧面紙盒、綠色側蓋"></div>
+        <button type="button" class="mat-back" aria-pressed="false">放大看細節</button>
+      </div>
+      <div class="mat-txt">
+        <h3 class="box-h3">產品介紹</h3>
+        <p id="boxDesc"></p>
+        <p class="mat-note">內含 330ml × 2 罐，盒子約 166 × 80 × 136 mm，300–350 g 白卡、全盒免膠。圖片為模擬圖，尺寸與紙材以打樣為準。</p>
+      </div>
+    </div>
+  </div>
+  <div class="bd-foot" id="boxFoot"></div>
+</template>
+
 <!-- 結帳／完成 -->
 <div class="modal" id="modal" hidden>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalT">
@@ -374,10 +383,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=20261221r"></script>
-<script src="js/bunting.js?v=20261221r"></script>
-<script src="js/app.js?v=20261221r"></script>
-<script src="js/taste.js?v=20261221r"></script>
-<script type="module" src="js/melon3d.js?v=20261221r"></script>
+<script src="js/data.js?v=20261221y"></script>
+<script src="js/bunting.js?v=20261221y"></script>
+<script src="js/app.js?v=20261221y"></script>
+<script src="js/taste.js?v=20261221y"></script>
+<script type="module" src="js/melon3d.js?v=20261221y"></script>
 </body>
 </html>
