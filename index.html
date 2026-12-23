@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261221y">
+<link rel="stylesheet" href="css/style.css?v=20261223c">
 <!-- 等標題／內文字型載好再顯示，避免先閃一下系統字型（看起來像舊版）；最多等 1.5 秒 -->
 <style>html.wf body { opacity: 0; } body { transition: opacity .25s; }</style>
 <script>
@@ -233,7 +233,7 @@
   <section class="sec" id="box">
     <div class="box-hero">
       <button type="button" class="bh-pic" data-boxmore aria-label="打開瓜盒完整介紹">
-        <img src="assets/material/box.jpg?v=20261221y" width="1700" height="1275" loading="lazy" alt="瓜盒與西瓜氣泡飲的模擬照">
+        <img src="assets/material/box.jpg?v=20261223c" width="1700" height="1275" loading="lazy" alt="瓜盒與西瓜氣泡飲的模擬照">
         <span class="bh-tag" aria-hidden="true">點開看 3D 展示</span>
       </button>
       <div class="bh-txt">
@@ -258,16 +258,23 @@
       </div>
       <div class="chips" id="chips" role="tablist" aria-label="商品分類"></div>
     </div>
-    <p class="demo">展示用商店：價格暫定、店家為示意，下單不會真的送出或扣款。</p>
+    <div class="shop-bar">
+      <p class="freeship"><img src="assets/xiaogualong.png" alt=""><b>滿 NT$1,000 免運</b><span>宅配運費 NT$100，西瓜類已含運，市集自取免運</span></p>
+      <p class="demo">展示用商店：價格暫定、店家為示意，下單不會真的送出或扣款。</p>
+    </div>
     <div class="grid bento" id="grid"></div>
   </section>
 
   <!-- 小瓜龍貼圖（預留：貼圖做好後改 js/data.js 的 stickers） -->
   <section class="sec" id="stickers" aria-labelledby="stickersH">
-    <h2 class="h2" id="stickersH"><span>STICKERS</span>小瓜龍 LINE 貼圖</h2>
-    <p class="stk-lead" id="stkLead"></p>
-    <ul class="stk-grid" id="stkGrid"></ul>
-    <div class="stk-cta"><a class="btn" id="stkLink" target="_blank" rel="noopener"></a></div>
+    <div class="stk-band">
+      <div class="stk-txt">
+        <h2 class="h2" id="stickersH"><span>STICKERS</span>小瓜龍 LINE 貼圖</h2>
+        <p class="stk-lead" id="stkLead"></p>
+        <a class="btn" id="stkLink" target="_blank" rel="noopener"></a>
+      </div>
+      <ul class="stk-grid" id="stkGrid"></ul>
+    </div>
   </section>
 
   <!-- 數位手冊 -->
@@ -349,7 +356,7 @@
     <p class="bd-lead">喝完不丟，<mark>拆開有三個新工作</mark></p>
     <div class="box-stage">
       <div class="box-view" id="boxView">
-        <img src="assets/box_reuse.jpg?v=20261221y" width="2430" height="1040" alt="瓜盒拆開後：小瓜龍擴音器、西瓜杯墊、雙孔收納座" class="box-img">
+        <img src="assets/box_reuse.jpg?v=20261223c" width="2430" height="1040" alt="瓜盒拆開後：小瓜龍擴音器、西瓜杯墊、雙孔收納座" class="box-img">
         <span class="box-hint" aria-hidden="true">↔ 左右拖曳轉動</span>
       </div>
       <ol class="box-steps">
@@ -360,7 +367,7 @@
     </div>
     <div class="box-mat" id="boxMat">
       <div class="mat-pic">
-        <div class="mat-zoom"><img src="assets/material/box.jpg?v=20261221y" width="1700" height="1275" draggable="false" alt="瓜盒與西瓜氣泡飲的模擬照：米白霧面紙盒、綠色側蓋"></div>
+        <div class="mat-zoom"><img src="assets/material/box.jpg?v=20261223c" width="1700" height="1275" draggable="false" alt="瓜盒與西瓜氣泡飲的模擬照：米白霧面紙盒、綠色側蓋"></div>
         <button type="button" class="mat-back" aria-pressed="false">放大看細節</button>
       </div>
       <div class="mat-txt">
@@ -383,10 +390,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=20261221y"></script>
-<script src="js/bunting.js?v=20261221y"></script>
-<script src="js/app.js?v=20261221y"></script>
-<script src="js/taste.js?v=20261221y"></script>
-<script type="module" src="js/melon3d.js?v=20261221y"></script>
+<script src="js/data.js?v=20261223c"></script>
+<script src="js/bunting.js?v=20261223c"></script>
+<script src="js/app.js?v=20261223c"></script>
+<script src="js/taste.js?v=20261223c"></script>
+<script type="module" src="js/melon3d.js?v=20261223c"></script>
 </body>
 </html>

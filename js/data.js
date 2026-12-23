@@ -23,13 +23,16 @@ window.MM = {
   // ship: 可宅配；pickup: 市集自取；shipIncl: 價格已含運
   // opts: 同一個商品的規格（卡片上切換，購物車依規格分開算）；第一個是預設
   products: [
-    { id: 'P01', cat: 'box', name: '會唱歌的瓜盒', price: 180, img: 'assets/products/box.jpg?v=20261221y', /* 模擬照；3D 正面圖是 assets/box_front.png */ tag: '主打',
+    { id: 'P01', cat: 'box', name: '會唱歌的瓜盒', price: 180, img: 'assets/products/box.jpg?v=20261223c', /* 模擬照；3D 正面圖是 assets/box_front.png */ tag: '主打',
+      // 商店卡片上可以切換的樣貌；第一張是預設，和上面的主打照片不同角度
+      views: [
+        { label: '正面', src: 'assets/products/box_angle.jpg' },
+        { label: '背面', src: 'assets/products/box_back.jpg' },
+        { label: '打開', src: 'assets/products/box_open.jpg' },
+        { label: '變喇叭', src: 'assets/products/box_play.jpg' }
+      ],
       sub: '後龍西瓜氣泡飲 330ml × 2', ship: true, pickup: true,
-      desc: '外盒是小瓜龍，喝完打開側蓋拉出內層、撕開插槽，蓋回蓋子插上手機，西瓜嘴巴就是擴音器；上層拆成兩片西瓜杯墊，下層變成雙孔收納座。',
-      opts: [
-        { id: '1', label: '單盒', price: 180, sub: '後龍西瓜氣泡飲 330ml × 2' },
-        { id: '3', label: '三入分享組', price: 500, sub: '瓜盒 × 3（共 6 罐）・分給家人朋友一起聽後龍', save: '省 40' }
-      ] },
+      desc: '外盒是小瓜龍，喝完打開側蓋拉出內層、撕開插槽，蓋回蓋子插上手機，西瓜嘴巴就是擴音器；上層拆成兩片西瓜杯墊，下層變成雙孔收納座。' },
     { id: 'P03', cat: 'melon', name: '後龍大西瓜宅配', price: 680, img: 'assets/products/melon.jpg', tag: '產地直送',
       sub: '華寶大西瓜一顆・約 8–10 kg・含運', ship: true, pickup: false, shipIncl: true,
       desc: '灣寶砂質土種出的大西瓜，產季當週採收、冷藏宅配。到貨日依採收狀況通知。' },
@@ -55,11 +58,11 @@ window.MM = {
 
   // 「一口後龍」口味切換：每一種夏天一個底色、背景大字、飄浮小物（seed 瓜籽／sun 小太陽／ice 冰塊／bubble 氣泡）
   tastes: [
-    { pid: 'P03', word: 'WATERMELON', bg: '#E0636A', ink: '#FFFDF7', bits: 'seed', thumb: '大西瓜',
+    { pid: 'P03', word: 'WATERMELON', bg: '#E56A71', ink: '#1E2A1F', bits: 'seed', thumb: '大西瓜',
       title: '後龍大西瓜', line: '灣寶砂質土種出來的脆甜，一刀下去會「啵」一聲。' },
     { pid: 'P04', word: 'LITTLE ONE', bg: '#EDC55A', ink: '#1E2A1F', bits: 'sun', thumb: '小玉',
       title: '甜美人小玉西瓜', line: '一個人也吃得完的小顆西瓜，冰箱放得下。' },
-    { pid: 'P07', word: 'SHAVED ICE', bg: '#5B9CB8', ink: '#FFFDF7', bits: 'ice', thumb: '綿綿冰',
+    { pid: 'P07', word: 'SHAVED ICE', bg: '#7DB9D1', ink: '#1E2A1F', bits: 'ice', thumb: '綿綿冰',
       title: '西瓜綿綿冰', line: '西瓜汁打成雪花冰，市集現場的消暑首選。' },
     { pid: 'P01', word: 'MELON SODA', bg: '#2E7D46', ink: '#FFFDF7', bits: 'bubble', thumb: '氣泡飲',
       title: '後龍西瓜氣泡飲', line: '會唱歌的瓜盒裡裝的就是它；喝完盒子還能變成喇叭。' }
@@ -84,9 +87,9 @@ window.MM = {
 
   // 小瓜龍 LINE 貼圖：做好後把圖放進 assets/stickers/，在 items 加上 { src, alt }；上架後填 lineUrl
   stickers: {
-    total: 16,          // 一組幾張（LINE 可選 8／16／24／32／40）
+    show: 4,            // 還沒畫完時先排幾格；完成的張數超過就全部顯示
     lineUrl: '',        // LINE 貼圖小舖網址，空白時按鈕顯示「即將上架」
-    note: '小瓜龍的 LINE 貼圖正在畫，市集開幕同步上架。先偷看一張，其他的猜猜看是什麼表情？',
+    note: '小瓜龍的 LINE 貼圖正在畫，市集開幕同步上架。先偷看一張，其他的猜猜看？',
     items: [
       { src: 'assets/xiaogualong.png', alt: '小瓜龍・嚇一跳' }
     ]

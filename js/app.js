@@ -69,14 +69,14 @@
   $('#guideLink').href = D.event.guide;
   const footGuide = $('#footGuide'); if (footGuide) footGuide.href = D.event.guide;
 
-  // 小瓜龍貼圖：已完成的放圖，其餘是「?」空格，總數依 stickers.total
+  // 小瓜龍貼圖：已完成的放圖，其餘是「?」空格；至少排 stickers.show 格
   const S = D.stickers;
   $('#stkLead').textContent = S.note;
-  $('#stkGrid').innerHTML = Array.from({ length: S.total }, (_, i) => {
+  $('#stkGrid').innerHTML = Array.from({ length: Math.max(S.show, S.items.length) }, (_, i) => {
     const it = S.items[i], n = String(i + 1).padStart(2, '0');
     return it
       ? `<li class="stk"><img src="${esc(it.src)}" alt="${esc(it.alt)}" loading="lazy"></li>`
-      : `<li class="stk empty" aria-label="第 ${n} 張貼圖，製作中"><b aria-hidden="true">?</b><small aria-hidden="true">${n}</small></li>`;
+      : `<li class="stk empty" aria-label="第 ${n} 張貼圖，製作中"><img src="assets/xiaogualong.png" alt=""><b aria-hidden="true">?</b></li>`;
   }).join('');
   const stkLink = $('#stkLink');
   if (S.lineUrl) { stkLink.href = S.lineUrl; stkLink.textContent = '到 LINE 貼圖小舖下載'; }
@@ -93,55 +93,65 @@
   /* ---------- 商店 ---------- */
   let cat = 'all';
   const sel = {};   // 每個商品目前選的規格
+  const view = {};  // 每個商品目前看的樣貌（第幾張照片）
+  function setView(id, k) {
+    const p = byId(id), n = p.views.length; view[id] = k = (k + n) % n;
+    const card = $(`#card-${id}`), im = card.querySelector('.card-img img');
+    im.src = p.views[k].src; im.alt = `${p.name}・${p.views[k].label}`;
+    card.querySelector('.view-l').textContent = p.views[k].label;
+    card.querySelectorAll('[data-view]').forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+  }
+  $('#grid').addEventListener('click', e => {
+    const b = e.target.closest('[data-view]'); if (!b) return;
+    const [id, k] = b.dataset.view.split(':'); setView(id, +k);
+  });
+  // 手機：在照片上左右滑也能換；滑動時不要打開介紹
+  {
+    let t0 = null;
+    $('#grid').addEventListener('touchstart', e => {
+      const b = e.target.closest('.card-img'), p = b && byId(b.dataset.pd);
+      t0 = p && p.views && e.touches.length === 1 ? { id: p.id, x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, { passive: true });
+    $('#grid').addEventListener('touchend', e => {
+      if (!t0) return;
+      const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y, id = t0.id; t0 = null;
+      if (Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (e.cancelable) e.preventDefault();
+      setView(id, (view[id] || 0) + (dx < 0 ? 1 : -1));
+    });
+  }
+  // 取貨方式標籤：只有一種方式時明講「只宅配」「限市集自取」
+  const howOf = p => p.ship && p.pickup ? ['可宅配', '可自取'] : [p.ship ? '只宅配' : '限市集自取'];
   function renderShop() {
     $('#chips').innerHTML = D.cats.map(c => `<button class="chip" role="tab" aria-selected="${c.id === cat}" data-cat="${c.id}">${c.name}</button>`).join('');
     const list = D.products.filter(p => cat === 'all' || p.cat === cat);
-    const big = list.length >= 3;   // 商品夠多時，第一個（主打）放大成一大格
+    $('#grid').classList.toggle('few', list.length < 3);   // 只有一兩個商品時改成橫式大卡，不留一大片空白
     $('#grid').innerHTML = list.map((p, i) => {
       const o = optOf(p, sel[p.id]), it = item(keyOf(p, o));
       const opts = p.opts ? `<div class="opts" role="radiogroup" aria-label="${esc(p.name)} 規格">${p.opts.map(x => `
           <button type="button" role="radio" aria-checked="${x === o}" data-opt="${p.id}:${x.id}">${esc(x.label)}${x.save ? `<em>${esc(x.save)}</em>` : ''}</button>`).join('')}</div>` : '';
       return `
-      <article class="card c${i % 4}${big && !i ? ' big' : ''}" id="card-${p.id}">
-        <button type="button" class="card-img" data-pd="${p.id}" aria-label="看「${esc(p.name)}」的詳細介紹">${visual(p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}<span class="card-more" aria-hidden="true">看介紹</span></button>
+      <article class="card c${i % 4}" id="card-${p.id}">
+        <button type="button" class="card-img" data-pd="${p.id}" aria-label="看「${esc(p.name)}」的詳細介紹">${visual(p.views ? { ...p, img: p.views[view[p.id] || 0].src } : p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}${p.views ? `<span class="view-l" aria-hidden="true">${esc(p.views[view[p.id] || 0].label)}</span>` : ''}<span class="card-more" aria-hidden="true">看介紹</span></button>
+        ${p.views ? `<div class="views" role="group" aria-label="看${esc(p.name)}的不同樣貌">${p.views.map((v, k) => `<button type="button" data-view="${p.id}:${k}" aria-pressed="${k === (view[p.id] || 0)}" aria-label="${esc(v.label)}" title="${esc(v.label)}"><img src="${v.src}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
         <div class="card-b">
           <p class="card-k">${p.store ? `${esc(p.store)}・示意店家` : esc(D.cats.find(c => c.id === p.cat).name)}</p>
           <h3><button type="button" class="card-name" data-pd="${p.id}">${esc(p.name)}</button></h3>
           ${opts}
           <p class="sub">${esc(it.sub)}</p>
-          ${big && !i ? `<p class="desc">${esc(p.desc)}</p>` : ''}
-          <div class="meta">${p.ship ? '<span>可宅配</span>' : '<span class="only">限市集自取</span>'}${p.pickup && p.ship ? '<span>可自取</span>' : ''}${!p.pickup ? '<span class="only">只宅配</span>' : ''}</div>
+          ${list.length < 3 ? `<p class="desc">${esc(p.desc)}</p>` : ''}
+          <div class="meta">${howOf(p).map(t => `<span${t.startsWith('可') ? '' : ' class="only"'}>${t}</span>`).join('')}</div>
           <div class="card-f"><span class="p">${money(it.price)}</span><button class="btn sm" data-add="${it.key}">加入購物車</button></div>
         </div>
       </article>`;
-    }).join('') + `
-      <aside class="card promo" aria-label="運費說明">
-        <img src="assets/xiaogualong.png" alt="" class="promo-dragon">
-        <p class="promo-k">FREE SHIPPING</p>
-        <p class="promo-h">滿 NT$1,000 免運</p>
-        <p class="promo-s">宅配運費 NT$100；西瓜類商品已含冷藏運費。</p>
-      </aside>`;
-    fitPromo();
+    }).join('');
   }
-  // 最後一排有空位時，用運費小卡補滿；剛好排滿就藏起來
-  function fitPromo() {
-    const g = $('#grid'), pr = g.querySelector('.promo'); if (!pr) return;
-    const cols = getComputedStyle(g).gridTemplateColumns.split(' ').length;
-    // 主打大格：手機（2 欄）佔一整排＝2 格，其他寬度佔 2×2＝4 格
-    const bigCells = g.querySelector('.card.big') ? (cols <= 2 ? cols : 4) : 0;
-    const cells = bigCells + g.querySelectorAll('.card:not(.promo):not(.big)').length;
-    const r = cells % cols;
-    pr.hidden = !r;
-    pr.style.gridColumn = r ? `span ${cols - r}` : '';
-    pr.classList.toggle('wide', cols - r > 1);
-  }
-  let fpT; addEventListener('resize', () => { clearTimeout(fpT); fpT = setTimeout(fitPromo, 150); });
   // 商品詳細：點圖片或名稱，用同一個對話框（和結帳共用）
   function productDetail(id) {
     if (id === 'P01') return boxDetail(); // 瓜盒有專屬的完整介紹
     const p = D.products.find(x => x.id === id); if (!p) return;
     const o = optOf(p, sel[p.id]), it = item(keyOf(p, o));
-    const how = [p.ship ? '可宅配' : '限市集自取', p.ship && p.pickup ? '可市集自取' : '', p.shipIncl ? '含運費' : ''].filter(Boolean);
+    const how = [...howOf(p), ...(p.shipIncl ? ['含運費'] : [])];
     openModal(`
       <div class="pd">
         <div class="pd-img">${visual(p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</div>
@@ -165,14 +175,13 @@
   function boxFoot() {
     const p = D.products.find(x => x.id === 'P01'), o = optOf(p, sel.P01), it = item(keyOf(p, o));
     $('#boxFoot').innerHTML = `
-      <div class="opts" role="radiogroup" aria-label="瓜盒規格">${p.opts.map(x => `
-        <button type="button" role="radio" aria-checked="${x === o}" data-dopt="P01:${x.id}">${esc(x.label)}${x.save ? `<em>${esc(x.save)}</em>` : ''}</button>`).join('')}</div>
+      <span class="bd-sub">${esc(it.sub)}</span>
       <span class="pd-p">${money(it.price)}</span><button class="btn" data-add="${it.key}">加入購物車</button>`;
   }
   // 載好前先顯示拆解圖
   function box3d() {
     const view = $('#boxView'), frame = document.createElement('iframe');
-    frame.src = 'box3d.html?embed&mode=steps&v=20261221y';
+    frame.src = 'box3d.html?embed&mode=steps&v=20261223c';
     frame.title = '3D 瓜盒：可以拖曳旋轉，切換完整外觀、抽出內層、分層爆炸圖、拆開後功能、變喇叭動畫';
     frame.className = 'box-3d';
     frame.addEventListener('load', () => {
@@ -249,10 +258,20 @@
 
   /* ---------- 購物車 ---------- */
   const getCart = () => { try { return JSON.parse(localStorage.getItem(CKEY)) || {}; } catch (e) { return {}; } };
+  // 瓜盒以前有規格（P01:1 單盒、P01:3 三入），舊購物車換算成單盒數量
+  {
+    const c = getCart(), old = Object.keys(c).filter(k => k.includes(':') && !(byId(k.split(':')[0]) || {}).opts);
+    old.forEach(k => { const [id, n] = k.split(':'); c[id] = (c[id] || 0) + c[k] * (+n || 1); delete c[k]; });
+    if (old.length) localStorage.setItem(CKEY, JSON.stringify(c));
+  }
   const setCart = c => { localStorage.setItem(CKEY, JSON.stringify(c)); renderCart(); };
   const lines = () => Object.entries(getCart()).map(([k, q]) => ({ p: item(k), q })).filter(l => l.p && l.q > 0);
-  function totals(method) {
-    const ls = lines();
+  // 購物車同時有「只宅配」和「限自取」時分兩組結帳；兩種都可以的商品先放自取（免運），via 記住使用者改過的
+  const via = {};
+  const isMixed = ls => ls.some(l => !l.p.pickup) && ls.some(l => !l.p.ship);
+  const wayOf = p => !p.pickup ? 'ship' : !p.ship ? 'pickup' : via[p.key] || 'pickup';
+  const groupLines = g => lines().filter(l => wayOf(l.p) === g);
+  function totals(method, ls = lines()) {
     const sub = ls.reduce((s, l) => s + l.p.price * l.q, 0);
     const needFee = method === 'ship' && ls.some(l => !l.p.shipIncl);
     const ship = needFee && sub < D.shipping.freeOver ? D.shipping.fee : 0;
@@ -261,23 +280,46 @@
   function add(key) {
     const it = item(key); if (!it) return;
     const c = getCart(); c[it.key] = (c[it.key] || 0) + 1; setCart(c);
-    toast(`已加入：${it.name}`);
+    toast(isMixed(lines()) ? `已加入：${it.name}（宅配和自取分開結帳）` : `已加入：${it.name}`);
     const b = $('#cartBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
   }
   function renderCart() {
     const t = totals('ship');
     $('#cartN').textContent = t.n;
-    $('#cartBody').innerHTML = t.ls.length ? t.ls.map(({ p, q }) => `
+    const mixed = isMixed(t.ls);
+    const row = ({ p, q }) => `
       <div class="line"><div class="th">${visual(p)}</div>
-        <div><b>${esc(p.name)}</b><small>${money(p.price)}${p.ship ? '' : '・限自取'}</small></div>
-        <div class="qty"><button data-q="${p.key}" data-d="-1" aria-label="減少 ${esc(p.name)}">−</button><span>${q}</span><button data-q="${p.key}" data-d="1" aria-label="增加 ${esc(p.name)}">＋</button></div></div>`).join('')
-      : `<div class="empty"><img src="assets/xiaogualong.png" alt=""><p>購物車是空的<br>去商店逛逛吧！</p></div>`;
-    $('#cartFoot').innerHTML = t.ls.length ? `
+        <div><b>${esc(p.name)}</b><small>${money(p.price)}${p.ship ? '' : '・限自取'}${p.pickup ? '' : '・只宅配'}</small>${mixed && p.ship && p.pickup ? `<button type="button" class="mv" data-via="${p.key}">${wayOf(p) === 'ship' ? '改市集自取' : '改宅配'}</button>` : ''}</div>
+        <div class="qty"><button data-q="${p.key}" data-d="-1" aria-label="減少 ${esc(p.name)}">−</button><span>${q}</span><button data-q="${p.key}" data-d="1" aria-label="增加 ${esc(p.name)}">＋</button></div></div>`;
+    // 宅配組離免運還差多少
+    const more = t => t.ship && t.ls.every(l => l.p.ship) ? `<p class="fs"><i style="--p:${Math.round(t.sub / D.shipping.freeOver * 100)}%"></i>再買 <b>${money(D.shipping.freeOver - t.sub)}</b> 就免運</p>` : '';
+    const group = (g, name) => {
+      const s = totals(g, groupLines(g));
+      return `<section class="cg ${g}" aria-label="${name}">
+        <h3 class="cg-h"><span>${name}</span><small>${s.n} 件</small></h3>
+        ${s.ls.map(row).join('')}
+        ${more(s)}<div class="sum"><span>${s.ship ? `含運費 ${money(s.ship)}` : '免運'}</span><b>${money(s.total)}</b></div>
+        <button class="btn full" data-co="${g}">結帳這一組</button></section>`;
+    };
+    $('#cartBody').innerHTML = !t.ls.length
+      ? `<div class="empty"><img src="assets/xiaogualong.png" alt=""><p>購物車是空的<br>去商店逛逛吧！</p></div>`
+      : mixed
+        ? `<p class="cg-tip">有些商品只能宅配、有些只能到市集拿，所以幫你分成兩組，分開結帳。</p>${group('ship', '宅配到府')}${group('pickup', '市集自取')}`
+        : t.ls.map(row).join('');
+    const rule = `<p class="hint">宅配運費 ${money(D.shipping.fee)}，滿 ${money(D.shipping.freeOver)} 免運；西瓜類已含運。市集自取免運。</p>`;
+    $('#cartFoot').innerHTML = !t.ls.length ? `<a class="btn full ghost" href="#shop" id="goShop">去逛商店</a>` : mixed ? rule : `
       <div class="sum"><span>小計</span><span>${money(t.sub)}</span></div>
-      <p class="hint">宅配運費 ${money(D.shipping.fee)}，滿 ${money(D.shipping.freeOver)} 免運；西瓜類已含運。市集自取免運。</p>
-      <button class="btn full" id="checkout">前往結帳</button>` : `<a class="btn full ghost" href="#shop" id="goShop">去逛商店</a>`;
+      ${more(t) || rule}
+      <button class="btn full" id="checkout">前往結帳</button>`;
   }
   $('#cartBody').addEventListener('click', e => {
+    const co = e.target.closest('[data-co]'); if (co) { closeDrawer(); openCheckout(co.dataset.co); return; }
+    const mv = e.target.closest('[data-via]');
+    if (mv) {
+      const k = mv.dataset.via; via[k] = wayOf(item(k)) === 'ship' ? 'pickup' : 'ship'; renderCart();
+      const nb = $(`#cartBody [data-via="${k}"]`); if (nb) nb.focus();
+      return;
+    }
     const b = e.target.closest('[data-q]'); if (!b) return;
     const c = getCart(); c[b.dataset.q] = Math.max(0, (c[b.dataset.q] || 0) + +b.dataset.d);
     if (!c[b.dataset.q]) delete c[b.dataset.q];
@@ -286,7 +328,7 @@
 
   let lastFocus = null;
   function openDrawer() {
-    lastFocus = document.activeElement;
+    lastFocus = document.activeElement; $('#toast').classList.remove('on');   // 別讓提示蓋住購物車
     $('#scrim').hidden = false; $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false');
     document.body.classList.add('lock'); setTimeout(() => $('#cartClose').focus(), 50);
   }
@@ -320,33 +362,33 @@
   $('#modal').addEventListener('click', e => { if (e.target.id === 'modal' || e.target.closest('[data-close]')) closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#modal').hidden) closeModal(); else if ($('#drawer').classList.contains('open')) closeDrawer(); } });
 
-  function summary(method) {
-    const t = totals(method);
+  function summary(method, ls) {
+    const t = totals(method, ls);
     return `<div class="mini">${t.ls.map(l => `<div><span>${esc(l.p.name)} × ${l.q}</span><span>${money(l.p.price * l.q)}</span></div>`).join('')}
       <div><span>運費</span><span>${t.ship ? money(t.ship) : '免運'}</span></div>
-      <div style="font-weight:900;margin-top:4px"><span>合計</span><span style="color:var(--red)">${money(t.total)}</span></div></div>`;
+      <div style="font-weight:900;margin-top:4px"><span>合計</span><span style="color:var(--red3)">${money(t.total)}</span></div></div>`;
   }
-  function openCheckout() {
-    const ls = lines();
+  // g：分組結帳時是 'ship' 或 'pickup'，沒分組就結整車
+  function openCheckout(g) {
+    const ls = g ? groupLines(g) : lines();
     const canShip = ls.every(l => l.p.ship), canPick = ls.every(l => l.p.pickup);
     const method = canShip ? 'ship' : 'pickup';
     openModal(`<h2 id="modalT">填寫訂購資料</h2><p class="hint">展示用流程：按下送出不會真的下單或付款。</p>
       <form class="form" id="form" novalidate>
         <fieldset style="border:0"><legend style="font-weight:700;margin-bottom:6px">取貨方式</legend><div class="radio">
-          <label><input type="radio" name="m" value="ship" ${method === 'ship' ? 'checked' : ''} ${canShip ? '' : 'disabled'}><span><b>宅配到府</b><small>${canShip ? '冷藏／常溫宅配' : '購物車有「限自取」商品'}</small></span></label>
-          <label><input type="radio" name="m" value="pickup" ${method === 'pickup' ? 'checked' : ''} ${canPick ? '' : 'disabled'}><span><b>市集自取</b><small>${canPick ? '到服務台報訂單編號' : '西瓜宅配只能寄送'}</small></span></label>
+          <label><input type="radio" name="m" value="ship" ${method === 'ship' ? 'checked' : ''} ${canShip ? '' : 'disabled'}><span><b>宅配到府</b><small>${canShip ? '冷藏／常溫宅配' : '有「限自取」商品'}</small></span></label>
+          <label><input type="radio" name="m" value="pickup" ${method === 'pickup' ? 'checked' : ''} ${canPick ? '' : 'disabled'}><span><b>市集自取</b><small>${canPick ? '到服務台報訂單編號' : '有「只宅配」商品'}</small></span></label>
         </div></fieldset>
-        ${!canShip && !canPick ? '<p class="warn">購物車同時有「限自取」和「只宅配」的商品，請分兩次下單。</p>' : ''}
         <label>姓名<input name="name" autocomplete="name" required><span class="err"></span></label>
         <label>手機<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxx" required><span class="err"></span></label>
         <label>Email <small>（選填，寄訂單確認）</small><input name="mail" type="email" autocomplete="email"><span class="err"></span></label>
         <label id="addrBox">收件地址<input name="addr" autocomplete="street-address"><span class="err"></span></label>
         <label>備註 <small>（選填）</small><textarea name="note" placeholder="例：西瓜希望週末到貨"></textarea></label>
-        <div id="sum">${summary(method)}</div>
-        <button class="btn red full" ${!canShip && !canPick ? 'disabled' : ''}>送出訂單（展示）</button>
+        <div id="sum">${summary(method, ls)}</div>
+        <button class="btn red full">送出訂單（展示）</button>
       </form>`);
     const form = $('#form');
-    const sync = () => { const m = form.m.value; $('#addrBox').hidden = m !== 'ship'; $('#sum').innerHTML = summary(m); };
+    const sync = () => { const m = form.m.value; $('#addrBox').hidden = m !== 'ship'; $('#sum').innerHTML = summary(m, ls); };
     form.addEventListener('change', sync); sync();
     form.addEventListener('submit', e => {
       e.preventDefault();
@@ -363,20 +405,23 @@
         if (!good && !bad) bad = el;
       });
       if (bad) { bad.focus(); return; }
-      done(m, form.name.value.trim());
+      done(m, form.name.value.trim(), ls);
     });
   }
-  function done(m, name) {
+  function done(m, name, ls) {
     const d = new Date(), no = `MN-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(Math.floor(Math.random() * 9000) + 1000)}`;
-    const sum = summary(m);
-    localStorage.removeItem(CKEY); renderCart();
+    const sum = summary(m, ls);
+    const c = getCart(); ls.forEach(l => delete c[l.p.key]); setCart(c);
+    const rest = lines(), next = rest.length ? wayOf(rest[0].p) : '';
     openModal(`<div class="done"><img src="assets/xiaogualong.png" alt="">
       <h2 id="modalT">訂購完成！</h2><p>${esc(name)}，謝謝你支持後龍西瓜。</p>
       <code>${no}</code>
       <p class="hint">${m === 'ship' ? '出貨前會再通知到貨日。' : '市集當天到服務台報這組編號領取。'}</p>
       ${sum}
       <p class="warn">這是課程展示用的流程，訂單沒有真的送出，也沒有扣款。</p>
-      <button class="btn full" data-close style="margin-top:14px">繼續逛逛</button></div>`);
+      ${rest.length ? `<button class="btn full" id="coNext" style="margin-top:14px">接著結帳：${next === 'ship' ? '宅配到府' : '市集自取'} ${rest.reduce((s, l) => s + l.q, 0)} 件</button>` : ''}
+      <button class="btn full${rest.length ? ' ghost' : ''}" data-close style="margin-top:14px">繼續逛逛</button></div>`);
+    if (rest.length) $('#coNext').addEventListener('click', () => openCheckout());
   }
 
   /* ---------- 小互動 ---------- */
