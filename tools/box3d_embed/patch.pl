@@ -12,7 +12,7 @@ r("S.background = new T.Color('#EFE9DB');","if (!opt.alpha) S.background = new T
 r("rt=mob?0:360,top=mob?(unf?h*.26+90:80):unf?30:0,bot=mob?h*.45:0,","rt=mob||EM?0:360,top=EM?(CUT?0:mob?44:14):mob?(unf?h*.26+90:80):unf?30:0,bot=EM?(q.has('shot')?0:mob?68:104):mob?h*.45:0,");
 r("const rt=innerWidth<=760?8:360;","const rt=EM||innerWidth<=760?8:360;");
 r("addEventListener('wheel',e=>{e.preventDefault()","addEventListener('wheel',e=>{if(EM&&!e.ctrlKey)return;e.preventDefault()");
-r("if(r)r.value=ste.t/TOT*1000}","if(r)r.value=ste.t/TOT*1000;if(EM&&n>0)\$('cap').innerHTML=`<i>\${n}</i>\${['打開蓋子','抽出內層','撕插槽、壓嘴巴','蓋回蓋子','插上手機'][n-1]}`;\$('cap').classList.toggle('on',EM&&n>0)}");
+r("if(r)r.value=ste.t/TOT*1000}","if(r)r.value=ste.t/TOT*1000;if(EM&&n>0)\$('cap').innerHTML=`<i>\${n}</i>\${['打開蓋子','抽出內層','撕插槽、壓嘴巴','蓋回蓋子','插上手機','撕下杯墊放飲料','罐座變收納座'][n-1]}`;\$('cap').classList.toggle('on',EM&&n>0)}");
 r("cur=m;view=null;","cur=m;view=null;\$('cap').classList.remove('on');");
 r("mode(q.get('mode')||'assembled',true);loop(","mode(q.get('mode')||'assembled',true);if(q.has('az')||q.has('el')||q.has('zoom')){userCam=true;if(q.has('az'))cam[0]=+q.get('az');if(q.has('el'))cam[1]=+q.get('el');if(q.has('zoom'))zoom=+q.get('zoom')}loop(");
 r("*h/fh*zoom;d.cam","*h/fh*zoom*(EM?q.has('shot')?.88:innerWidth>760?1-.12*Math.min(1,Math.max(0,(450-cam[4])/150)):.98:1);d.cam");

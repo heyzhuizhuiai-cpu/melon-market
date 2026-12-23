@@ -69,14 +69,14 @@
   $('#guideLink').href = D.event.guide;
   const footGuide = $('#footGuide'); if (footGuide) footGuide.href = D.event.guide;
 
-  // 小瓜龍貼圖：已完成的放圖，其餘是「?」空格；至少排 stickers.show 格
+  // 小瓜龍貼圖：已完成的放圖，其餘是「?」空格，總數依 stickers.total
   const S = D.stickers;
   $('#stkLead').textContent = S.note;
-  $('#stkGrid').innerHTML = Array.from({ length: Math.max(S.show, S.items.length) }, (_, i) => {
+  $('#stkGrid').innerHTML = Array.from({ length: S.total }, (_, i) => {
     const it = S.items[i], n = String(i + 1).padStart(2, '0');
     return it
       ? `<li class="stk"><img src="${esc(it.src)}" alt="${esc(it.alt)}" loading="lazy"></li>`
-      : `<li class="stk empty" aria-label="第 ${n} 張貼圖，製作中"><img src="assets/xiaogualong.png" alt=""><b aria-hidden="true">?</b></li>`;
+      : `<li class="stk empty" aria-label="第 ${n} 張貼圖，製作中"><b aria-hidden="true">?</b><small aria-hidden="true">${n}</small></li>`;
   }).join('');
   const stkLink = $('#stkLink');
   if (S.lineUrl) { stkLink.href = S.lineUrl; stkLink.textContent = '到 LINE 貼圖小舖下載'; }
@@ -109,7 +109,7 @@
   {
     let t0 = null;
     $('#grid').addEventListener('touchstart', e => {
-      const b = e.target.closest('.card-img'), p = b && byId(b.dataset.pd);
+      const b = e.target.closest('.card-img'), p = b && byId(b.dataset.lb || b.dataset.pd);
       t0 = p && p.views && e.touches.length === 1 ? { id: p.id, x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
     }, { passive: true });
     $('#grid').addEventListener('touchend', e => {
@@ -119,6 +119,67 @@
       if (e.cancelable) e.preventDefault();
       setView(id, (view[id] || 0) + (dx < 0 ? 1 : -1));
     });
+  }
+  /* ---------- 商品照片放大檢視 ----------
+     點照片打開；再點一下放大到那個位置，放大後可以拖著看，沒放大時左右滑換張 */
+  const lb = $('#lb');
+  if (lb) {
+    const pic = lb.querySelector('.lb-pic'), im = pic.querySelector('img'), zb = lb.querySelector('.lb-zoom'), Z = 2.6;
+    let id = null, k = 0, on = false, x = 0, y = 0, drag = null;
+    const draw = () => {
+      const w = pic.clientWidth, h = pic.clientHeight;
+      x = Math.max(w * (1 - Z), Math.min(0, x)); y = Math.max(h * (1 - Z), Math.min(0, y)); // 不讓照片露出邊界
+      im.style.transform = on ? `translate(${x}px, ${y}px) scale(${Z})` : '';
+    };
+    const zoom = (v, px = .5, py = .5) => {
+      on = v; x = pic.clientWidth * (.5 - px * Z); y = pic.clientHeight * (.5 - py * Z);
+      lb.classList.toggle('is-zoom', on); zb.setAttribute('aria-pressed', on); zb.textContent = on ? '看整張' : '再放大'; draw();
+    };
+    const show = n => {
+      const p = byId(id), len = p.views.length, v = p.views[k = (n + len) % len], big = v.src.replace('.jpg', '_l.jpg');
+      zoom(false); setView(id, k);
+      im.src = v.src; im.alt = `${p.name}・${v.label}`;   // 先放小圖，大圖載好再換，不會空一塊
+      const pre = new Image(); pre.onload = () => { if (byId(id).views[k] === v) im.src = big; }; pre.src = big;
+      lb.querySelector('.lb-t').textContent = v.label; lb.querySelector('.lb-n').textContent = `${k + 1} / ${len}`;
+      lb.querySelector('.lb-d').textContent = v.note || '';
+      lb.querySelectorAll('[data-lbk]').forEach((b, i) => { b.setAttribute('aria-pressed', i === k); if (i === k) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+    };
+    $('#grid').addEventListener('click', e => {
+      const b = e.target.closest('[data-lb]'); if (!b) return;
+      id = b.dataset.lb; const p = byId(id);
+      lb.querySelector('.lb-s').innerHTML = p.views.map((v, i) => `<button type="button" data-lbk="${i}" aria-label="${esc(v.label)}"><img src="${v.src}" alt=""></button>`).join('');
+      lb.showModal(); show(view[id] || 0);
+    });
+    lb.addEventListener('click', e => {
+      if (e.target === lb || e.target.closest('.lb-x')) return lb.close();
+      if (e.target.closest('.lb-more')) { lb.close(); return productDetail(id); }
+      if (e.target.closest('.lb-zoom')) return zoom(!on);
+      const s = e.target.closest('[data-step]'), t = e.target.closest('[data-lbk]');
+      if (s) show(k + +s.dataset.step); else if (t) show(+t.dataset.lbk);
+    });
+    lb.addEventListener('keydown', e => {
+      const m = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!m) return;
+      if (on) { e.preventDefault(); x += m[0] * 80; y += m[1] * 80; draw(); }
+      else if (m[0]) { e.preventDefault(); show(k - m[0]); }
+    });
+    pic.addEventListener('pointerdown', e => {
+      if (e.button || !e.isPrimary) return;
+      drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x, y, moved: false }; pic.setPointerCapture(e.pointerId);
+    });
+    pic.addEventListener('pointermove', e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+      if (Math.hypot(dx, dy) > 6) drag.moved = true;
+      if (on && drag.moved) { lb.classList.add('is-drag'); x = drag.x + dx; y = drag.y + dy; draw(); }
+    });
+    pic.addEventListener('pointerup', e => {
+      const d = drag; drag = null; lb.classList.remove('is-drag'); if (!d) return;
+      const dx = e.clientX - d.sx, dy = e.clientY - d.sy;
+      if (d.moved) { if (!on && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) show(k + (dx < 0 ? 1 : -1)); return; }
+      const r = pic.getBoundingClientRect(); zoom(!on, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    });
+    pic.addEventListener('pointercancel', () => { drag = null; lb.classList.remove('is-drag'); });
+    addEventListener('resize', () => { if (on) draw(); });
   }
   // 取貨方式標籤：只有一種方式時明講「只宅配」「限市集自取」
   const howOf = p => p.ship && p.pickup ? ['可宅配', '可自取'] : [p.ship ? '只宅配' : '限市集自取'];
@@ -132,7 +193,7 @@
           <button type="button" role="radio" aria-checked="${x === o}" data-opt="${p.id}:${x.id}">${esc(x.label)}${x.save ? `<em>${esc(x.save)}</em>` : ''}</button>`).join('')}</div>` : '';
       return `
       <article class="card c${i % 4}" id="card-${p.id}">
-        <button type="button" class="card-img" data-pd="${p.id}" aria-label="看「${esc(p.name)}」的詳細介紹">${visual(p.views ? { ...p, img: p.views[view[p.id] || 0].src } : p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}${p.views ? `<span class="view-l" aria-hidden="true">${esc(p.views[view[p.id] || 0].label)}</span>` : ''}<span class="card-more" aria-hidden="true">看介紹</span></button>
+        <button type="button" class="card-img" ${p.views ? `data-lb="${p.id}" aria-haspopup="dialog" aria-label="放大看「${esc(p.name)}」的照片"` : `data-pd="${p.id}" aria-label="看「${esc(p.name)}」的詳細介紹"`}>${visual(p.views ? { ...p, img: p.views[view[p.id] || 0].src } : p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}${p.views ? `<span class="view-l" aria-hidden="true">${esc(p.views[view[p.id] || 0].label)}</span>` : ''}${p.views ? '<span class="view-z" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg></span>' : '<span class="card-more" aria-hidden="true">看介紹</span>'}</button>
         ${p.views ? `<div class="views" role="group" aria-label="看${esc(p.name)}的不同樣貌">${p.views.map((v, k) => `<button type="button" data-view="${p.id}:${k}" aria-pressed="${k === (view[p.id] || 0)}" aria-label="${esc(v.label)}" title="${esc(v.label)}"><img src="${v.src}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
         <div class="card-b">
           <p class="card-k">${p.store ? `${esc(p.store)}・示意店家` : esc(D.cats.find(c => c.id === p.cat).name)}</p>
@@ -178,17 +239,28 @@
       <span class="bd-sub">${esc(it.sub)}</span>
       <span class="pd-p">${money(it.price)}</span><button class="btn" data-add="${it.key}">加入購物車</button>`;
   }
-  // 載好前先顯示拆解圖
+  // 載好前先顯示拆解圖和載入畫面；3D 真的畫好（box3d:ready）才換上去
   function box3d() {
     const view = $('#boxView'), frame = document.createElement('iframe');
-    frame.src = 'box3d.html?embed&mode=steps&v=20261223c';
-    frame.title = '3D 瓜盒：可以拖曳旋轉，切換完整外觀、抽出內層、分層爆炸圖、拆開後功能、變喇叭動畫';
+    frame.title = '3D 瓜盒：可以拖曳旋轉，切換完整外觀、分層爆炸圖、拆開後功能、變喇叭動畫';
     frame.className = 'box-3d';
+    const done = ok => {
+      clearTimeout(slow); removeEventListener('message', hear);
+      if (!view.isConnected) return;
+      view.classList.add(ok ? 'is-3d' : 'no-3d');
+      if (!ok) { frame.remove(); view.querySelector('.box-load b').textContent = '3D 沒有載入成功，先看圖片'; }
+    };
+    const hear = e => { if (e.source === frame.contentWindow && /^box3d:/.test(e.data)) done(e.data === 'box3d:ready'); };
+    const slow = setTimeout(() => done(false), 40000);
+    addEventListener('message', hear);
     frame.addEventListener('load', () => {
-      view.classList.add('is-3d');
       try { frame.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); }); } catch (e) {}
     });
-    view.appendChild(frame);
+    // 先讓彈窗和載入動畫出現，再開始載 3D
+    requestAnimationFrame(() => setTimeout(() => {
+      if (!view.isConnected) return done(false);
+      frame.src = 'box3d.html?embed&mode=steps&v=20261223za'; view.appendChild(frame);
+    }, 60));
   }
   // 照片：點哪裡放大哪裡，放大後拖曳看細節，再點一下還原
   function boxMat() {

@@ -732,9 +732,11 @@ function init() {
 
   /* ---------- 動畫迴圈：有東西在動、而且看得到才跑 ---------- */
   let running = false, visible = true, last = performance.now(), first = true;
-  function kick() { if (!running && visible && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
+  const covered = () => document.body.classList.contains('lock');   // 彈窗或購物車開著：西瓜先停，把效能讓給前面
+  function kick() { if (!running && visible && !document.hidden && !covered()) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) kick(); }).observe(canvas);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+  new MutationObserver(kick).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
   function loop(ms) {
     const dt = Math.min(0.033, (ms - last) / 1000); last = ms; now = ms / 1000;
@@ -762,7 +764,7 @@ function init() {
     if (first) { first = false; art.classList.add('has-3d'); }
 
     const busy = moving || munching || seeds.length || trailing || mode || Math.abs(rotV) > 0.001 || amp > 0 || (!reduce && !cuts);
-    if (!visible || document.hidden || !busy) { running = false; return; }
+    if (!visible || document.hidden || covered() || !busy) { running = false; return; }
     requestAnimationFrame(loop);
   }
 
