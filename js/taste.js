@@ -27,9 +27,20 @@
   const bitEls = [...bits.children];
   function scatter() {
     // 固定排法：左右留白處各五顆，其餘在下方大字附近，都不碰文字
-    const P = [[2,12],[5.5,20],[3,46],[6.5,60],[2.5,74],[95,10],[97.5,22],[94,42],[97,58],[94.5,72],[14,90],[38,93],[63,91],[86,89]];
+    const P = [[2,12],[5.5,20],[3,46],[6.5,60],[2.5,74],[95,10],[97.5,22],[94,42],[97,58],[94.5,72],[14,90],[24,93],[63,91],[86,89]];
     bitEls.forEach((b, i) => { const [x, y] = P[i]; b.classList.toggle('side', i < 10); b.style.left = x + '%'; b.style.top = y + '%'; b.style.setProperty('--r', Math.round(Math.random() * 360) + 'deg'); });
+    margins();
   }
+  // 左右兩側的小物只放在文字和照片以外的留白；留白太窄就收起來
+  function margins() {
+    const b = bits.getBoundingClientRect(), L = $('tasteT').getBoundingClientRect().left - b.left, R = b.right - $('tasteThumbs').getBoundingClientRect().right;
+    bitEls.slice(0, 10).forEach((el, i) => {
+      const m = (i < 5 ? L : R) - 40, k = [.1, .8, .35, 1, .2][i % 5];   // 40：小物本身加上飄動的距離
+      el.style.visibility = m < 4 ? 'hidden' : '';
+      el.style.left = (i < 5 ? 8 + m * k : b.width - 32 - m * k) + 'px';
+    });
+  }
+  addEventListener('resize', margins);
 
   // ── 動態 ──
   const body = sec.querySelector('.taste-body'), wipe = $('tasteWipe'), dragon = $('tasteDragon'), dImg = dragon.firstElementChild;
@@ -125,7 +136,7 @@
     const card = document.createElement('div');
     card.className = 'taste-card';
     card.style.setProperty('--dir', dir || 1);
-    card.innerHTML = `<img src="${t.photo || p.photo || p.img}" alt="${esc(p.name)}">`;
+    card.innerHTML = `<img src="${t.photo || p.photo || p.img}" alt="${esc(p.name)}"${first ? ' loading="lazy"' : ''}>`;
     pic.appendChild(card);
 
     // 文字重新浮現

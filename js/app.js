@@ -83,7 +83,7 @@
       const it = S.items[i], d = at(i), md = `${d.getMonth() + 1}/${d.getDate()}`;
       if (it && i < n) return `<li class="stk${i === n - 1 ? ' new' : ''}"><img src="${esc(it.src)}" alt="${esc(it.alt)}" loading="lazy">${i === n - 1 ? '<em>今天公布</em>' : ''}</li>`;
       const when = i < n ? '準備中' : i === n ? '明天公布' : md;
-      return `<li class="stk lock c${(i + (i >> 2)) % 4}"><button type="button" data-when="${i < n ? '這張還在畫，再等一下' : i === n ? '明天公布，再來看看' : md + ' 公布，再來看看'}" aria-label="第 ${i + 1} 張，${when}"><img src="${esc(it ? it.src : 'assets/xiaogualong.png')}" alt="" loading="lazy">${it ? '' : '<b aria-hidden="true">?</b>'}<small>${when}</small></button></li>`;
+      return `<li class="stk lock c${(i + (i >> 2)) % 4}"><button type="button" data-when="${i < n ? '這張還在畫，再等一下' : i === n ? '明天公布，再來看看' : md + ' 公布，再來看看'}" aria-label="第 ${i + 1} 張，${when}"><img src="${esc(it ? it.src : 'assets/xiaogualong.webp')}" alt="" loading="lazy">${it ? '' : '<b aria-hidden="true">?</b>'}<small>${when}</small></button></li>`;
     }).join('');
     $('#stkGrid').addEventListener('click', e => {
       const b = e.target.closest('[data-when]'); if (!b) return;
@@ -150,7 +150,7 @@
       lb.classList.toggle('is-zoom', on); zb.setAttribute('aria-pressed', on); zb.textContent = on ? '看整張' : '再放大'; draw();
     };
     const show = n => {
-      const p = byId(id), len = p.views.length, v = p.views[k = (n + len) % len], big = v.src.replace('.jpg', '_l.jpg');
+      const p = byId(id), len = p.views.length, v = p.views[k = (n + len) % len], big = v.src.replace('.webp', '_l.jpg');
       zoom(false); setView(id, k);
       im.src = v.src; im.alt = `${p.name}・${v.label}`;   // 先放小圖，大圖載好再換，不會空一塊
       const pre = new Image(); pre.onload = () => { if (byId(id).views[k] === v) im.src = big; }; pre.src = big;
@@ -161,7 +161,7 @@
     $('#grid').addEventListener('click', e => {
       const b = e.target.closest('[data-lb]'); if (!b) return;
       id = b.dataset.lb; const p = byId(id);
-      lb.querySelector('.lb-s').innerHTML = p.views.map((v, i) => `<button type="button" data-lbk="${i}" aria-label="${esc(v.label)}"><img src="${v.src}" alt=""></button>`).join('');
+      lb.querySelector('.lb-s').innerHTML = p.views.map((v, i) => `<button type="button" data-lbk="${i}" aria-label="${esc(v.label)}"><img src="${v.src.replace('.webp', '_t.webp')}" alt=""></button>`).join('');
       lb.showModal(); show(view[id] || 0); layerSync();
     });
     lb.addEventListener('close', () => layerSync());
@@ -209,13 +209,13 @@
       return `
       <article class="card c${i % 4}${p.views ? ' wide' : ''}" id="card-${p.id}">
         <button type="button" class="card-img" ${p.views ? `data-lb="${p.id}" aria-haspopup="dialog" aria-label="放大看「${esc(p.name)}」的照片"` : `data-pd="${p.id}" aria-label="看「${esc(p.name)}」的詳細介紹"`}>${visual(p.views ? { ...p, img: p.views[view[p.id] || 0].src } : p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}${p.views ? `<span class="view-l" aria-hidden="true">${esc(p.views[view[p.id] || 0].label)}</span>` : ''}${p.views ? '<span class="view-z" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg></span>' : '<span class="card-more" aria-hidden="true">看介紹</span>'}</button>
-        ${p.views ? `<div class="views" role="group" aria-label="看${esc(p.name)}的不同樣貌">${p.views.map((v, k) => `<button type="button" data-view="${p.id}:${k}" aria-pressed="${k === (view[p.id] || 0)}" aria-label="${esc(v.label)}" title="${esc(v.label)}"><img src="${v.src}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+        ${p.views ? `<div class="views" role="group" aria-label="看${esc(p.name)}的不同樣貌">${p.views.map((v, k) => `<button type="button" data-view="${p.id}:${k}" aria-pressed="${k === (view[p.id] || 0)}" aria-label="${esc(v.label)}" title="${esc(v.label)}"><img src="${v.src.replace('.webp', '_t.webp')}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
         <div class="card-b">
           <p class="card-k">${p.store ? `<span>${esc(p.store)}・</span><span>示意店家</span>` : esc(D.cats.find(c => c.id === p.cat).name)}</p>
           <h3><button type="button" class="card-name" data-pd="${p.id}">${esc(p.name)}</button></h3>
           ${opts}
           <p class="sub">${esc(it.sub)}</p>
-          ${list.length < 3 ? `<p class="desc">${esc(p.desc)}</p>` : ''}
+          ${list.length < 3 || i === list.length - 2 ? `<p class="desc">${esc(p.desc)}</p>` : ''}
           <div class="meta">${howOf(p).map(t => `<span${t.startsWith('可') ? '' : ' class="only"'}>${t}</span>`).join('')}</div>
           <div class="card-f"><span class="p">${money(it.price)}</span><button class="btn sm" data-add="${it.key}">加入購物車</button></div>
         </div>
@@ -238,7 +238,7 @@
           ${p.opts ? `<div class="opts" role="radiogroup" aria-label="${esc(p.name)} 規格">${p.opts.map(x => `
             <button type="button" role="radio" aria-checked="${x === o}" data-dopt="${p.id}:${x.id}">${esc(x.label)}${x.save ? `<em>${esc(x.save)}</em>` : ''}</button>`).join('')}</div>` : ''}
           <p class="pd-d">${esc(p.desc)}</p>
-          ${p.secret ? `<div class="pd-secret"><span class="pd-shadow" aria-hidden="true"><img src="assets/xiaogualong_sticker.png" alt=""><b>?</b></span><p><i>隱藏款・限量</i><b>${esc(p.secret[0])}</b><span>${esc(p.secret[1])}</span></p></div>` : ''}
+          ${p.secret ? `<div class="pd-secret"><span class="pd-shadow" aria-hidden="true"><img src="assets/xiaogualong_sticker.webp" alt=""><b>?</b></span><p><i>隱藏款・限量</i><b>${esc(p.secret[0])}</b><span>${esc(p.secret[1])}</span></p></div>` : ''}
           <ul class="pd-how">${how.map(h => `<li>${h}</li>`).join('')}</ul>
           <div class="pd-f"><span class="pd-p">${money(it.price)}</span><button class="btn" data-add="${it.key}">加入購物車</button></div>
         </div>
@@ -390,7 +390,7 @@
         <button class="btn full" data-co="${g}">結帳這一組</button></section>`;
     };
     $('#cartBody').innerHTML = !t.ls.length
-      ? `<div class="empty"><img src="assets/xiaogualong.png" alt=""><p>購物車是空的<br>去商店逛逛吧！</p></div>`
+      ? `<div class="empty"><img src="assets/xiaogualong.webp" alt=""><p>購物車是空的<br>去商店逛逛吧！</p></div>`
       : mixed
         ? `<p class="cg-tip">有些商品只能宅配、有些只能到市集拿，所以幫你分成兩組，分開結帳。</p>${group('ship', '宅配到府')}${group('pickup', '市集自取')}`
         : t.ls.map(row).join('');
@@ -418,6 +418,11 @@
      打開購物車、彈窗或大圖時多放一筆瀏覽紀錄，按返回只關視窗，不會離開網站 */
   let layerOn = false, layerSkip = false, layerT = 0;
   const layerAny = () => !$('#modal').hidden || $('#drawer').classList.contains('open') || !!($('#lb') && $('#lb').open);
+  // 視窗開著時，後面的網頁先鎖住：按 Tab 和螢幕報讀都只會停在視窗裡
+  function lockBack() {
+    const top = !$('#modal').hidden ? $('#modal') : $('#drawer').classList.contains('open') ? $('#drawer') : null;
+    [...document.body.children].forEach(el => { if (!el.matches('script, template, .scrim, .toast, dialog')) el.inert = !!top && el !== top; });
+  }
   const isLayer = () => !!(history.state && history.state.mmLayer);
   function layerSync() {           // 等一下再比對：購物車換到結帳這種「關一個、開一個」只算同一層
     clearTimeout(layerT);
@@ -447,11 +452,11 @@
   function openDrawer() {
     lastFocus = document.activeElement; $('#toast').classList.remove('on');   // 別讓提示蓋住購物車
     $('#scrim').hidden = false; $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false');
-    document.body.classList.add('lock'); setTimeout(() => $('#cartClose').focus(), 50); layerSync();
+    lockBack(); document.body.classList.add('lock'); setTimeout(() => $('#cartClose').focus(), 50); layerSync();
   }
   function closeDrawer() {
     $('#scrim').hidden = true; $('#drawer').classList.remove('open'); $('#drawer').setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('lock'); if (lastFocus) lastFocus.focus(); layerSync();
+    document.body.classList.remove('lock'); lockBack(); if (lastFocus) lastFocus.focus(); layerSync();
   }
   $('#cartBtn').addEventListener('click', openDrawer);
   $('#cartClose').addEventListener('click', closeDrawer);
@@ -466,12 +471,12 @@
   let modalFrom = null; // 關閉後把焦點還給原本點的按鈕
   function openModal(html) {
     if ($('#modal').hidden) modalFrom = document.activeElement;
-    $('#modalBody').innerHTML = html; $('#modal').hidden = false; document.body.classList.add('lock');
+    $('#modalBody').innerHTML = html; $('#modal').hidden = false; document.body.classList.add('lock'); lockBack();
     $('#modal .modal-box').scrollTop = 0; layerSync();
     setTimeout(() => { const f = $('#modalBody input, #modalBody button, #modalBody a'); ($('#modalBody .bd') || !f ? $('#modalClose') : f).focus({ preventScroll: true }); }, 50);
   }
   function closeModal() {
-    $('#modal').hidden = true; document.body.classList.remove('lock');
+    $('#modal').hidden = true; document.body.classList.remove('lock'); lockBack();
     if ($('#modalBody .bd')) $('#modalBody').innerHTML = ''; // 停掉 3D，不在背景耗電
     if (modalFrom && modalFrom.isConnected) modalFrom.focus({ preventScroll: true });
     layerSync();
@@ -531,7 +536,7 @@
     const sum = summary(m, ls);
     const c = getCart(); ls.forEach(l => delete c[l.p.key]); setCart(c);
     const rest = lines(), next = rest.length ? wayOf(rest[0].p) : '';
-    openModal(`<div class="done"><img src="assets/xiaogualong.png" alt="">
+    openModal(`<div class="done"><img src="assets/xiaogualong.webp" alt="">
       <h2 id="modalT">訂購完成！</h2><p>${esc(name)}，謝謝你支持後龍西瓜。</p>
       <code>${no}</code>
       <p class="hint">${m === 'ship' ? '出貨前會再通知到貨日。' : '市集當天到服務台報這組編號領取。'}</p>
