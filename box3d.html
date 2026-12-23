@@ -21,7 +21,7 @@ body.flat #dieline{display:block}body.flat #c,body.flat .hint,body.flat .lab,bod
 @media (max-width:760px){.panel{left:12px;right:12px;top:auto;bottom:12px;width:auto;max-height:45%}.head h1{font-size:20px}.hint{display:none}#dieline{right:12px;left:12px;top:90px;bottom:47%}#ref{left:12px;right:12px;width:auto;top:84px;bottom:auto;height:26%}.lab{font-size:11px;padding:4px 8px}.lab b{font-size:12px}.lab span{display:none}}
 /* 嵌入官網用（?embed）：只留五個檢視按鈕；?shot 不顯示介面，?cutout 輸出透明底 */
 body.embed .head,body.embed .hint,body.embed #ref,body.embed #dieline,body.embed .desc,body.embed .tools,body.embed .note,body.embed .modes [data-mode=bottom],body.embed .modes [data-mode=inside],body.embed .modes [data-mode=lock],body.embed .modes [data-mode=unfold],body.embed .modes [data-mode=dieline],body.shot .panel,body.shot #cap{display:none}
-body.embed,html.embed{background:#EFE9DB}body.embed #c{touch-action:none}body.cut,html:has(body.cut){background:transparent!important}
+body.embed,html.embed{background:#EFE9DB}body.embed #c{touch-action:pan-y}body.cut,html:has(body.cut){background:transparent!important}
 body.embed .panel{left:50%;right:auto;top:auto;bottom:34px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);max-height:none;padding:6px;border-radius:999px;border:2px solid #1E2A1F;box-shadow:0 3px 0 #1E2A1F;overflow:visible}
 body.embed .modes{display:flex;gap:6px}
 body.embed .modes button{min-height:38px;padding:6px 14px;font-size:14px;white-space:nowrap}

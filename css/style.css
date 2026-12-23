@@ -862,3 +862,34 @@ html:has(.lb[open]) { overflow: hidden; }
 @media (max-width: 1280px) { .tf-dragon { width: 100px; left: -86px; bottom: -14px; } .tf-say { padding: 6px 11px 7px; } .tf-say b { font-size: 19px; } }
 @media (max-width: 860px) { .tf-main { position: relative; } .tf-pic { position: static; } .tf-dragon { width: 88px; left: auto; right: 0; bottom: -70px; } .tf-say, .tf-say.on { bottom: 6px; } }
 @media (min-width: 861px) and (max-width: 1280px) and (max-height: 760px) { .tf-dragon { width: 84px; left: -72px; bottom: -16px; } }
+
+/* ===== 手機整頁調整（2026-12-23）===== */
+.st-card h3 span, .st-item span, .card-k span { display: inline-block; }
+.box-hint b { font: inherit; } .box-hint .h-t { display: none; }
+@media (pointer: coarse) { .box-hint .h-m { display: none; } .box-hint .h-t { display: inline; } }
+/* 往下滑時收起品牌那排 */
+@media (max-width: 860px) {
+  .nav { transition: transform .25s ease; }
+  .nav-min .nav { transform: translateY(-66px); }
+  html.nav-min { scroll-padding-top: 52px; }
+}
+@media (max-width: 620px) {
+  /* 瓜盒是主打：整排寬的大卡，縮圖一排可左右滑 */
+  .bento .card.wide { grid-column: 1 / -1; }
+  .bento .wide .card-img { aspect-ratio: 1 / .82; }
+  .bento .wide .views, .few .wide .views { display: flex; gap: 8px; overflow-x: auto; padding: 12px 12px 5px; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .wide .views::-webkit-scrollbar { display: none; }
+  .bento .wide .views button, .few .wide .views button { flex: 0 0 66px; height: 57px; border-radius: 10px; scroll-snap-align: center; }
+  .bento .wide .card-b { padding: 10px 16px 16px; }
+  .bento .wide .card-b h3 { font-size: 20px; } .bento .wide .sub { font-size: 14px; }
+  .bento .wide .card-f { flex-direction: row; align-items: center; } .bento .wide .card-f .p { font-size: 24px; } .bento .wide .card-f .btn { padding: 9px 24px; font-size: 15px; }
+  /* 最後落單的一張改成橫式，不留空格 */
+  .bento:not(.few):has(.wide) .card:last-child:nth-child(even), .bento:not(.few):not(:has(.wide)) .card:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
+  .bento:not(.few):has(.wide) .card:last-child:nth-child(even) .card-img, .bento:not(.few):not(:has(.wide)) .card:last-child:nth-child(odd) .card-img { flex: 0 0 46%; width: 46%; border-bottom: 0; border-right: var(--line); }
+  /* 店家卡：讓出寬度，品項不會斷得太碎 */
+  .st-card { padding: 11px 9px; gap: 8px; } .st-g { width: 34px; height: 34px; font-size: 16px; }
+  /* 小字放大 */
+  .card-b .sub, .card-k, .bento .tag, .view-l, .meta span, .st-item { font-size: 13px; }
+  .card-k { letter-spacing: 0; } .card-f .btn { font-size: 14px; }
+  .st-chips .chip small, .cd-date { font-size: 12px; }
+}

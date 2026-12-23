@@ -100,6 +100,8 @@
     im.src = p.views[k].src; im.alt = `${p.name}・${p.views[k].label}`;
     card.querySelector('.view-l').textContent = p.views[k].label;
     card.querySelectorAll('[data-view]').forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+    const row = card.querySelector('.views'), on = row && row.children[k];   // 手機縮圖排可左右滑，選到的捲到中間
+    if (on && row.scrollWidth > row.clientWidth) row.scrollTo({ left: on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
   }
   $('#grid').addEventListener('click', e => {
     const b = e.target.closest('[data-view]'); if (!b) return;
@@ -192,11 +194,11 @@
       const opts = p.opts ? `<div class="opts" role="radiogroup" aria-label="${esc(p.name)} 規格">${p.opts.map(x => `
           <button type="button" role="radio" aria-checked="${x === o}" data-opt="${p.id}:${x.id}">${esc(x.label)}${x.save ? `<em>${esc(x.save)}</em>` : ''}</button>`).join('')}</div>` : '';
       return `
-      <article class="card c${i % 4}" id="card-${p.id}">
+      <article class="card c${i % 4}${p.views ? ' wide' : ''}" id="card-${p.id}">
         <button type="button" class="card-img" ${p.views ? `data-lb="${p.id}" aria-haspopup="dialog" aria-label="放大看「${esc(p.name)}」的照片"` : `data-pd="${p.id}" aria-label="看「${esc(p.name)}」的詳細介紹"`}>${visual(p.views ? { ...p, img: p.views[view[p.id] || 0].src } : p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}${p.views ? `<span class="view-l" aria-hidden="true">${esc(p.views[view[p.id] || 0].label)}</span>` : ''}${p.views ? '<span class="view-z" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg></span>' : '<span class="card-more" aria-hidden="true">看介紹</span>'}</button>
         ${p.views ? `<div class="views" role="group" aria-label="看${esc(p.name)}的不同樣貌">${p.views.map((v, k) => `<button type="button" data-view="${p.id}:${k}" aria-pressed="${k === (view[p.id] || 0)}" aria-label="${esc(v.label)}" title="${esc(v.label)}"><img src="${v.src}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
         <div class="card-b">
-          <p class="card-k">${p.store ? `${esc(p.store)}・示意店家` : esc(D.cats.find(c => c.id === p.cat).name)}</p>
+          <p class="card-k">${p.store ? `<span>${esc(p.store)}・</span><span>示意店家</span>` : esc(D.cats.find(c => c.id === p.cat).name)}</p>
           <h3><button type="button" class="card-name" data-pd="${p.id}">${esc(p.name)}</button></h3>
           ${opts}
           <p class="sub">${esc(it.sub)}</p>
@@ -217,7 +219,7 @@
       <div class="pd">
         <div class="pd-img">${visual(p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</div>
         <div class="pd-b">
-          <p class="card-k">${p.store ? `${esc(p.store)}・示意店家` : esc(D.cats.find(c => c.id === p.cat).name)}</p>
+          <p class="card-k">${p.store ? `<span>${esc(p.store)}・</span><span>示意店家</span>` : esc(D.cats.find(c => c.id === p.cat).name)}</p>
           <h3 class="pd-h">${esc(p.name)}</h3>
           <p class="pd-sub">${esc(it.sub)}</p>
           ${p.opts ? `<div class="opts" role="radiogroup" aria-label="${esc(p.name)} 規格">${p.opts.map(x => `
@@ -259,7 +261,7 @@
     // 先讓彈窗和載入動畫出現，再開始載 3D
     requestAnimationFrame(() => setTimeout(() => {
       if (!view.isConnected) return done(false);
-      frame.src = 'box3d.html?embed&mode=steps&v=20261223za'; view.appendChild(frame);
+      frame.src = 'box3d.html?embed&mode=steps&v=20261223zd'; view.appendChild(frame);
     }, 60));
   }
   // 照片：點哪裡放大哪裡，放大後拖曳看細節，再點一下還原
@@ -353,7 +355,7 @@
     const it = item(key); if (!it) return;
     const c = getCart(); c[it.key] = (c[it.key] || 0) + 1; setCart(c);
     toast(isMixed(lines()) ? `已加入：${it.name}（宅配和自取分開結帳）` : `已加入：${it.name}`);
-    const b = $('#cartBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+    const b = $('#cartBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); document.documentElement.classList.remove('nav-min');
   }
   function renderCart() {
     const t = totals('ship');
@@ -537,13 +539,39 @@
       if (hit === cur) return;
       cur = hit;
       links.forEach(a => a.classList.toggle('on', a === hit));
-      if (hit && hit.parentElement.scrollWidth > hit.parentElement.clientWidth) {
-        const p = hit.parentElement;
-        p.scrollTo({ left: hit.offsetLeft - (p.clientWidth - hit.offsetWidth) / 2, behavior: 'smooth' });
-      }
     };
-    addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
-    mark();
+    // 等頁面停下來才捲選單那排，兩邊不同時動，捲動時少一件事要畫
+    let rowT;
+    const row = () => {
+      const p = cur && cur.parentElement;
+      if (p && p.scrollWidth > p.clientWidth) p.scrollTo({ left: cur.offsetLeft - (p.clientWidth - cur.offsetWidth) / 2, behavior: 'smooth' });
+    };
+    addEventListener('scroll', () => { requestAnimationFrame(mark); clearTimeout(rowT); rowT = setTimeout(row, 180); }, { passive: true });
+    mark(); row();
+  }
+
+  // 手機：往下滑收起品牌那排、只留選單；往上滑、回到頂端或加入購物車時再出現
+  {
+    const root = document.documentElement, phone = matchMedia('(max-width: 860px)'), nav = $('#nav');
+    let y0 = scrollY;
+    const min = on => root.classList.toggle('nav-min', on && phone.matches);
+    addEventListener('scroll', () => {
+      const y = Math.max(0, Math.min(scrollY, root.scrollHeight - innerHeight)), d = y - y0;
+      if (y < 160) { min(false); y0 = y; return; }
+      if (Math.abs(d) < 14) return;
+      min(d > 0); y0 = y;
+    }, { passive: true });
+    // 點站內連結：先決定選單高度，位置才會剛好；頁面還在捲時先停住，不然新的點擊會被忽略
+    document.addEventListener('click', e => {
+      const l = e.target.closest('a[href^="#"]'), t = l && l.hash.length > 1 && document.querySelector(l.hash);
+      if (!t || !phone.matches || l.classList.contains('skip') || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); if (location.hash !== l.hash) history.pushState(null, '', l.hash);
+      min(t.id !== 'top' && t.getBoundingClientRect().top > 0);
+      scrollTo({ top: scrollY, behavior: 'instant' });
+      requestAnimationFrame(() => requestAnimationFrame(() => t.scrollIntoView()));
+    }, true);
+    nav.addEventListener('focusin', e => { if (!e.target.closest('.nav-links') && e.target.matches(':focus-visible')) min(false); });
+    phone.addEventListener('change', () => min(false));
   }
 
   /* ---------- 12 家合作店家 ---------- */
@@ -551,6 +579,7 @@
   if (stGrid && D.stores) {
     const stCls = { 冰品: 'ice', 甜點: 'sweet', 農產: 'farm', 餐酒: 'bar', 小吃: 'eat' };
     let stCat = '全部';
+    const parts = a => a.map(x => `<span>${esc(x)}</span>`).join('');   // 每段盡量不拆開，只在段落之間換行
     const renderStores = () => {
       $('#stChips').innerHTML = ['全部', ...D.storeCats].map(c => {
         const n = c === '全部' ? D.stores.length : D.stores.filter(s => s.cat === c).length;
@@ -561,8 +590,8 @@
           <span class="st-g" aria-hidden="true">${esc(s.glyph)}</span>
           <div>
             <p class="st-cat">${esc(s.cat)}</p>
-            <h3>${esc(s.name)}</h3>
-            <p class="st-item">${esc(s.item)}</p>
+            <h3>${parts(s.br ? [s.name.slice(0, s.br), s.name.slice(s.br)] : [s.name])}</h3>
+            <p class="st-item">${parts(s.item.split(/(?<=[・ ])|(?=（)/))}</p>
             <p class="st-meta"><span><b>聲音</b>${esc(s.sound)}</span><span><b>營業</b>${esc(s.hours)}</span></p>
           </div>
         </li>`).join('');
