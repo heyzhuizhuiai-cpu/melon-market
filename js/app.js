@@ -225,6 +225,7 @@
           ${p.opts ? `<div class="opts" role="radiogroup" aria-label="${esc(p.name)} 規格">${p.opts.map(x => `
             <button type="button" role="radio" aria-checked="${x === o}" data-dopt="${p.id}:${x.id}">${esc(x.label)}${x.save ? `<em>${esc(x.save)}</em>` : ''}</button>`).join('')}</div>` : ''}
           <p class="pd-d">${esc(p.desc)}</p>
+          ${p.secret ? `<div class="pd-secret"><span class="pd-shadow" aria-hidden="true"><img src="assets/xiaogualong_sticker.png" alt=""><b>?</b></span><p><i>隱藏款・限量</i><b>${esc(p.secret[0])}</b><span>${esc(p.secret[1])}</span></p></div>` : ''}
           <ul class="pd-how">${how.map(h => `<li>${h}</li>`).join('')}</ul>
           <div class="pd-f"><span class="pd-p">${money(it.price)}</span><button class="btn" data-add="${it.key}">加入購物車</button></div>
         </div>

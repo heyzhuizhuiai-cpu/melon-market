@@ -58,9 +58,10 @@ window.MM = {
     { id: 'P08', cat: 'goods', name: '西瓜海風帆布袋', price: 450, img: 'assets/tote.jpg',
       sub: '厚磅帆布・A4 可放', ship: true, pickup: true,
       desc: '西瓜、海浪、聲波圖樣，逛市集裝戰利品剛好。' },
-    { id: 'P09', cat: 'goods', name: '小瓜龍徽章', price: 60, img: 'assets/badge.jpg',
-      sub: '直徑 58 mm・別針式', ship: true, pickup: true,
-      desc: '集滿六個章的人，市集服務台另有限定色。' }
+    { id: 'P09', cat: 'goods', name: '小瓜龍徽章盲包', price: 60, img: 'assets/badge.jpg', tag: '隨機一款',
+      sub: '一包 1 枚・直徑 58 mm', ship: true, pickup: true,
+      desc: '紅、綠、藍三款，每款機率相同，拆開才知道抽到哪一隻小瓜龍。別針式，不能指定款式。',
+      secret: ['還有一隻抽不到的小瓜龍', '市集集滿 6 個瓜章，就能免費帶走（和 30 元抵用券二選一）。數量有限，送完為止。'] }
   ],
 
   // 「一口後龍」口味切換：每一種夏天一個底色、背景大字、飄浮小物（seed 瓜籽／sun 小太陽／ice 冰塊／bubble 氣泡）
