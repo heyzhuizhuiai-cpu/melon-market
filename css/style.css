@@ -1,3 +1,4 @@
+@font-face { font-family: 'Noto Sans TC'; src: url(../assets/NotoSansTC.woff) format('woff'); font-weight: 100 900; font-display: swap; }
 /* 瓜點聲活｜市集官網（與數位瓜點手冊同一套色彩與粗框風格） */
 :root {
   /* 亮色底（g、pink）配深色字 ink；小面積紅底白字用 red2，小紅字用 red3，大字價格用 red4 */
@@ -142,7 +143,7 @@ body.lock > :is(header, main, footer) *, body.lock > :is(header, main, footer) *
 .about-txt > p:not(.ab-k) { line-height: 1.95; }
 /* 用三顆西瓜籽當句號，跟著文字走 */
 .ab-end { white-space: nowrap; }
-.ab-seeds { width: 1.62em; height: 1.02em; margin: 0 .1em 0 .14em; vertical-align: -.14em; overflow: visible; }
+.ab-seeds { width: 1.03em; height: 1.3em; margin: 0 .1em 0 .2em; vertical-align: -.24em; overflow: visible; }
 .hl { font-weight: 900; color: var(--g2); background: linear-gradient(transparent 62%, #DCEBC8 62%); padding: 0 1px; }
 .ab-doodle { position: absolute; pointer-events: none; }
 .ab-d1 { width: 54px; right: 2%; top: 58px; transform: rotate(-8deg); }
