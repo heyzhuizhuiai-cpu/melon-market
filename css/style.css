@@ -987,4 +987,9 @@ html:has(.lb[open]) { overflow: hidden; }
 .st-alc b, .st-alc span { display: inline-block; margin-right: 10px; }
 .st-alc b { color: #A32F3B; }
 .st-alc i { display: inline-block; font-style: normal; }
-@media (max-width: 600px) { .st-alc { margin: 4px 0 0; font-size: 12.5px; line-height: 1.45; } .st-alc b, .st-alc span { margin-right: 6px; } }
+@media (max-width: 860px) {   /* 手機：有賣酒的店整排寬，警語一行放完；其他店自動補滿空格 */
+  .st-grid { grid-auto-flow: dense; }
+  .st-card.alc { grid-column: 1 / -1; gap: 14px; padding: 13px 14px; }
+  .st-card.alc > div { flex: 1; }
+  .st-card.alc .st-alc { margin: 7px 0 0; padding-top: 7px; border-top: 1.5px solid var(--bg); font-size: 13px; line-height: 1.5; }
+}

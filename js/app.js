@@ -228,7 +228,7 @@
         <div class="pd-img">${visual(p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</div>
         <div class="pd-b">
           <p class="card-k">${p.store ? `<span>${esc(p.store)}・</span><span>示意店家</span>` : esc(D.cats.find(c => c.id === p.cat).name)}</p>
-          <h3 class="pd-h">${esc(p.name)}</h3>
+          <h3 class="pd-h" id="modalT">${esc(p.name)}</h3>
           <p class="pd-sub">${esc(it.sub)}</p>
           ${p.opts ? `<div class="opts" role="radiogroup" aria-label="${esc(p.name)} 規格">${p.opts.map(x => `
             <button type="button" role="radio" aria-checked="${x === o}" data-dopt="${p.id}:${x.id}">${esc(x.label)}${x.save ? `<em>${esc(x.save)}</em>` : ''}</button>`).join('')}</div>` : ''}
@@ -630,7 +630,7 @@
         return `<button class="chip" type="button" aria-pressed="${c === stCat}" data-stcat="${c}">${c}<small>${n}</small></button>`;
       }).join('');
       stGrid.innerHTML = D.stores.filter(s => stCat === '全部' || s.cat === stCat).map(s => `
-        <li class="st-card ${stCls[s.cat] || ''}">
+        <li class="st-card ${stCls[s.cat] || ''}${s.alc ? " alc" : ""}">
           <span class="st-g" aria-hidden="true">${esc(s.glyph)}</span>
           <div>
             <p class="st-cat">${esc(s.cat)}</p>
