@@ -94,21 +94,27 @@ window.MM = {
     { name: '微醺西瓜吧', br: 2,     cat: '餐酒', item: '西瓜 Mocktail（市集限定）', sound: '海風・海浪', hours: '市集日 15:00–20:00', glyph: '吧' }
   ],
 
-  // 小瓜龍 LINE 貼圖：做好後把圖放進 assets/stickers/，在 items 加上 { src, alt }；上架後填 lineUrl
+  // 小瓜龍 LINE 貼圖：做好後把圖放進 assets/stickers/，在 items 加上 { src, alt }，剪影是同編號的 k01～k16；上架後填 lineUrl
   stickers: {
-    total: 16,          // 一組幾張（LINE 可選 8／16／24／32／40）
-    start: '2026-12-24', // 第一張公布的日子，之後每天公布一張（順序照 items）；網址加 ?stk=5 可預覽公布到第 5 張
     lineUrl: '',        // LINE 貼圖小舖網址，空白時按鈕顯示「即將上架」
-    note: '每天公布一張，猜猜剪影是什麼表情？目前是草稿，市集開幕同步上架。',
-    items: [   // 草稿示意，定稿後換掉這些圖
-      { src: 'assets/stickers/draft_look.webp', alt: '小瓜龍・發呆（草稿）' },
-      { src: 'assets/stickers/draft_eat.webp', alt: '小瓜龍・吃西瓜（草稿）' },
-      { src: 'assets/stickers/draft_wave.webp', alt: '小瓜龍・招手（草稿）' },
-      { src: 'assets/stickers/draft_listen.webp', alt: '小瓜龍・聽聲音（草稿）' },
-      { src: 'assets/stickers/draft_stamp.webp', alt: '小瓜龍・蓋瓜章（草稿）' },
-      { src: 'assets/stickers/draft_happy.webp', alt: '小瓜龍・開心（草稿）' },
-      { src: 'assets/stickers/draft_walk.webp', alt: '小瓜龍・散步（草稿）' },
-      { src: 'assets/stickers/draft_sleep.webp', alt: '小瓜龍・睡覺（草稿）' }
+    note: '猜猜剪影是什麼表情？點一下就揭開。市集開幕同步上架。',
+    items: [
+      { src: 'assets/stickers/s01.webp', alt: '小瓜龍貼圖・來拍一張' },
+      { src: 'assets/stickers/s02.webp', alt: '小瓜龍貼圖・跟我走' },
+      { src: 'assets/stickers/s03.webp', alt: '小瓜龍貼圖・吃瓜中' },
+      { src: 'assets/stickers/s04.webp', alt: '小瓜龍貼圖・唱歌去' },
+      { src: 'assets/stickers/s05.webp', alt: '小瓜龍貼圖・說來聽聽' },
+      { src: 'assets/stickers/s06.webp', alt: '小瓜龍貼圖・蓋章認證' },
+      { src: 'assets/stickers/s07.webp', alt: '小瓜龍貼圖・打包帶走' },
+      { src: 'assets/stickers/s08.webp', alt: '小瓜龍貼圖・好耶' },
+      { src: 'assets/stickers/s09.webp', alt: '小瓜龍貼圖・收到' },
+      { src: 'assets/stickers/s10.webp', alt: '小瓜龍貼圖・謝謝' },
+      { src: 'assets/stickers/s11.webp', alt: '小瓜龍貼圖・筆記一下' },
+      { src: 'assets/stickers/s12.webp', alt: '小瓜龍貼圖・哪天約' },
+      { src: 'assets/stickers/s13.webp', alt: '小瓜龍貼圖・慢慢來' },
+      { src: 'assets/stickers/s14.webp', alt: '小瓜龍貼圖・休息一下' },
+      { src: 'assets/stickers/s15.webp', alt: '小瓜龍貼圖・晚安' },
+      { src: 'assets/stickers/s16.webp', alt: '小瓜龍貼圖・下次見' }
     ]
   },
 

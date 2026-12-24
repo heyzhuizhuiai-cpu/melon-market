@@ -11,7 +11,7 @@
 - 線上商店：上方是 3D 旋轉展示台（中間一張大卡、兩側斜排，左右鍵／左右滑／點旁邊的卡切換），旁邊寫清楚名稱、內容、規格、說明、取貨方式、價格和「加入購物車」；分類按鈕同時篩選展示台和下面的「全部商品一覽」。
 - 「一口後龍」口味切換：`js/taste.js`，四種口味換底色、大字和飄浮小物，看得到時每 5.5 秒自動換，使用者一操作就停。
 - 字型：標題昭源圓體 700、內文思源黑體，都從 Google Fonts 載入（沒網路時退回系統字型）。
-- 小瓜龍 LINE 貼圖區（預留）：在 `js/data.js` 的 `stickers` 設定。貼圖做好後放進 `assets/stickers/`，在 `items` 加上 `{ src, alt }`，沒放圖的格子會顯示「?」；上架後把網址填進 `lineUrl`，按鈕就會從「即將上架」變成下載連結。
+- 小瓜龍 LINE 貼圖區：16 張完稿在 `assets/stickers/`（s01～s16，剪影是同編號的 k01～k16），順序在 `js/data.js` 的 `stickers.items`，網頁上先顯示彩色剪影，點一下揭開；上架後把網址填進 `lineUrl`，按鈕就會從「即將上架」變成下載連結。
 - 合作店家：`js/data.js` 的 `stores`，和數位瓜點手冊（melon-notes）的 12 家示意店家同一份；換成真實店家時兩個網站一起改。
 - 主打瓜盒的「轉轉看 3D 瓜盒」載入 `box3d.html?embed`，它是 `期末提案_討論稿/瓜盒_3D模擬_離線版.html` 的複本（加了嵌入模式）；目前是 v1.6（330ml 矮罐、右側加蓋）。更新瓜盒後執行 `perl tools/box3d_embed/patch.pl 新的離線版.html tools/box3d_embed/embed.css box3d.html` 就會重新加上嵌入模式。`assets/box_reuse.jpg`、`box_front.png`、`box_inside.png` 也是從它截出來的（網址加 `embed&shot=1&mode=…&zoom=…`，要透明底再加 `cutout`）。
 - 分享縮圖 `assets/og.png` 的原稿是 `tools/og.html`（1200×630，用 Chrome 截圖產生）；模擬圖的生圖提示詞在 `tools/模擬圖提示詞.md`。

@@ -71,25 +71,17 @@
   document.querySelectorAll('[data-guide]').forEach(a => { a.href = D.event.guide + a.dataset.guide; a.target = '_blank'; a.rel = 'noopener'; });
   const footGuide = $('#footGuide'); if (footGuide) footGuide.href = D.event.guide;
 
-  // 小瓜龍貼圖：16 格色塊剪影，從 stickers.start 起每天公布一張；還沒畫的用「?」剪影
+  // 小瓜龍貼圖：順序照 stickers.items
   const S = D.stickers;
   $('#stkLead').textContent = S.note;
-  {
-    const day0 = new Date(S.start + 'T00:00:00'), now = new Date();
-    const at = i => new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + i);
-    const q = new URLSearchParams(location.search).get('stk');
-    const n = q !== null && /^\d+$/.test(q) ? +q : Array.from({ length: S.total }).filter((_, i) => at(i) <= now).length;
-    $('#stkGrid').innerHTML = Array.from({ length: S.total }, (_, i) => {
-      const it = S.items[i], d = at(i), md = `${d.getMonth() + 1}/${d.getDate()}`;
-      if (it && i < n) return `<li class="stk${i === n - 1 ? ' new' : ''}"><img src="${esc(it.src)}" alt="${esc(it.alt)}" loading="lazy">${i === n - 1 ? '<em>今天公布</em>' : ''}</li>`;
-      const when = i < n ? '準備中' : i === n ? '明天公布' : md;
-      return `<li class="stk lock c${(i + (i >> 2)) % 4}"><button type="button" data-when="${i < n ? '這張還在畫，再等一下' : i === n ? '明天公布，再來看看' : md + ' 公布，再來看看'}" aria-label="第 ${i + 1} 張，${when}"><img src="${esc(it ? it.src : 'assets/xiaogualong.webp')}" alt="" loading="lazy">${it ? '' : '<b aria-hidden="true">?</b>'}<small>${when}</small></button></li>`;
-    }).join('');
-    $('#stkGrid').addEventListener('click', e => {
-      const b = e.target.closest('[data-when]'); if (!b) return;
-      b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); toast(b.dataset.when);
-    });
-  }
+  // 彩色方塊剪影（k01～k16），點一下揭開成完整貼圖，再點一次蓋回去
+  $('#stkGrid').innerHTML = S.items.map((it, i) => `<li class="stk lock c${(i + (i >> 2)) % 4}"><button type="button" aria-pressed="false" aria-label="第 ${i + 1} 張貼圖，點一下揭開"><img class="k" src="${esc(it.src.replace(/s(\d+)\.webp$/, 'k$1.webp?2'))}" alt="" loading="lazy"><small>點我揭開</small><img class="s" src="${esc(it.src)}" alt="" width="370" height="320" loading="lazy"></button></li>`).join('');
+  $('#stkGrid').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const i = [...$('#stkGrid').children].indexOf(b.parentNode), open = !b.parentNode.classList.toggle('lock');
+    b.setAttribute('aria-pressed', open);
+    b.setAttribute('aria-label', open ? S.items[i].alt : `第 ${i + 1} 張貼圖，點一下揭開`);
+  });
   const stkLink = $('#stkLink');
   if (S.lineUrl) { stkLink.href = S.lineUrl; stkLink.textContent = '到 LINE 貼圖小舖下載'; }
   else { stkLink.removeAttribute('href'); stkLink.setAttribute('aria-disabled', 'true'); stkLink.classList.add('soon'); stkLink.textContent = 'LINE 貼圖・即將上架'; }
