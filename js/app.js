@@ -86,6 +86,9 @@
   if (S.lineUrl) { stkLink.href = S.lineUrl; stkLink.textContent = '到 LINE 貼圖小舖下載'; }
   else { stkLink.removeAttribute('href'); stkLink.setAttribute('aria-disabled', 'true'); stkLink.classList.add('soon'); stkLink.textContent = 'LINE 貼圖・即將上架'; }
 
+  // 聯絡我們：看不到時先停住風車和小瓜龍（彈窗打開時由 body.lock 統一暫停）
+  { const c = $('#contact'); c.classList.add('off'); new IntersectionObserver(([en]) => c.classList.toggle('off', !en.isIntersecting)).observe(c); }
+
   /* ---------- 開幕倒數（日期暫定） ---------- */
   (function () {
     const [y, m, d] = D.event.openDate.split('-').map(Number);

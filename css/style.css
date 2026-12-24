@@ -478,6 +478,37 @@ body.lock > :is(header, main, footer) *, body.lock > :is(header, main, footer) *
 }
 @media (prefers-reduced-motion: reduce) { .faq details, .faq-pm::before, .faq-pm::after { transition: none; } .faq details[open] .faq-a { animation: none; } }
 
+/* 聯絡我們：電腦版是西瓜山丘上的三個攤位（SVG），1000px 以下換成小瓜龍站在西瓜上、三張卡片 */
+.sec.ctm { position: relative; overflow: hidden; padding: 64px 0 0; text-align: center; }
+.ctm .h2 { margin-bottom: 10px; }
+.ctm-lead { max-width: none; padding: 0 16px; font-weight: 700; font-size: 17px; word-break: keep-all; overflow-wrap: anywhere; }
+.ctm-big { display: block; overflow: visible; width: 100%; max-width: max(1440px, 75vw); height: auto; margin: 22px auto 0; font-family: var(--font); }   /* 超寬螢幕跟著放大，山丘才接得到兩側 */
+.ctm-spin { animation: ctmSpin 14s linear infinite; transform-origin: 0 0; }
+.ctm-dragon { animation: ctmHop 3.2s ease-in-out infinite; }
+@keyframes ctmSpin { to { transform: rotate(360deg); } }
+@keyframes ctmHop { 0%, 70%, 90%, 100% { transform: translateY(0); } 80% { transform: translateY(-12px); } }
+.ctm.off :is(.ctm-spin, .ctm-dragon) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .ctm-spin, .ctm-dragon { animation: none; } }
+@media (max-width: 1340px) { .ctm-big .ctm-k { font-size: 20px; } .ctm-big :is(.ctm-s, .ctm-tip) { font-size: 19px; } }   /* 圖縮小時，小字放大補回來 */
+@media (min-width: 1001px) {
+  .ctm-mo { display: none; }
+  .ctm-hill { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* 只留給螢幕報讀軟體 */
+}
+@media (max-width: 1000px) {
+  .sec.ctm { padding: 52px 16px 0; }
+  .ctm-lead { padding: 0; }
+  .ctm-big { display: none; }
+  .ctm-mo { display: block; position: relative; z-index: 1; width: 156px; height: auto; margin: 30px auto -16px; }   /* 往下疊一點，三隻腳都踩在瓜皮上 */
+  .ctm-hill { position: relative; padding-bottom: 48px; }
+  .ctm-hill::before { content: ''; position: absolute; left: 50%; top: 0; width: max(1000px, 150vw); height: 1500px; transform: translateX(-50%); border-radius: 50% / 34%; background: var(--red); border: var(--line); box-shadow: inset 0 0 0 22px var(--g2), inset 0 0 0 34px #DCEBC8; }
+  .ctm-list { position: relative; max-width: 330px; margin: 0 auto; padding-top: 84px; display: grid; gap: 16px; }
+  .ctm-list > div { background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--sh); padding: 14px; }
+  .ctm-list dt { font-size: 15px; font-weight: 700; color: var(--g2); }
+  .ctm-list dd { font-size: min(19px, 5.2vw); font-weight: 900; line-height: 1.45; overflow-wrap: anywhere; }
+  .ctm-list small { display: block; font-size: 14px; font-weight: 700; color: var(--mute); }
+  .ctm-note { position: relative; margin-top: 30px; font-size: 14px; font-weight: 700; }
+}
+
 .foot { background: var(--ink); color: #DCD5C3; padding: 44px clamp(16px, 6vw, 96px) 24px; font-size: 14px; line-height: 1.7; }
 .foot-in { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 32px; max-width: var(--w); margin: 0 auto; }
 .foot-brand img { height: 70px; margin-bottom: 12px; }
