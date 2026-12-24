@@ -81,7 +81,7 @@ window.MM = {
   // br：店名太長時在第幾個字後面換行
   stores: [
     { name: '瓜瓜冰果室',     cat: '冰品', item: '咔嚓西瓜冰沙・焦糖脆片', sound: '切瓜咔嚓聲', hours: '11:00–20:00', glyph: '冰' },
-    { name: '海風鹽花小酒館', br: 4, cat: '餐酒', item: '海風鹽花西瓜氣泡特調（另有無酒精版）', sound: '外埔海風', hours: '17:00–23:00', glyph: '風' },
+    { name: '海風鹽花小酒館', br: 4, cat: '餐酒', item: '海風鹽花西瓜氣泡特調・無酒精版', alc: 1, sound: '外埔海風', hours: '17:00–23:00', glyph: '風' },
     { name: '灣寶瓜田直賣站', br: 4, cat: '農產', item: '當日採收西瓜・可宅配', sound: '瓜田蟬鳴', hours: '產季 08:00–17:00', glyph: '田' },
     { name: '好望角日落咖啡', br: 3, cat: '甜點', item: '西瓜氣泡美式・西瓜戚風', sound: '好望角海浪', hours: '10:00–19:00', glyph: '角' },
     { name: '車站前麵包坊', br: 3,   cat: '甜點', item: '小瓜龍西瓜菠蘿', sound: '海線火車', hours: '07:00–19:00', glyph: '麵' },
@@ -91,7 +91,7 @@ window.MM = {
     { name: '漁港海產小吃', br: 2,   cat: '小吃', item: '西瓜綿魚湯', sound: '外埔海風', hours: '10:30–20:00', glyph: '漁' },
     { name: '巷弄果汁吧',     cat: '冰品', item: '鮮榨西瓜薄荷汁', sound: '瓜田蟬鳴', hours: '10:00–21:00', glyph: '汁' },
     { name: '水尾青農瓜棚', br: 2,   cat: '農產', item: '西瓜試吃・產地直送', sound: '瓜田蟬鳴', hours: '產季週末 09:00–16:00', glyph: '農' },
-    { name: '微醺西瓜吧', br: 2,     cat: '餐酒', item: '西瓜 Mocktail（市集限定）', sound: '海風・海浪', hours: '市集日 15:00–20:00', glyph: '吧' }
+    { name: '微醺西瓜吧', br: 2,     cat: '餐酒', item: '西瓜氣泡酒・西瓜啤酒・無酒精版', alc: 1, sound: '海風・海浪', hours: '市集日 15:00–20:00', glyph: '吧' }
   ],
 
   // 小瓜龍 LINE 貼圖：做好後把圖放進 assets/stickers/，在 items 加上 { src, alt }，剪影是同編號的 k01～k16；上架後填 lineUrl

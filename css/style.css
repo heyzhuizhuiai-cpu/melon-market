@@ -981,3 +981,10 @@ html:has(.lb[open]) { overflow: hidden; }
 }
 .bento:not(.few) .desc { display: none; }
 @media (min-width: 621px) { .bento:not(.few):has(.wide) .card:nth-last-child(2) .desc { display: block; font-size: 15px; line-height: 1.7; margin-top: 8px; } }
+
+/* 有賣酒的店：警語 */
+.st-alc { font-size: 13px; line-height: 1.5; margin: 0 0 8px; }
+.st-alc b, .st-alc span { display: inline-block; margin-right: 10px; }
+.st-alc b { color: #A32F3B; }
+.st-alc i { display: inline-block; font-style: normal; }
+@media (max-width: 600px) { .st-alc { margin: 4px 0 0; font-size: 12.5px; line-height: 1.45; } .st-alc b, .st-alc span { margin-right: 6px; } }

@@ -635,7 +635,7 @@
           <div>
             <p class="st-cat">${esc(s.cat)}</p>
             <h3>${parts(s.br ? [s.name.slice(0, s.br), s.name.slice(s.br)] : [s.name])}</h3>
-            <p class="st-item">${parts(s.item.split(/(?<=[・ ])|(?=（)/))}</p>
+            <p class="st-item">${parts(s.item.split(/(?<=[・ ])|(?=（)/))}</p>${s.alc ? `<p class="st-alc"><b>禁止酒駕</b><b><i>飲酒過量，</i><i>有害健康</i></b><span><i>未滿 18 歲</i><i>請選無酒精版</i></span></p>` : ""}
             <p class="st-meta"><span><b>聲音</b>${esc(s.sound)}</span><span><b>營業</b>${esc(s.hours)}</span></p>
           </div>
         </li>`).join('');
