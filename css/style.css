@@ -200,6 +200,10 @@ body.lock > :is(header, main, footer) *, body.lock > :is(header, main, footer) *
 .v-steps { list-style: none; display: grid; gap: 10px; counter-reset: s; }
 .v-steps li { display: flex; align-items: center; gap: 12px; font-weight: 700; background: #F1ECDD; border-radius: 14px; padding: 10px 12px; }
 .v-steps span { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--g); color: var(--ink); border: var(--line); font-weight: 900; font-size: 14px; }
+.v-expo { max-width: var(--w); margin: 26px auto 0; display: grid; grid-template-columns: 1.45fr 1fr; background: var(--paper); color: var(--ink); border: var(--line); border-radius: var(--r); box-shadow: var(--sh); overflow: hidden; text-decoration: none; }
+.v-expo img { display: block; width: 100%; height: auto; }
+.v-expo > div { align-self: center; padding: 24px 32px; } .v-expo h3 { font-size: 24px; color: var(--g2); line-height: 1.35; margin: 6px 0; } .v-expo .btn { margin-top: 16px; }
+@media (max-width: 720px) { .v-expo { grid-template-columns: 1fr; } .v-expo > div { padding: 18px 20px 22px; } .v-expo h3 { font-size: 21px; } }
 @media (max-width: 960px) { .visit { grid-template-columns: 1fr 1fr; } .v-map { grid-column: 1 / -1; order: -1; } }
 @media (max-width: 620px) { .visit { grid-template-columns: 1fr; } .v-map { order: 0; } .visit-lead { margin-top: -14px; } }
 .info { max-width: 820px; margin: 0 auto; background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--sh); overflow: hidden; }
