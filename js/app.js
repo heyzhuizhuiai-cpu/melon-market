@@ -645,3 +645,17 @@
     const stMap = $('#stMap'); if (stMap) stMap.href = D.event.guide + '#/map';
   }
 })();
+
+/* 品牌形象影片：點了才載入；播完回到封面 */
+(function () {
+  const v = document.getElementById('filmV'), p = document.getElementById('filmPlay'); if (!v || !p) return;
+  const box = v.parentNode, off = () => { box.classList.remove('on'); v.controls = false; };
+  p.addEventListener('click', () => { box.classList.add('on'); v.controls = true; const r = v.play(); if (r) r.catch(off); v.focus({ preventScroll: true }); });
+  v.addEventListener('ended', () => { if (document.fullscreenElement === v) document.exitFullscreen(); v.load(); off(); });
+  // 掃 QR 直接進來（#film）：不要從最上面慢慢捲，立刻停在影片；上面的版面載好後再對一次。使用者自己動過就不再對
+  if (location.hash === '#film') {
+    let own = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(k => addEventListener(k, () => { own = true; }, { passive: true, once: true }));
+    const jump = () => { if (!own) box.parentNode.scrollIntoView({ behavior: 'instant' }); };
+    jump(); addEventListener('load', () => { jump(); setTimeout(jump, 600); setTimeout(jump, 1800); });
+  }
+})();

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="assets/NotoSansTC.woff" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/style.css?v=20261225n">
+<link rel="stylesheet" href="css/style.css?v=20261227f">
 <!-- 等標題／內文字型載好再顯示，避免先閃一下系統字型（看起來像舊版）；最多等 1.5 秒 -->
 <style>html.wf body { opacity: 0; } body { transition: opacity .25s; }</style>
 <script>
@@ -135,6 +135,16 @@
       <article class="blue"><span class="ft-n">02</span><span class="ft-big" aria-hidden="true">聽</span><h3>聽瓜</h3><p>外埔海風、瓜田蟬鳴、切瓜咔嚓聲——用手機打開聲音地圖，聽見後龍。</p><a data-guide="#/sound" href="#guide">打開聲音地圖 →</a></article>
       <article class="green"><span class="ft-n">03</span><span class="ft-big" aria-hidden="true">集</span><h3>集瓜章</h3><p>掃店家 QR Code 蓋章，集 6 章，30 元抵用券和限量隱藏版徽章二選一；集滿 12 章抽巨型扭蛋。</p><a data-guide="#/stamps" href="#guide">打開集章頁 →</a></article>
     </div>
+  </section>
+
+  <!-- 品牌形象影片：點了才載入播放（期末簡報的 QR 連到 #film） -->
+  <section class="film" id="film" aria-labelledby="filmH">
+    <h2 class="h2" id="filmH"><span>BRAND FILM</span>40 秒，看見後龍的夏天</h2>
+    <div class="fm-box">
+      <video id="filmV" src="assets/film/film.mp4?v=20261227" poster="assets/film/film.webp?v=20261227" width="1280" height="720" preload="none" playsinline aria-label="瓜點聲活品牌形象影片，40 秒"></video>
+      <button type="button" class="fm-play" id="filmPlay" aria-label="播放品牌形象影片，有聲音"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></i><b>播放影片（有聲音）</b></button>
+    </div>
+    <p class="fm-note">切一片西瓜、逛一圈市集，再把瓜盒變成喇叭。</p>
   </section>
 
   <!-- 活動資訊 -->
@@ -350,6 +360,7 @@
       <a id="footGuide" target="_blank" rel="noopener">數位瓜點手冊 ↗</a>
       <a href="https://heyzhuizhuiai-cpu.github.io/melon-expo/" target="_blank" rel="noopener">3D 虛擬展場（示意） ↗</a>
       <a href="#stickers">小瓜龍 LINE 貼圖</a>
+      <a href="#film">品牌形象影片</a>
       <a href="#top">市集官網（本站）</a>
     </nav>
     <nav class="foot-col" aria-label="網站導覽">
@@ -440,7 +451,7 @@
 
 <script src="js/data.js?v=20261227a"></script>
 <script src="js/bunting.js?v=20261223z"></script>
-<script src="js/app.js?v=20261227a"></script>
+<script src="js/app.js?v=20261227f"></script>
 <script src="js/taste.js?v=20261224n"></script>
 <script type="module" src="js/melon3d.js?v=20261223za"></script>
 </body>

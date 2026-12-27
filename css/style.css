@@ -998,3 +998,20 @@ html:has(.lb[open]) { overflow: hidden; }
   .st-card.alc > div { flex: 1; }
   .st-card.alc .st-alc { margin: 7px 0 0; padding-top: 7px; border-top: 1.5px solid var(--bg); font-size: 13px; line-height: 1.5; }
 }
+
+/* 品牌形象影片 */
+.film { padding: 64px clamp(16px, 6vw, 96px) 60px; background: var(--g3); border-block: var(--line); }
+.film + .sec.tint { border-top: 0; }
+.film .h2 { color: #fff; margin-bottom: 28px; }
+.film .h2 span { color: var(--yel); }
+.fm-box { position: relative; max-width: min(1000px, max(600px, calc((100vh - 330px) * 16 / 9))); margin: 0 auto; aspect-ratio: 16 / 9; background: var(--g2); border: var(--line); border-radius: var(--r); box-shadow: var(--sh); overflow: hidden; }
+.fm-box video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fm-play { position: absolute; inset: 0; width: 100%; border: 0; background: rgba(19, 94, 50, .12); cursor: pointer; display: grid; place-content: center; justify-items: center; gap: 14px; color: var(--ink); font: inherit; }
+.fm-play i { width: clamp(68px, 9vw, 104px); aspect-ratio: 1; border-radius: 50%; background: var(--pink); border: var(--line); box-shadow: 0 5px 0 var(--ink); display: grid; place-items: center; transition: transform .15s; }
+.fm-play:hover i { transform: scale(1.06); }
+.fm-play svg { width: 52%; fill: var(--ink); }
+.fm-play b { background: var(--paper); border: var(--line); border-radius: 99px; padding: 5px 18px; font-size: 16px; font-weight: 900; }
+.fm-play:focus-visible { outline: 4px solid var(--yel); outline-offset: -8px; }
+.fm-box.on .fm-play { display: none; }
+.fm-note { text-align: center; color: #fff; font-size: 17px; font-weight: 700; margin-top: 26px; }
+@media (max-width: 640px) { .film { padding-block: 48px 44px; } .fm-play b { font-size: 14px; padding: 3px 14px; } .fm-play { gap: 10px; } .fm-note { font-size: 15px; } }
