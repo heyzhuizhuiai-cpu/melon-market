@@ -224,7 +224,65 @@ async function DG3D(canvas, opt = {}) {
   const proj = (x, y, z) => { const q = new T.Vector3(x, y, z).project(cam); return [(q.x + 1) / 2, (1 - q.y) / 2]; };
   return { suns, render, draw, v, proj, T, S, R, cam, set, build, tx: [t1, t2, t3], BB: [B1, B2, B3], o: { bxC, bxO, up, up2, lo, ph, ig, waves, c1, c2, cst,pens }, wave, tear };
 }
-</script><script>(async()=>{
+</script>
+<script>// 把舊圖形換成「輔助圖形 v6」。只改這次的 75% 模型，不動 3D 檔。位置沿用原稿。
+(()=>{if(window.V6OK)return;const A=ASSET,miss=[];
+ const sub=(k,a,b,n)=>{const c=A[k].split(a).length-1;if(c!==n)miss.push(`${k} ${a} 找到 ${c}，應該 ${n}`);A[k]=A[k].split(a).join(b)};
+ const sym=(id,vb,s)=>{const r=new RegExp(`<symbol overflow="visible" id="${id}"[\\s\\S]*?</symbol>`);if(!r.test(A.defs))miss.push(id);A.defs=A.defs.replace(r,`<symbol overflow="visible" id="${id}" viewBox="${vb}">${s}</symbol>`)};
+ {const c=A.defs.match(/<symbol overflow="visible" id="s-cast"[\s\S]*?<\/symbol>/)[0];A.defs=A.defs.replace("</defs>",c.replace("s-cast","s-cast0")+"</defs>")}
+ const cc='fill="currentColor"',seeds=c=>[[33.59,36.4,-21.6,35.59,40.41],[48,42.01,0,50,46.01],[62.41,36.4,21.6,64.41,40.41],[41.6,52.01,-9.6,43.6,56.01],[55.2,52.01,10.8,57.2,56.01]].map(([x,y,a,u,v])=>`<rect x="${x}" y="${y}" width="4" height="8" rx="2" transform="rotate(${a} ${u} ${v})" fill="${c}"/>`).join('');
+ // 13 海浪線、14 音符、18 音量條、23 聲波符號、16 沙粒點
+ sym('s-wave','5 22 90 56','<path d="M10 39C22 19 34 19 50 39S78 59 90 39M10 61C22 41 34 41 50 61S78 81 90 61" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>');
+ sym('s-note','20 11 59 79',`<g ${cc}><rect x="48" y="12" width="7" height="62"/><path d="M48 12H55L77 22V38L55 30H48Z"/><ellipse cx="39" cy="75" rx="17" ry="12.5" transform="rotate(-20 39 75)"/></g>`);
+ sym('s-bars','10 2 80 96',`<g ${cc}>`+[[10.5,38,24],[22.5,26,48],[34.5,12,76],[46.5,2,96],[58.5,18,64],[70.5,30,40],[82.5,40,20]].map(([x,y,h])=>`<rect x="${x}" y="${y}" width="7" height="${h}"/>`).join('')+'</g>');
+ sym('s-cast','4 14 92 72',`<g ${cc}><circle cx="50" cy="50" r="9.5"/><path d="M65.2 34.8A21.5 21.5 0 0 1 65.2 65.2L60.25 60.25A14.5 14.5 0 0 0 60.25 39.75ZM34.8 34.8A21.5 21.5 0 0 0 34.8 65.2L39.75 60.25A14.5 14.5 0 0 1 39.75 39.75ZM73.69 26.31A33.5 33.5 0 0 1 73.69 73.69L68.74 68.74A26.5 26.5 0 0 0 68.74 31.26ZM26.31 26.31A33.5 33.5 0 0 0 26.31 73.69L31.26 68.74A26.5 26.5 0 0 1 31.26 31.26ZM82.17 17.83A45.5 45.5 0 0 1 82.17 82.17L77.22 77.22A38.5 38.5 0 0 0 77.22 22.78ZM17.83 17.83A45.5 45.5 0 0 0 17.83 82.17L22.78 77.22A38.5 38.5 0 0 1 22.78 22.78Z"/></g>`);
+ const sand=`<g ${cc}>`+[[21,70],[41,42],[49,70],[65,54],[79,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/>`).join('')+'</g>';sym('s-dots','14 23 72 54',sand);sym('s-rhythm','14 23 72 54',sand);
+ // 09 海線風車（原小房子）、10 西瓜切面單色版（原階梯）、12 市集雨棚邊＋柱子（原攤位）
+ sym('s-house','12 2 76 98',`<g ${cc}><rect x="46" y="40" width="8" height="60"/>`+[12,132,252].map(a=>`<rect x="46.25" y="4" width="7.5" height="36" transform="rotate(${a} 50 40)"/>`).join('')+'<circle cx="50" cy="40" r="6.75"/></g>');
+ sym('s-stairs','4 30 92 46',`<path d="M4 30A46 46 0 0 0 96 30H89.56A39.56 39.56 0 0 1 10.44 30Z" ${cc}/><path d="M14.12 30A35.88 35.88 0 0 0 85.88 30Z" ${cc}/>`+seeds('#6CAD32'));
+ sym('s-tent','0 0 100 75',`<g ${cc}><path d="M0 0H100V20A12.5 12.5 0 0 1 75 20A12.5 12.5 0 0 1 50 20A12.5 12.5 0 0 1 25 20A12.5 12.5 0 0 1 0 20Z"/><rect x="6" y="30" width="7" height="45"/><rect x="87" y="30" width="7" height="45"/><rect x="6" y="54" width="88" height="7"/></g>`);
+ // 15 西瓜籽：只換散落的兩顆，大西瓜裡的籽不動
+ A.defs=A.defs.replace('</defs>',`<symbol overflow="visible" id="s-seed6" viewBox="-12 -19 24 38"><ellipse rx="10.5" ry="17.5" ${cc}/></symbol></defs>`);
+ sub('box',"<use href='#s-seed' x='30' y='116' width='4' height='6' color='#247338'/>","<use href='#s-seed6' x='30' y='115.5' width='4.4' height='6.4' color='#1E2A1F' transform='rotate(-25 32 119)'/>",1);
+ sub('box',"<use href='#s-seed' x='132' y='113' width='4' height='6' color='#247338'/>","<use href='#s-seed6' x='132' y='112.5' width='4.4' height='6.4' color='#1E2A1F' transform='rotate(20 134 116)'/>",1);
+ // 正面兩邊的黃色弧線：使用者 12/27 要求保留原本的樣子（罐座的仍用 23 聲波符號）
+ sub("box","href='#s-cast'","href='#s-cast0'",2);
+ sub('box',"<use href='#s-wave' x='128' y='17' width='30' height='16' color='#6CAD32'/>","<use href='#s-wave' x='129' y='17' width='30' height='16' color='#457E9A'/>",1);
+ sub('box',"height='11' color='#247338'","height='11' color='#2E7D46'",1);
+ // 罐座兩面
+ sub('p3',"<use href='#s-house' x='6' y='12' width='22' height='18'/>","<use href='#s-house' x='6' y='7' width='20' height='24'/>",2);
+ sub('p3',"<use href='#s-house' x='100' y='12' width='22' height='18'/>","<use href='#s-house' x='101' y='7' width='20' height='24'/>",2);
+ sub('p3',"<use href='#s-stairs' x='31' y='18' width='13' height='13'/>","<use href='#s-stairs' x='27' y='17' width='18' height='9'/>",2);
+ // ---- 12/27 微調 ----
+ // 夕陽改回半圓，用沙黃
+ sub("box","<use href='#s-sun' x='132' y='3' width='24' height='12' color='#F2C230'/>","<use href='#s-sun' x='132' y='3' width='24' height='12' color='#D5CB62'/>",1);
+ // 音量條放大
+ sub("box","<use href='#s-bars' x='121' y='16' width='30' height='23'","<use href='#s-bars' x='121' y='10' width='30' height='32'",1);
+ sub("box","<use href='#s-bars' x='26' y='98' width='26' height='20'","<use href='#s-bars' x='26' y='95' width='26' height='28'",1);
+ // 左右成對的點點，右邊那組翻轉
+ [["140","112","16","10"," color='#6CAD32'","s-dots"],["56","122","14","8","","s-dots"],["134","66","20","8"," color='#6CAD32'","s-rhythm"]].forEach(([x,y,w,h,c,i])=>{const u=`<use href='#${i}' x='${x}' y='${y}' width='${w}' height='${h}'${c}`;sub("box",u+"/>",u+` transform='translate(${2*x+ +w},0) scale(-1,1)'/>`,1)});
+ // 西瓜裡的籽全部改橢圓
+ sym("s-seed","-3 -4 6 8",'<ellipse rx="2.1" ry="3.5" fill="#1E2A1F"/>');
+ {const old="M0,-3.6C2.3,-.5 2.3,2.5 0,3.6C-2.3,2.5 -2.3,-.5 0,-3.6Z",art=DG.art;DG.art=o=>{const s=art(o);if(s.split(old).length!==7)throw new Error("側蓋瓜籽數量不對");return s.split(old).join("M0,-3.5A2.1,3.5 0 1 1 0,3.5A2.1,3.5 0 1 1 0,-3.5Z")}}
+ DG.C.y='#D5CB62';
+ if(miss.length)throw new Error('v6 圖形沒換到：'+miss.join('；'));window.V6OK=1})();
+</script>
+<script>// 動手提示：不加底色，深綠字＋小圖示，貼著圖形走
+(()=>{if(window.HINTOK)return;const A=ASSET,G='#135E32',miss=[],rep=(k,r,b,n=1)=>{const c=(A[k].match(new RegExp(r.source,'g'))||[]).length;if(c!==n)miss.push(k+' '+r+' '+c);A[k]=A[k].replace(new RegExp(r.source,'g'),()=>b)};
+ const t=(x,y,s,m,o='')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="900" fill="${G}" ${o}>${m}</text>`,L=c=>`fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round"`;
+ const phone=(x,y)=>`<g transform="translate(${x},${y})" ${L(G)} stroke-width=".8"><rect x="-1.9" y="-3.4" width="3.8" height="6.8" rx=".8"/><path d="M-.5,2.2H.5"/></g>`;
+ const arr=(x,y,r=0,c=G)=>`<path transform="translate(${x},${y}) rotate(${r})" d="M0,-2V2M-1.6,.5L0,2.1L1.6,.5" ${L(c)} stroke-width=".9"/>`;
+ const cup=(x,y)=>`<g transform="translate(${x},${y})" ${L(G)} stroke-width=".8"><path d="M-2,-2.6H1.6L1.2,1.3H-1.6ZM1.5,-1.7C3.3,-1.8 3.2,.4 1.3,.3"/><path d="M-3.2,2.8H2.8" stroke-width="1"/></g>`;
+ {const R=30.6,a=60*Math.PI/180,p=s=>`${(82+s*R*Math.sin(a)).toFixed(2)},${(98+R*Math.cos(a)).toFixed(2)}`;
+ rep('box',/<text x="82" y="130\.6"[^>]*>[^<]*<\/text>/,`<path id="hArc" d="M${p(-1)}A${R},${R} 0 0 0 ${p(1)}" fill="none"/><text font-size="4.2" font-weight="900" fill="${G}" text-anchor="middle" letter-spacing=".7"><textPath href="#hArc" startOffset="50%">喝完壓開，變成喇叭</textPath></text>`)}
+ rep('box',/<text x="82" y="62\.8"[^>]*>[^<]*<\/text>/,phone(57.5,61.5)+arr(63,61.5)+t(68,63.2,4.6,'撕開，手機插進來'));
+ rep('box',/<path d="M4\.6,48\.2H10\.4L7\.5,52\.4Z" fill="#E0525C"\/>/,arr(7.5,50));
+ rep('p2',/<text transform="translate\(81,82\.6\) rotate\(180\)"[^>]*>[^<]*<\/text>/,`<g transform="translate(81,81.6) rotate(180)">${cup(-11.4,-.1)}${t(-6.8,1.4,3.8,'撕下當杯墊')}</g>`);
+ const art=DG.art;DG.art=o=>{let s=art(o);const n=s.length;s=s.replace(/(<rect x=")180(" y="334\.2" width=")46("[^>]*\/><text x=")203("[^>]*>[^<]*<\/text>)/,(m,a,b,c,d)=>a+178+b+50+c+200.5+d+arr(223.4,338,-90));if(s.length===n)miss.push('蓋');return s};
+ const inn=DG.inner;DG.inner=(o,k)=>{let s=inn(o,k);if(k==='p3'){const n=s.length;s=s.replace(/<text transform="translate\(181\.6,162\.5\)[\s\S]*?<\/text>/,m=>m.replace("translate(181.6,162.5)","translate(182,162.5)").replace('font-size="8"','font-size="6.8"')+arr(184.5,148.6,-90,"#fff")+arr(184.5,176.4,-90,"#fff"));if(s.length===n)miss.push('拉片')}return s};
+ const chk=DG.art(A)+DG.inner(A,"p3");if(miss.length)throw new Error("提示沒換到："+miss.join());window.HINTOK=1})();
+</script>
+<script>(async()=>{
 const $=i=>document.getElementById(i),cv=$('c'),q=new URLSearchParams(location.search),EM=q.has('embed'),CUT=q.has('cutout'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,DESC={
 assembled:`<h2>完整外觀｜市集販售時</h2><p>外徑約 <b>166 × 80 × 136 mm</b>。小瓜龍站在西瓜上，西瓜（Ø50）和頂部手機插槽都是<b>打孔撕線</b>，販售時是封閉的。右側蓋子用插舌扣住，內層不會滑出來；卡榫都收在盒內，外面看不到。</p>`,
 bottom:`<h2>看盒底</h2><p>從下面往上看：盒底是<b>綠色底板</b>，印 LOGO 和打開方式。接合的 2 個暗榫往上插進盒內，不用膠水。</p><p>其他模式也可以自己<b>往上拖</b>，轉到底部看。</p>`,

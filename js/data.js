@@ -23,20 +23,20 @@ window.MM = {
   // ship: 可宅配；pickup: 市集自取；shipIncl: 價格已含運
   // opts: 同一個商品的規格（卡片上切換，購物車依規格分開算）；第一個是預設
   products: [
-    { id: 'P01', cat: 'box', name: '會唱歌的瓜盒', price: 360, img: 'assets/products/box.webp', /* 模擬照；3D 正面圖是 assets/box_front.png */ tag: '主打',
+    { id: 'P01', cat: 'box', name: '會唱歌的瓜盒', price: 360, img: 'assets/products/box.webp?v=20261227a', /* 模擬照；3D 正面圖是 assets/box_front.png */ tag: '主打',
       // 商店卡片上可以切換的樣貌；第一張是預設，和上面的主打照片不同角度
       // src 是卡片用的小圖，同名加 _l 是點開放大用的大圖；note 是放大時的說明
       views: [
-        { label: '正面', src: 'assets/products/box_angle.webp', note: '小瓜龍站在西瓜上，一盒兩罐後龍西瓜氣泡飲。' },
-        { label: '背面', src: 'assets/products/box_back.webp', note: '產地故事、三步驟和 QR Code，左邊半圓的西瓜就是打開側蓋的地方。' },
-        { label: '盒底', src: 'assets/products/box_bottom.webp', note: '盒子放倒看盒底：綠色底板，卡榫往上藏進盒內，不用膠水。' },
-        { label: '打開處特寫', src: 'assets/products/box_hole.webp', note: '背面的西瓜孔：手指伸進去往外勾，側蓋就打開了。' },
-        { label: '打開', src: 'assets/products/box_open.webp', note: '從側邊抽出內層，兩罐氣泡飲穩穩卡在罐座裡。' },
-        { label: '變喇叭', src: 'assets/products/box_play.webp', note: '喝完把嘴巴壓開、插上手機，盒子就是擴音器。' },
-        { label: '罐身特寫', src: 'assets/products/box_can.webp', note: '「切開的西瓜」罐身，330ml 矮罐，貼上一片西瓜貼紙。' },
-        { label: '小瓜龍特寫', src: 'assets/products/box_dragon.webp', note: '霧面紙印刷，西瓜邊緣的虛線就是喇叭嘴巴。' },
-        { label: '手機插槽特寫', src: 'assets/products/box_slot.webp', note: '頂部撕開插槽，手機直接插進去，聲音從西瓜嘴巴出來。' },
-        { label: '西瓜杯墊特寫', src: 'assets/products/box_coaster.webp', note: '上層的兩片西瓜沿線撕下，就是兩個杯墊。' }
+        { label: '正面', src: 'assets/products/box_angle.webp?v=20261227a', note: '小瓜龍站在西瓜上，一盒兩罐後龍西瓜氣泡飲。' },
+        { label: '背面', src: 'assets/products/box_back.webp?v=20261227a', note: '產地故事、三步驟和 QR Code，左邊半圓的西瓜就是打開側蓋的地方。' },
+        { label: '盒底', src: 'assets/products/box_bottom.webp?v=20261227a', note: '盒子放倒看盒底：綠色底板，卡榫往上藏進盒內，不用膠水。' },
+        { label: '打開處特寫', src: 'assets/products/box_hole.webp?v=20261227a', note: '背面的西瓜孔：手指伸進去往外勾，側蓋就打開了。' },
+        { label: '打開', src: 'assets/products/box_open.webp?v=20261227a', note: '從側邊抽出內層，兩罐氣泡飲穩穩卡在罐座裡。' },
+        { label: '變喇叭', src: 'assets/products/box_play.webp?v=20261227a', note: '喝完把嘴巴壓開、插上手機，盒子就是擴音器。' },
+        { label: '罐身特寫', src: 'assets/products/box_can.webp?v=20261227a', note: '「切開的西瓜」罐身，330ml 矮罐，貼上一片西瓜貼紙。' },
+        { label: '小瓜龍特寫', src: 'assets/products/box_dragon.webp?v=20261227a', note: '霧面紙印刷，西瓜邊緣的虛線就是喇叭嘴巴。' },
+        { label: '手機插槽特寫', src: 'assets/products/box_slot.webp?v=20261227a', note: '頂部撕開插槽，手機直接插進去，聲音從西瓜嘴巴出來。' },
+        { label: '西瓜杯墊特寫', src: 'assets/products/box_coaster.webp?v=20261227a', note: '上層的兩片西瓜沿線撕下，就是兩個杯墊。' }
       ],
       sub: '後龍西瓜氣泡飲 330ml × 2', ship: true, pickup: true,
       desc: '外盒是小瓜龍，喝完打開側蓋拉出內層，把綠色罐座倒過來放回盒裡、蓋好側蓋，撕開插槽插上手機，西瓜嘴巴就是擴音器；上層拆成兩片西瓜杯墊，下層變成雙孔收納座。' },
@@ -72,7 +72,7 @@ window.MM = {
       title: '甜美人小玉西瓜', line: '一個人也吃得完的小顆西瓜，冰箱放得下。' },
     { pid: 'P07', word: '沙沙', say: '沙沙沙…', note: '刨綿綿冰', bg: '#7DB9D1', ink: '#1E2A1F', bits: 'ice', thumb: '綿綿冰',
       title: '西瓜綿綿冰', line: '西瓜汁打成雪花冰，市集現場的消暑首選。' },
-    { pid: 'P01', word: '滋滋', say: '啵滋——', note: '拉開氣泡飲', photo: 'assets/products/box_can.webp', bg: '#2E7D46', ink: '#FFFDF7', bits: 'bubble', thumb: '氣泡飲',
+    { pid: 'P01', word: '滋滋', say: '啵滋——', note: '拉開氣泡飲', photo: 'assets/products/box_can.webp?v=20261227a', bg: '#2E7D46', ink: '#FFFDF7', bits: 'bubble', thumb: '氣泡飲',
       title: '後龍西瓜氣泡飲', line: '會唱歌的瓜盒裡裝的就是它；喝完盒子還能變成喇叭。' }
   ],
 

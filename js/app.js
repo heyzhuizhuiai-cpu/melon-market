@@ -270,7 +270,7 @@
     // 先讓彈窗和載入動畫出現，再開始載 3D
     requestAnimationFrame(() => setTimeout(() => {
       if (!view.isConnected) return done(false);
-      frame.src = 'box3d.html?embed&mode=steps&v=20261223zd'; view.appendChild(frame);
+      frame.src = 'box3d.html?embed&mode=steps&v=20261227a'; view.appendChild(frame);
     }, 60));
   }
   // 照片：點哪裡放大哪裡，放大後拖曳看細節，再點一下還原
