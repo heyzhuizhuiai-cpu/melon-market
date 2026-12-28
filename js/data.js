@@ -96,8 +96,8 @@ window.MM = {
 
   // 小瓜龍 LINE 貼圖：做好後把圖放進 assets/stickers/，在 items 加上 { src, alt }，剪影是同編號的 k01～k16；上架後填 lineUrl
   stickers: {
-    lineUrl: '',        // LINE 貼圖小舖網址，空白時按鈕顯示「即將上架」
-    note: '猜猜剪影是什麼表情？點一下就揭開。市集開幕同步上架。',
+    lineUrl: 'https://line.me/S/sticker/39055871',   // LINE 貼圖商店網址（2026-12-27 上架），空白時按鈕顯示「即將上架」
+    note: '猜猜剪影是什麼表情？點一下就揭開。整套 16 張，LINE 貼圖商店已上架。',
     items: [
       { src: 'assets/stickers/s01.webp', alt: '小瓜龍貼圖・來拍一張' },
       { src: 'assets/stickers/s02.webp', alt: '小瓜龍貼圖・跟我走' },
